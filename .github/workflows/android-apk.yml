@@ -1,13 +1,8 @@
-name: Build Android APK
+name: Build Open Learning Courses APK
 
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'system-design/**'
-      - '.github/workflows/system-design-apk.yml'
-      - 'electronics/**'
-      - '.github/workflows/electronics-apk.yml'
   workflow_dispatch:
 
 permissions:
@@ -51,18 +46,18 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release.apk dist/AlgoBytes-${{ github.run_number }}.apk
+          cp android/app/build/outputs/apk/release/app-release.apk dist/OpenLearningCourses-${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AlgoBytes-apk
+          name: OpenLearningCourses-apk
           path: dist/*.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: Algo Bytes (build ${{ github.run_number }})
+          tag_name: olc-build-${{ github.run_number }}
+          name: Open Learning Courses (build ${{ github.run_number }})
           body: |
             Installable Android APK built from ${{ github.sha }}.
             Download the .apk below on your phone and open it to install.

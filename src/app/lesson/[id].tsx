@@ -1,12 +1,15 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-import { locate } from '../../course';
+import { locate } from '../../courses';
+import { Symbol } from '../../components/Symbol';
+import { component } from '../../courses/electronics/components';
+import { LabView } from '../../engine/LabView';
 import { Player } from '../../engine/Player';
 import { useProgress } from '../../state/progress';
-import { font, ink, radius } from '../../theme';
+import { applyCourse, font, ink, radius } from '../../theme';
 
 const PAD = 20;
 
@@ -16,6 +19,7 @@ export default function LessonScreen() {
   const { markDone, visit } = useProgress();
   const { width } = useWindowDimensions();
   const contentW = Math.min(width, 640) - PAD * 2;
+  const [tab, setTab] = useState<'overview' | 'parts' | 'lab' | 'maths'>('overview');
 
   const lessonId = at?.lesson.id;
   useEffect(() => {
@@ -27,7 +31,8 @@ export default function LessonScreen() {
   }, [lessonId, markDone]);
 
   if (!at) return <Text style={{ padding: 20 }}>Lesson not found</Text>;
-  const { lesson, chapter, chapterIndex, index, next } = at;
+  const { lesson, chapter, chapterIndex, index, next, course } = at;
+  applyCourse(course.id);
 
   return (
     <>
@@ -43,14 +48,31 @@ export default function LessonScreen() {
           <Player key={lesson.id} lesson={lesson} width={contentW} onFinish={onFinish} />
         </View>
 
-        <Text style={styles.h2}>How it works</Text>
-        {lesson.points.map((p, i) => (
-          <Text key={i} style={styles.body}>
-            {p}
-          </Text>
-        ))}
+        <View style={styles.tabs} accessibilityRole="tablist">
+          {(
+            [
+              ['overview', 'Overview'],
+              ['parts', 'Components'],
+              ['lab', 'Try it'],
+              ['maths', course.codeLabel],
+            ] as const
+          )
+            .filter(([k]) => (k === 'lab' ? !!lesson.lab : k === 'maths' ? !!lesson.code : k === 'parts' ? !!lesson.parts?.length : true))
+            .map(([k, label]) => (
+              <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
+                <Text style={[styles.tabText, tab === k && styles.tabTextOn]}>{label}</Text>
+              </Pressable>
+            ))}
+        </View>
 
-        {(lesson.time || lesson.space) && (
+        {tab === 'overview' &&
+          lesson.points.map((p, i) => (
+            <Text key={i} style={styles.body}>
+              {p}
+            </Text>
+          ))}
+
+        {tab === 'overview' && (lesson.time || lesson.space) && (
           <View style={styles.cost}>
             {lesson.time && (
               <View style={styles.costCell}>
@@ -67,13 +89,35 @@ export default function LessonScreen() {
           </View>
         )}
 
-        {lesson.code && (
-          <>
-            <Text style={styles.h2}>In code</Text>
+        {tab === 'parts' &&
+          (lesson.parts ?? []).map((key) => {
+            const c = component(key);
+            if (!c) return null;
+            return (
+              <View key={key} style={styles.partRow}>
+                <View style={styles.partSym}>
+                  <Symbol parts={c.symbol} width={84} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.partName}>{c.name}</Text>
+                  <Text style={styles.partWhat}>{c.what}</Text>
+                </View>
+              </View>
+            );
+          })}
+
+        {tab === 'lab' && lesson.lab && <LabView key={lesson.id} lab={lesson.lab} width={contentW} />}
+
+        {tab === 'maths' && lesson.code && (
+          course.id === 'electronics' ? (
+            <View style={styles.maths}>
+              <Text style={styles.mathsText}>{lesson.code}</Text>
+            </View>
+          ) : (
             <ScrollView horizontal style={styles.codeBox} contentContainerStyle={{ padding: 16 }} showsHorizontalScrollIndicator={false}>
               <Text style={styles.code}>{lesson.code.replace(/^ +/gm, (m) => '\u00a0'.repeat(m.length))}</Text>
             </ScrollView>
-          </>
+          )
         )}
 
         {next && (
@@ -100,6 +144,17 @@ const styles = StyleSheet.create({
   h1: { fontFamily: font.medium, fontSize: 26, lineHeight: 32, color: ink.text, marginTop: 4, letterSpacing: -0.2 },
   lede: { fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: ink.secondary, marginTop: 6 },
   h2: { fontFamily: font.medium, fontSize: 18, color: ink.text, marginTop: 36, marginBottom: 8 },
+  tabs: { flexDirection: 'row', marginTop: 32, marginBottom: 16, borderBottomWidth: 1, borderBottomColor: ink.hairline },
+  tab: { paddingVertical: 12, marginRight: 20, borderBottomWidth: 2, borderBottomColor: 'transparent', marginBottom: -1 },
+  tabOn: { borderBottomColor: ink.text },
+  tabText: { fontFamily: font.medium, fontSize: 15, color: ink.muted },
+  tabTextOn: { color: ink.text },
+  partRow: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: ink.hairline },
+  partSym: { width: 84, height: 52, borderRadius: 8, backgroundColor: ink.paper, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  partName: { fontFamily: font.medium, fontSize: 15, color: ink.text },
+  partWhat: { fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: ink.secondary, marginTop: 2 },
+  maths: { borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, padding: 16 },
+  mathsText: { fontFamily: font.mono, fontSize: 14, lineHeight: 24, color: ink.text },
   body: { fontFamily: font.regular, fontSize: 16, lineHeight: 25, color: ink.text, marginBottom: 12 },
   cost: {
     flexDirection: 'row',

@@ -2,21 +2,22 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Check } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { chapters, getChapter } from '../../course';
+import { findChapter } from '../../courses';
 import { useProgress } from '../../state/progress';
-import { font, ink, radius, tones } from '../../theme';
+import { applyCourse, font, ink, radius, tones } from '../../theme';
 
 export default function ChapterScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const chapter = getChapter(String(id));
+  const found = findChapter(String(id));
   const { done } = useProgress();
-  if (!chapter) return <Text style={{ padding: 20 }}>Chapter not found</Text>;
-  const ci = chapters.indexOf(chapter);
+  if (!found) return <Text style={{ padding: 20 }}>Chapter not found</Text>;
+  const { chapter, course, index: ci } = found;
+  applyCourse(course.id);
   const d = chapter.lessons.filter((l) => done.has(l.id)).length;
 
   return (
     <>
-      <Stack.Screen options={{ title: `Chapter ${ci + 1}` }} />
+      <Stack.Screen options={{ title: course.title }} />
       <ScrollView contentContainerStyle={styles.page}>
         <Text style={styles.h1}>{chapter.title}</Text>
         <Text style={styles.lede}>{chapter.blurb}</Text>

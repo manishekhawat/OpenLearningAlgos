@@ -1,27 +1,20 @@
 import { router } from 'expo-router';
-import { ChevronRight } from 'lucide-react-native';
+import { ChevronRight, Settings as Cog } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { chapters, lessonCount, locate } from '../course';
+import { courseLessons, courses, lessonCount, locate } from '../courses';
 import { useProgress } from '../state/progress';
-import { font, ink, radius, tones } from '../theme';
+import { courseThemes, font, ink, radius, type CourseId } from '../theme';
 
-/** Three tiles in a row, the middle one lifted: the app's mark. */
+/** Four small tiles, one per course colour: the app's mark. */
 function Mark() {
+  const ids: CourseId[] = ['algorithms', 'system-design', 'electronics', 'makers'];
   return (
-    <View style={{ flexDirection: 'row', gap: 3, alignItems: 'flex-end', height: 20 }}>
-      {[0, 1, 2].map((i) => (
-        <View
-          key={i}
-          style={{
-            width: 7,
-            height: i === 1 ? 14 : 10,
-            borderRadius: 2,
-            backgroundColor: i === 1 ? ink.accent : ink.text,
-          }}
-        />
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: 18, gap: 2 }}>
+      {ids.map((id) => (
+        <View key={id} style={{ width: 8, height: 8, borderRadius: 2, backgroundColor: courseThemes[id].accent }} />
       ))}
     </View>
   );
@@ -29,86 +22,73 @@ function Mark() {
 
 export default function Home() {
   const { done, last } = useProgress();
-
-  const resume = useMemo(() => {
-    if (last) {
-      const at = locate(last);
-      if (at && !done.has(at.lesson.id)) return at;
-      if (at?.next) return locate(at.next.id);
-    }
-    for (const c of chapters) for (const l of c.lessons) if (!done.has(l.id)) return locate(l.id);
-    return locate(chapters[0].lessons[0].id);
-  }, [last, done]);
-
-  const started = done.size > 0 || !!last;
+  const resume = useMemo(() => (last ? locate(last) : undefined), [last]);
+  const upNext = resume && done.has(resume.lesson.id) && resume.next ? locate(resume.next.id) : resume;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.page}>
         <View style={styles.brand}>
           <Mark />
-          <Text style={styles.wordmark}>Algo Bytes</Text>
+          <Text style={styles.wordmark}>Open Learning Courses</Text>
+          <View style={{ flex: 1 }} />
+          <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => router.push('/settings')} style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: ink.raised }]}>
+            <Cog size={18} strokeWidth={1.5} color={ink.secondary} />
+          </Pressable>
         </View>
 
-        <Text style={styles.h1}>Data structures and algorithms, one step at a time</Text>
+        <Text style={styles.h1}>Learn by watching it work</Text>
         <Text style={styles.lede}>
-          {lessonCount} short lessons in {chapters.length} chapters. Each one is a diagram you step through at your own pace.
+          {courses.length} courses, {lessonCount} short lessons. Every lesson is a diagram you step through, and many have a circuit you can play with.
         </Text>
 
-        {resume && (
+        {upNext && (
           <Pressable
-            onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: resume.lesson.id } })}
-            style={({ pressed }) => [styles.resume, pressed && { transform: [{ scale: 0.99 }] }]}
+            onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: upNext.lesson.id } })}
+            style={({ pressed }) => [styles.resume, { borderLeftColor: courseThemes[upNext.course.id].accent }, pressed && { transform: [{ scale: 0.99 }] }]}
             accessibilityRole="button"
           >
             <View style={{ flex: 1 }}>
-              <Text style={styles.resumeMeta}>
-                {started ? 'Up next' : 'Start here'} in chapter {resume.chapterIndex + 1}
-              </Text>
-              <Text style={styles.resumeTitle}>{resume.lesson.title}</Text>
-              <Text style={styles.resumeSub} numberOfLines={2}>
-                {resume.lesson.summary}
-              </Text>
+              <Text style={styles.resumeMeta}>Continue in {upNext.course.title}</Text>
+              <Text style={styles.resumeTitle}>{upNext.lesson.title}</Text>
             </View>
             <View style={styles.resumeBtn}>
-              <Text style={styles.resumeBtnText}>{started ? 'Continue' : 'Start'}</Text>
+              <Text style={styles.resumeBtnText}>Continue</Text>
             </View>
           </Pressable>
         )}
 
-        <View style={styles.sectionHead}>
-          <Text style={styles.h2}>Chapters</Text>
-          <Text style={styles.count}>
-            {done.size} of {lessonCount} done
-          </Text>
-        </View>
-
-        <View style={styles.list}>
-          {chapters.map((c, i) => {
-            const n = c.lessons.length;
-            const d = c.lessons.filter((l) => done.has(l.id)).length;
-            return (
-              <Pressable
-                key={c.id}
-                onPress={() => router.push({ pathname: '/chapter/[id]', params: { id: c.id } })}
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.row, i > 0 && styles.rowBorder, pressed && { backgroundColor: ink.raised }]}
-              >
-                <Text style={styles.num}>{i + 1}</Text>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.rowTitle}>{c.title}</Text>
-                  <View style={styles.rowMeta}>
-                    <View style={styles.bar}>
-                      <View style={[styles.barFill, { width: `${(d / n) * 100}%`, backgroundColor: d === n ? tones.done.edge : ink.accent }]} />
-                    </View>
-                    <Text style={styles.rowCount}>{d ? `${d}/${n}` : `${n} lessons`}</Text>
+        <Text style={styles.h2}>Courses</Text>
+        {courses.map((c) => {
+          const all = courseLessons(c);
+          const d = all.filter((l) => done.has(l.id)).length;
+          const t = courseThemes[c.id];
+          return (
+            <Pressable
+              key={c.id}
+              accessibilityRole="button"
+              onPress={() => router.push({ pathname: '/course/[id]', params: { id: c.id } })}
+              style={({ pressed }) => [styles.card, pressed && { backgroundColor: ink.raised }]}
+            >
+              <View style={[styles.swatch, { backgroundColor: t.accentSoft, borderColor: t.accent }]}>
+                <View style={[styles.swatchDot, { backgroundColor: t.accent }]} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.cardTitle}>{c.title}</Text>
+                <Text style={styles.cardSub}>{c.tagline}</Text>
+                <View style={styles.meta}>
+                  <View style={styles.bar}>
+                    <View style={[styles.barFill, { width: `${(d / all.length) * 100}%`, backgroundColor: t.accent }]} />
                   </View>
+                  <Text style={styles.count}>
+                    {d ? `${d}/${all.length}` : `${c.chapters.length} chapters, ${all.length} lessons`}
+                  </Text>
                 </View>
-                <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />
-              </Pressable>
-            );
-          })}
-        </View>
+              </View>
+              <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />
+            </Pressable>
+          );
+        })}
       </ScrollView>
     </SafeAreaView>
   );
@@ -119,34 +99,22 @@ const styles = StyleSheet.create({
   page: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 48, maxWidth: 640, width: '100%', alignSelf: 'center' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 40 },
   wordmark: { fontFamily: font.semibold, fontSize: 17, color: ink.text },
+  iconBtn: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card },
   h1: { fontFamily: font.medium, fontSize: 30, lineHeight: 36, color: ink.text, marginTop: 32, letterSpacing: -0.3 },
   lede: { fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: ink.secondary, marginTop: 12 },
-  resume: {
-    marginTop: 24,
-    padding: 16,
-    borderRadius: radius.card,
-    backgroundColor: ink.paper,
-    borderWidth: 1,
-    borderColor: ink.hairline,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-  },
+  resume: { marginTop: 24, padding: 16, borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, borderLeftWidth: 3, flexDirection: 'row', alignItems: 'center', gap: 16 },
   resumeMeta: { fontFamily: font.regular, fontSize: 13, color: ink.secondary },
-  resumeTitle: { fontFamily: font.medium, fontSize: 18, lineHeight: 24, color: ink.text, marginTop: 4 },
-  resumeSub: { fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: ink.secondary, marginTop: 4 },
+  resumeTitle: { fontFamily: font.medium, fontSize: 17, lineHeight: 22, color: ink.text, marginTop: 4 },
   resumeBtn: { height: 40, paddingHorizontal: 16, borderRadius: radius.control, backgroundColor: ink.text, justifyContent: 'center' },
   resumeBtnText: { fontFamily: font.medium, fontSize: 14, color: '#fff' },
-  sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 40, marginBottom: 8 },
-  h2: { fontFamily: font.medium, fontSize: 20, color: ink.text },
-  count: { fontFamily: font.mono, fontSize: 12, color: ink.muted },
-  list: { borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
-  rowBorder: { borderTopWidth: 1, borderTopColor: ink.hairline },
-  num: { width: 22, fontFamily: font.mono, fontSize: 13, color: ink.muted, fontVariant: ['tabular-nums'] },
-  rowTitle: { fontFamily: font.medium, fontSize: 16, color: ink.text },
-  rowMeta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
+  h2: { fontFamily: font.medium, fontSize: 20, color: ink.text, marginTop: 36, marginBottom: 12 },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, marginBottom: 10, borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline },
+  swatch: { width: 44, height: 44, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  swatchDot: { width: 12, height: 12, borderRadius: 6 },
+  cardTitle: { fontFamily: font.medium, fontSize: 17, color: ink.text },
+  cardSub: { fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: ink.secondary, marginTop: 2 },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 },
   bar: { flex: 1, height: 3, borderRadius: 2, backgroundColor: ink.raised, overflow: 'hidden' },
   barFill: { height: 3 },
-  rowCount: { fontFamily: font.mono, fontSize: 12, color: ink.muted, minWidth: 64, textAlign: 'right' },
+  count: { fontFamily: font.mono, fontSize: 11, color: ink.muted },
 });

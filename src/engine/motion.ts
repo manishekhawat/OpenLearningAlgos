@@ -11,6 +11,10 @@ AccessibilityInfo.isReduceMotionEnabled?.()
   .catch(() => {});
 
 export const ms = (d: number) => (reduceMotion ? 0 : d);
+export const isReduced = () => reduceMotion;
+export const setReduced = (v: boolean) => {
+  reduceMotion = v;
+};
 
 /** An animated number that eases to `value` whenever it changes. */
 export function useTo(value: number, duration: number = dur.move, delay = 0) {

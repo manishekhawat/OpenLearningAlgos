@@ -2,7 +2,9 @@ import type { Tone } from '../theme';
 import type {
   ArrayPanel,
   BucketsPanel,
+  CircuitPanel,
   CodePanel,
+  FlowPanel,
   GraphPanel,
   GridPanel,
   Item,
@@ -53,6 +55,14 @@ export const spans = (rows: SpansPanel['rows'], min: number, max: number, o: Opt
   max,
   ...o,
 });
+export const flow = (nodes: FlowPanel['nodes'], links: FlowPanel['links'], packets: FlowPanel['packets'] = [], o: Opt<FlowPanel, 'nodes' | 'links' | 'packets'> = {}): FlowPanel => ({
+  type: 'flow',
+  nodes,
+  links,
+  packets,
+  ...o,
+});
+export const circuit = (parts: CircuitPanel['parts'], wires: CircuitPanel['wires'], cols = 10, rows = 6, title?: string): CircuitPanel => ({ type: 'circuit', parts, wires, cols, rows, title });
 export const code = (lines: string[], at?: number, title?: string): CodePanel => ({ type: 'code', lines, at, title });
 
 /* ---------- items ---------- */

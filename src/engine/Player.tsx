@@ -51,7 +51,7 @@ export function Player({ lesson, width, onFinish }: { lesson: Lesson; width: num
       setPlaying(false);
       return;
     }
-    const t = setTimeout(() => setIdx((i) => i + 1), 1700);
+    const t = setTimeout(() => setIdx((i) => i + 1), 2600);
     return () => clearTimeout(t);
   }, [playing, idx, last]);
 
@@ -84,7 +84,7 @@ export function Player({ lesson, width, onFinish }: { lesson: Lesson; width: num
   return (
     <View style={{ width }}>
       <Pressable onPress={() => go(idx + 1)} accessibilityHint="Shows the next step">
-        <Stage step={step} width={width} />
+        <Stage step={step} width={width} stepKey={`${seed}-${idx}`} />
       </Pressable>
 
       {!!step.vars?.length && (
@@ -121,7 +121,7 @@ export function Player({ lesson, width, onFinish }: { lesson: Lesson; width: num
         )}
       </View>
       <View style={styles.track}>
-        <Animated.View style={[styles.fill, { width: fill }]} />
+        <Animated.View style={[styles.fill, { width: fill, backgroundColor: ink.accent }]} />
       </View>
 
       <View style={styles.controls}>

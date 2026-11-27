@@ -1,28 +1,20 @@
-# Algo Bytes
+# Open Learning Courses
 
-Data structures and algorithms, one step at a time. An Expo (React Native) app with 86 short lessons in 14 chapters. Every lesson is an animated diagram you step through, with a plain-language explanation, the code, and its time and space cost.
+Four courses in one Expo (React Native) app. Every lesson is an animated diagram you step through, with a plain-language explanation and the code or maths behind it. Many electronics and maker lessons also have a circuit you can switch on and change.
 
-| Chapter | Lessons |
-| --- | --- |
-| Foundations | 6 |
-| Two pointers | 7 |
-| Sliding window | 5 |
-| Binary search | 6 |
-| Sorting | 8 |
-| Hashing | 5 |
-| Linked lists | 6 |
-| Stacks and queues | 6 |
-| Recursion and backtracking | 6 |
-| Trees | 8 |
-| Heaps and priority queues | 5 |
-| Graphs | 8 |
-| Dynamic programming | 7 |
-| Greedy and strings | 3 |
+| Course | Chapters | Lessons |
+| --- | --- | --- |
+| Algorithms | 14 | 86 |
+| System design | 9 | 40 |
+| Electronics (with a components library) | 10 | 68 |
+| Arduino and Raspberry Pi | 8 | 36 |
+
+Arduino and Raspberry Pi covers: getting started (microcontroller or computer, board tours, power safety), Arduino basics, analog input and PWM, motors and sound, I²C/SPI/UART modules, Raspberry Pi basics with Python and gpiozero, Pi projects (PWM, I²C, a Flask dashboard, Pi 4 vs Pi 5), and using a Pi and an Arduino together on a Wi-Fi rover.
 
 ## Download the APK
 
 Every push to `main` builds an Android APK with GitHub Actions and attaches it to a release:
-**Releases › latest › AlgoBytes-N.apk**. Open it on your Android phone to install.
+**Releases › latest › OpenLearningCourses-N.apk**. Open it on your Android phone to install.
 
 ## Run it locally
 
@@ -31,21 +23,14 @@ npm install
 npx expo start
 ```
 
-Scan the QR code with Expo Go, or press `w` to open it in a browser.
-
 ## How it is built
 
 ```
-src/app/              screens (Expo Router): home, chapter, lesson
-src/course/           the 14 chapters; each lesson builds its own list of steps
-src/engine/           the diagram engine
-  types.ts            Step and Panel types (array, list, stack, tree, graph, grid, buckets, meter, spans, code)
-  build.ts            helpers for writing lessons (Tape, BST, heapTree, paint, ...)
-  panels/             one animated view per panel type
-  Stage.tsx           the dot-grid sheet diagrams sit on
-  Player.tsx          step controls, autoplay, notes
-src/state/progress    lesson progress, saved on the device
-src/theme.ts          colours, roles, type
+src/app/              screens (Expo Router): home, course, chapter, lesson, components, settings
+src/courses/          one folder per course; index.ts lists the courses
+src/engine/           the diagram engine: panel types, circuits, hands-on labs, the step player
+src/state/progress    progress and settings, saved on the device
+src/theme.ts          neutral palette plus one accent per course
 ```
 
 A lesson is plain data: `steps(rng)` returns a list of `{ panels, note, vars }`. Items keep stable ids between steps, so the engine can animate swaps, moves, insertions and removals.

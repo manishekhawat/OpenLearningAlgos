@@ -1,24 +1,24 @@
 {
   "expo": {
-    "name": "Algo Bytes",
-    "slug": "algo-bytes",
-    "version": "2.0.0",
+    "name": "Open Learning Courses",
+    "slug": "open-learning-courses",
+    "version": "3.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.manishekhawat.algobytes"
+      "bundleIdentifier": "com.manishekhawat.openlearningcourses"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#fafafa",
+        "backgroundColor": "#f8f8f7",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.manishekhawat.algobytes"
+      "package": "com.manishekhawat.openlearningcourses"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -27,8 +27,8 @@
       "expo-router",
       "expo-font"
     ],
-    "scheme": "algobytes",
-    "backgroundColor": "#fafafa",
+    "scheme": "openlearning",
+    "backgroundColor": "#f8f8f7",
     "experiments": {
       "typedRoutes": false
     }

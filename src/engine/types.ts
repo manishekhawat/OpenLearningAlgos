@@ -1,4 +1,4 @@
-import type { PtrColor, Tone } from '../theme';
+import type { PacketKind, PtrColor, Tone } from '../theme';
 
 export type Item = { id: string; v: string | number; tone?: Tone; tag?: string };
 export type Ptr = { at: number; label: string; color?: PtrColor };
@@ -101,7 +101,118 @@ export type CodePanel = {
   at?: number;
 };
 
+export type IconName =
+  | 'client'
+  | 'phone'
+  | 'user'
+  | 'dns'
+  | 'server'
+  | 'db'
+  | 'cache'
+  | 'lb'
+  | 'queue'
+  | 'cdn'
+  | 'storage'
+  | 'lock'
+  | 'gateway'
+  | 'worker'
+  | 'search'
+  | 'clock'
+  | 'chart'
+  | 'mail'
+  | 'globe'
+  | 'key'
+  | 'file'
+  | 'flag'
+  | 'bell'
+  | 'shield';
+
+export type FlowNode = {
+  id: string;
+  label: string;
+  icon?: IconName;
+  /** 0..1 across the stage. */
+  x: number;
+  y: number;
+  tone?: Tone;
+  /** Small mono line under the label, like a status or a number. */
+  sub?: string;
+  /** Box width in px, default 84. */
+  w?: number;
+};
+export type FlowLink = { a: string; b: string; tone?: Tone; dashed?: boolean; label?: string };
+export type Packet = { a: string; b: string; kind?: PacketKind; label?: string };
+export type FlowPanel = {
+  type: 'flow';
+  title?: string;
+  nodes: FlowNode[];
+  links: FlowLink[];
+  packets?: Packet[];
+  /** Height as a fraction of width, default 0.62. */
+  aspect?: number;
+};
+
+export type Pt = [number, number];
+export type TwoKind =
+  | 'battery'
+  | 'resistor'
+  | 'led'
+  | 'lamp'
+  | 'switch'
+  | 'button'
+  | 'cap'
+  | 'diode'
+  | 'zener'
+  | 'pot'
+  | 'ldr'
+  | 'thermistor'
+  | 'meter'
+  | 'buzzer'
+  | 'reed'
+  | 'ac';
+export type TwoPart = {
+  kind: TwoKind;
+  id: string;
+  a: Pt;
+  b: Pt;
+  label?: string;
+  /** Which side of the body the label sits on. */
+  side?: 1 | -1;
+  tone?: Tone;
+  /** Switch or button closed. */
+  on?: boolean;
+  /** LED or lamp brightness 0..1. */
+  glow?: number;
+  /** LED colour. */
+  color?: string;
+  /** Capacitor charge 0..1. */
+  fill?: number;
+  /** Meter letter and reading. */
+  mode?: 'V' | 'A' | 'Ω';
+  reading?: string;
+};
+export type Part =
+  | TwoPart
+  | { kind: 'npn' | 'pnp'; id: string; at: Pt; label?: string; tone?: Tone }
+  | { kind: 'chip'; id: string; at: Pt; w: number; h: number; label: string; tone?: Tone; pins?: { name: string; side: 'l' | 'r' | 't' | 'b'; pos: number }[] }
+  | { kind: 'gate'; id: string; at: Pt; gate: 'AND' | 'OR' | 'NOT' | 'NAND' | 'NOR' | 'XOR'; out?: 0 | 1; tone?: Tone }
+  | { kind: 'ground'; id: string; at: Pt }
+  | { kind: 'node'; id: string; at: Pt; label?: string; tone?: Tone }
+  | { kind: 'seg7'; id: string; at: Pt; segs: string }
+  | { kind: 'text'; id: string; at: Pt; text: string; tone?: Tone };
+export type Wire = { pts: Pt[]; flow?: number; tone?: Tone };
+export type CircuitPanel = {
+  type: 'circuit';
+  title?: string;
+  cols: number;
+  rows: number;
+  parts: Part[];
+  wires: Wire[];
+};
+
 export type Panel =
+  | CircuitPanel
+  | FlowPanel
   | ArrayPanel
   | ListPanel
   | StackPanel
@@ -136,6 +247,18 @@ export type Lesson = {
   /** If true the player offers new random numbers. */
   random?: boolean;
   steps: (rng: Rng) => Step[];
+  /** Component library keys used in this lesson. */
+  parts?: string[];
+  /** A hands-on circuit to play with. */
+  lab?: Lab;
+};
+
+export type LabControl = { id: string; label: string; options: string[]; initial?: number; part?: string };
+export type LabResult = { panel: CircuitPanel; readouts: { k: string; v: string; tone?: Tone }[]; note: string };
+export type Lab = {
+  intro: string;
+  controls: LabControl[];
+  run: (v: Record<string, number>, power: boolean) => LabResult;
 };
 
 export type Chapter = {
