@@ -1,85 +1,152 @@
 import { router } from 'expo-router';
+import { ChevronRight } from 'lucide-react-native';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useProgress } from '../components/Progress';
-import { lessons } from '../lessons/lessons';
-import { colors, mono, radius } from '../theme';
+import { chapters, lessonCount, locate } from '../course';
+import { useProgress } from '../state/progress';
+import { font, ink, radius, tones } from '../theme';
+
+/** Three tiles in a row, the middle one lifted: the app's mark. */
+function Mark() {
+  return (
+    <View style={{ flexDirection: 'row', gap: 3, alignItems: 'flex-end', height: 20 }}>
+      {[0, 1, 2].map((i) => (
+        <View
+          key={i}
+          style={{
+            width: 7,
+            height: i === 1 ? 14 : 10,
+            borderRadius: 2,
+            backgroundColor: i === 1 ? ink.accent : ink.text,
+          }}
+        />
+      ))}
+    </View>
+  );
+}
 
 export default function Home() {
-  const { done } = useProgress();
+  const { done, last } = useProgress();
+
+  const resume = useMemo(() => {
+    if (last) {
+      const at = locate(last);
+      if (at && !done.has(at.lesson.id)) return at;
+      if (at?.next) return locate(at.next.id);
+    }
+    for (const c of chapters) for (const l of c.lessons) if (!done.has(l.id)) return locate(l.id);
+    return locate(chapters[0].lessons[0].id);
+  }, [last, done]);
+
+  const started = done.size > 0 || !!last;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.kicker}>ALGO BYTES</Text>
-        <Text style={styles.title}>Algorithm patterns, one tap at a time</Text>
-        <Text style={styles.sub}>
-          Six patterns that solve a huge share of coding interview problems. Each lesson is a short idea and a live demo you can
-          step through.
-        </Text>
-
-        <View style={styles.progressRow}>
-          <Text style={styles.progressText}>
-            {done.size} of {lessons.length} watched
-          </Text>
-          <View style={styles.dots}>
-            {lessons.map((l) => (
-              <View key={l.id} style={[styles.dot, { backgroundColor: done.has(l.id) ? l.color : colors.border }]} />
-            ))}
-          </View>
+      <ScrollView contentContainerStyle={styles.page}>
+        <View style={styles.brand}>
+          <Mark />
+          <Text style={styles.wordmark}>Algo Bytes</Text>
         </View>
 
-        {lessons.map((l) => (
+        <Text style={styles.h1}>Data structures and algorithms, one step at a time</Text>
+        <Text style={styles.lede}>
+          {lessonCount} short lessons in {chapters.length} chapters. Each one is a diagram you step through at your own pace.
+        </Text>
+
+        {resume && (
           <Pressable
-            key={l.id}
+            onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: resume.lesson.id } })}
+            style={({ pressed }) => [styles.resume, pressed && { transform: [{ scale: 0.99 }] }]}
             accessibilityRole="button"
-            onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: l.id } })}
-            style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}
           >
-              <View style={[styles.badge, { backgroundColor: l.color + '22', borderColor: l.color }]}>
-                <Text style={[styles.badgeText, { color: l.color }]}>{String(l.number).padStart(2, '0')}</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.cardTitle}>{l.title}</Text>
-                <Text style={styles.cardTag}>{l.tagline}</Text>
-              </View>
-              {done.has(l.id) ? (
-                <Text style={[styles.check, { color: l.color }]}>✓ done</Text>
-              ) : (
-                <Text style={styles.chev}>›</Text>
-              )}
+            <View style={{ flex: 1 }}>
+              <Text style={styles.resumeMeta}>
+                {started ? 'Up next' : 'Start here'} in chapter {resume.chapterIndex + 1}
+              </Text>
+              <Text style={styles.resumeTitle}>{resume.lesson.title}</Text>
+              <Text style={styles.resumeSub} numberOfLines={2}>
+                {resume.lesson.summary}
+              </Text>
+            </View>
+            <View style={styles.resumeBtn}>
+              <Text style={styles.resumeBtnText}>{started ? 'Continue' : 'Start'}</Text>
+            </View>
           </Pressable>
-        ))}
+        )}
+
+        <View style={styles.sectionHead}>
+          <Text style={styles.h2}>Chapters</Text>
+          <Text style={styles.count}>
+            {done.size} of {lessonCount} done
+          </Text>
+        </View>
+
+        <View style={styles.list}>
+          {chapters.map((c, i) => {
+            const n = c.lessons.length;
+            const d = c.lessons.filter((l) => done.has(l.id)).length;
+            return (
+              <Pressable
+                key={c.id}
+                onPress={() => router.push({ pathname: '/chapter/[id]', params: { id: c.id } })}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.row, i > 0 && styles.rowBorder, pressed && { backgroundColor: ink.raised }]}
+              >
+                <Text style={styles.num}>{i + 1}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.rowTitle}>{c.title}</Text>
+                  <View style={styles.rowMeta}>
+                    <View style={styles.bar}>
+                      <View style={[styles.barFill, { width: `${(d / n) * 100}%`, backgroundColor: d === n ? tones.done.edge : ink.accent }]} />
+                    </View>
+                    <Text style={styles.rowCount}>{d ? `${d}/${n}` : `${n} lessons`}</Text>
+                  </View>
+                </View>
+                <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />
+              </Pressable>
+            );
+          })}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: 16, paddingBottom: 40, gap: 12, maxWidth: 560, width: '100%', alignSelf: 'center' },
-  kicker: { color: colors.pointerA, fontFamily: mono, fontSize: 12, letterSpacing: 2, marginTop: 12 },
-  title: { color: colors.text, fontSize: 30, fontWeight: '800', lineHeight: 36 },
-  sub: { color: colors.muted, fontSize: 15, lineHeight: 22 },
-  progressRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginVertical: 6 },
-  progressText: { color: colors.muted, fontSize: 13 },
-  dots: { flexDirection: 'row', gap: 6 },
-  dot: { width: 18, height: 6, borderRadius: 3 },
-  card: {
+  safe: { flex: 1, backgroundColor: ink.bg },
+  page: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 48, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 40 },
+  wordmark: { fontFamily: font.semibold, fontSize: 17, color: ink.text },
+  h1: { fontFamily: font.medium, fontSize: 30, lineHeight: 36, color: ink.text, marginTop: 32, letterSpacing: -0.3 },
+  lede: { fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: ink.secondary, marginTop: 12 },
+  resume: {
+    marginTop: 24,
+    padding: 16,
+    borderRadius: radius.card,
+    backgroundColor: ink.paper,
+    borderWidth: 1,
+    borderColor: ink.hairline,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 14,
+    gap: 16,
   },
-  badge: { width: 46, height: 46, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  badgeText: { fontFamily: mono, fontWeight: '800', fontSize: 15 },
-  cardTitle: { color: colors.text, fontSize: 17, fontWeight: '700' },
-  cardTag: { color: colors.muted, fontSize: 13, marginTop: 2 },
-  chev: { color: colors.faint, fontSize: 26, marginRight: 4 },
-  check: { fontSize: 12, fontWeight: '700' },
+  resumeMeta: { fontFamily: font.regular, fontSize: 13, color: ink.secondary },
+  resumeTitle: { fontFamily: font.medium, fontSize: 18, lineHeight: 24, color: ink.text, marginTop: 4 },
+  resumeSub: { fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: ink.secondary, marginTop: 4 },
+  resumeBtn: { height: 40, paddingHorizontal: 16, borderRadius: radius.control, backgroundColor: ink.text, justifyContent: 'center' },
+  resumeBtnText: { fontFamily: font.medium, fontSize: 14, color: '#fff' },
+  sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 40, marginBottom: 8 },
+  h2: { fontFamily: font.medium, fontSize: 20, color: ink.text },
+  count: { fontFamily: font.mono, fontSize: 12, color: ink.muted },
+  list: { borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
+  rowBorder: { borderTopWidth: 1, borderTopColor: ink.hairline },
+  num: { width: 22, fontFamily: font.mono, fontSize: 13, color: ink.muted, fontVariant: ['tabular-nums'] },
+  rowTitle: { fontFamily: font.medium, fontSize: 16, color: ink.text },
+  rowMeta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
+  bar: { flex: 1, height: 3, borderRadius: 2, backgroundColor: ink.raised, overflow: 'hidden' },
+  barFill: { height: 3 },
+  rowCount: { fontFamily: font.mono, fontSize: 12, color: ink.muted, minWidth: 64, textAlign: 'right' },
 });

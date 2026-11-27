@@ -1,50 +1,53 @@
 # Algo Bytes
 
-Algorithm patterns, one tap at a time. An Expo (React Native) app with six interactive lessons:
+Data structures and algorithms, one step at a time. An Expo (React Native) app with 86 short lessons in 14 chapters. Every lesson is an animated diagram you step through, with a plain-language explanation, the code, and its time and space cost.
 
-1. Two Pointers
-2. Sliding Window
-3. Binary Search
-4. Fast & Slow Pointers
-5. Prefix Sums
-6. Kadane's Max Run
+| Chapter | Lessons |
+| --- | --- |
+| Foundations | 6 |
+| Two pointers | 7 |
+| Sliding window | 5 |
+| Binary search | 6 |
+| Sorting | 8 |
+| Hashing | 5 |
+| Linked lists | 6 |
+| Stacks and queues | 6 |
+| Recursion and backtracking | 6 |
+| Trees | 8 |
+| Heaps and priority queues | 5 |
+| Graphs | 8 |
+| Dynamic programming | 7 |
+| Greedy and strings | 3 |
 
-Each lesson has a short idea, a step-through demo with animated pointers (Play / Back / Next / New numbers), the code, and when to use it.
+## Download the APK
 
-## Run it on your phone
+Every push to `main` builds an Android APK with GitHub Actions and attaches it to a release:
+**Releases › latest › AlgoBytes-N.apk**. Open it on your Android phone to install.
 
-You need Node.js 20+ on your computer and the **Expo Go** app on your phone (Play Store / App Store).
+## Run it locally
 
 ```bash
 npm install
 npx expo start
 ```
 
-Scan the QR code with Expo Go (Android) or the Camera app (iPhone). Phone and computer must be on the same Wi-Fi, or run `npx expo start --tunnel`.
+Scan the QR code with Expo Go, or press `w` to open it in a browser.
 
-## Download the APK
-
-Every push to `main` builds an APK with GitHub Actions and attaches it to a release:
-**Releases › latest › AlgoBytes-N.apk**. Open it on your Android phone to install.
-
-## Build with EAS (optional)
-
-```bash
-npm install -g eas-cli
-eas login
-eas build --platform android --profile preview   # gives you an .apk to install
-eas build --platform ios                         # needs an Apple developer account
-```
-
-## Project layout
+## How it is built
 
 ```
-src/app/            screens (Expo Router)
-  index.tsx         lesson list
-  lesson/[id].tsx   lesson screen
-src/components/     Visualizer (step-through demo), progress tracking
-src/lessons/        lesson content + step generators for each algorithm
-src/theme.ts        colors and fonts
+src/app/              screens (Expo Router): home, chapter, lesson
+src/course/           the 14 chapters; each lesson builds its own list of steps
+src/engine/           the diagram engine
+  types.ts            Step and Panel types (array, list, stack, tree, graph, grid, buckets, meter, spans, code)
+  build.ts            helpers for writing lessons (Tape, BST, heapTree, paint, ...)
+  panels/             one animated view per panel type
+  Stage.tsx           the dot-grid sheet diagrams sit on
+  Player.tsx          step controls, autoplay, notes
+src/state/progress    lesson progress, saved on the device
+src/theme.ts          colours, roles, type
 ```
 
-To add a lesson, add an object to `src/lessons/lessons.ts` with a `makeInput()` and a `run()` that returns a list of steps.
+A lesson is plain data: `steps(rng)` returns a list of `{ panels, note, vars }`. Items keep stable ids between steps, so the engine can animate swaps, moves, insertions and removals.
+
+Design pass follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0).

@@ -1,77 +1,92 @@
-import { Stack, router, useLocalSearchParams } from 'expo-router';
-import { useCallback } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { ChevronRight } from 'lucide-react-native';
+import { useCallback, useEffect } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-import { useProgress } from '../../components/Progress';
-import { Visualizer } from '../../components/Visualizer';
-import { getLesson, lessons } from '../../lessons/lessons';
-import { colors, mono, radius } from '../../theme';
+import { locate } from '../../course';
+import { Player } from '../../engine/Player';
+import { useProgress } from '../../state/progress';
+import { font, ink, radius } from '../../theme';
+
+const PAD = 20;
 
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const lesson = getLesson(String(id));
-  const { markDone } = useProgress();
+  const at = locate(String(id));
+  const { markDone, visit } = useProgress();
+  const { width } = useWindowDimensions();
+  const contentW = Math.min(width, 640) - PAD * 2;
+
+  const lessonId = at?.lesson.id;
+  useEffect(() => {
+    if (lessonId) visit(lessonId);
+  }, [lessonId, visit]);
+
   const onFinish = useCallback(() => {
-    if (lesson) markDone(lesson.id);
-  }, [lesson, markDone]);
+    if (lessonId) markDone(lessonId);
+  }, [lessonId, markDone]);
 
-  if (!lesson) {
-    return (
-      <View style={styles.missing}>
-        <Text style={styles.body}>Lesson not found.</Text>
-      </View>
-    );
-  }
-
-  const next = lessons[lesson.number] as (typeof lessons)[number] | undefined;
+  if (!at) return <Text style={{ padding: 20 }}>Lesson not found</Text>;
+  const { lesson, chapter, chapterIndex, index, next } = at;
 
   return (
     <>
-      <Stack.Screen options={{ title: lesson.title }} />
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.kicker, { color: lesson.color }]}>PATTERN {String(lesson.number).padStart(2, '0')}</Text>
-        <Text style={styles.title}>{lesson.title}</Text>
-        <Text style={styles.tagline}>{lesson.tagline}</Text>
-        <View style={styles.chips}>
-          <Chip label="time" value={lesson.time} />
-          <Chip label="space" value={lesson.space} />
+      <Stack.Screen options={{ title: chapter.title }} />
+      <ScrollView contentContainerStyle={styles.page}>
+        <Text style={styles.meta}>
+          Lesson {chapterIndex + 1}.{index + 1}
+        </Text>
+        <Text style={styles.h1}>{lesson.title}</Text>
+        <Text style={styles.lede}>{lesson.summary}</Text>
+
+        <View style={{ marginTop: 20 }}>
+          <Player key={lesson.id} lesson={lesson} width={contentW} onFinish={onFinish} />
         </View>
 
-        <Section title="The idea" />
-        {lesson.idea.map((line, i) => (
-          <View key={i} style={styles.ideaRow}>
-            <View style={[styles.ideaNum, { borderColor: lesson.color }]}>
-              <Text style={[styles.ideaNumText, { color: lesson.color }]}>{i + 1}</Text>
-            </View>
-            <Text style={[styles.body, { flex: 1 }]}>{line}</Text>
-          </View>
+        <Text style={styles.h2}>How it works</Text>
+        {lesson.points.map((p, i) => (
+          <Text key={i} style={styles.body}>
+            {p}
+          </Text>
         ))}
 
-        <Section title="Watch it work" hint="Tap Next, or Play to animate. New gives you fresh numbers." />
-        <Visualizer key={lesson.id} lesson={lesson} onFinish={onFinish} />
+        {(lesson.time || lesson.space) && (
+          <View style={styles.cost}>
+            {lesson.time && (
+              <View style={styles.costCell}>
+                <Text style={styles.costLabel}>Time</Text>
+                <Text style={styles.costValue}>{lesson.time}</Text>
+              </View>
+            )}
+            {lesson.space && (
+              <View style={[styles.costCell, lesson.time ? styles.costDivider : null]}>
+                <Text style={styles.costLabel}>Extra space</Text>
+                <Text style={styles.costValue}>{lesson.space}</Text>
+              </View>
+            )}
+          </View>
+        )}
 
-        <Section title="The code" />
-        <ScrollView horizontal style={styles.codeBox} contentContainerStyle={{ padding: 14 }}>
-          <Text style={styles.code}>{lesson.code}</Text>
-        </ScrollView>
-
-        <Section title="Reach for it when" />
-        <View style={styles.card}>
-          {lesson.whenToUse.map((w, i) => (
-            <Text key={i} style={[styles.body, i > 0 && { marginTop: 8 }]}>
-              <Text style={{ color: lesson.color }}>→ </Text>
-              {w}
-            </Text>
-          ))}
-        </View>
+        {lesson.code && (
+          <>
+            <Text style={styles.h2}>In code</Text>
+            <ScrollView horizontal style={styles.codeBox} contentContainerStyle={{ padding: 16 }} showsHorizontalScrollIndicator={false}>
+              <Text style={styles.code}>{lesson.code.replace(/^ +/gm, (m) => '\u00a0'.repeat(m.length))}</Text>
+            </ScrollView>
+          </>
+        )}
 
         {next && (
           <Pressable
             accessibilityRole="button"
             onPress={() => router.replace({ pathname: '/lesson/[id]', params: { id: next.id } })}
-            style={({ pressed }) => [styles.next, { borderColor: next.color }, pressed && { opacity: 0.8 }]}>
-              <Text style={styles.nextLabel}>Next pattern</Text>
-              <Text style={[styles.nextTitle, { color: next.color }]}>{next.title} →</Text>
+            style={({ pressed }) => [styles.next, pressed && { backgroundColor: ink.raised }]}
+          >
+            <View style={{ flex: 1 }}>
+              <Text style={styles.nextLabel}>Next lesson</Text>
+              <Text style={styles.nextTitle}>{next.title}</Text>
+            </View>
+            <ChevronRight size={20} strokeWidth={1.5} color={ink.secondary} />
           </Pressable>
         )}
       </ScrollView>
@@ -79,64 +94,37 @@ export default function LessonScreen() {
   );
 }
 
-function Section({ title, hint }: { title: string; hint?: string }) {
-  return (
-    <View style={{ marginTop: 22, marginBottom: 10 }}>
-      <Text style={styles.section}>{title}</Text>
-      {hint && <Text style={styles.hint}>{hint}</Text>}
-    </View>
-  );
-}
-
-function Chip({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={styles.chip}>
-      <Text style={styles.chipLabel}>{label}</Text>
-      <Text style={styles.chipValue}>{value}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  content: { padding: 16, paddingBottom: 48, maxWidth: 560, width: '100%', alignSelf: 'center' },
-  missing: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
-  kicker: { fontFamily: mono, fontSize: 12, letterSpacing: 2 },
-  title: { color: colors.text, fontSize: 30, fontWeight: '800', marginTop: 4 },
-  tagline: { color: colors.muted, fontSize: 16, marginTop: 2 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
-  chip: {
+  page: { paddingHorizontal: PAD, paddingTop: 4, paddingBottom: 56, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  meta: { fontFamily: font.mono, fontSize: 12, color: ink.muted },
+  h1: { fontFamily: font.medium, fontSize: 26, lineHeight: 32, color: ink.text, marginTop: 4, letterSpacing: -0.2 },
+  lede: { fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: ink.secondary, marginTop: 6 },
+  h2: { fontFamily: font.medium, fontSize: 18, color: ink.text, marginTop: 36, marginBottom: 8 },
+  body: { fontFamily: font.regular, fontSize: 16, lineHeight: 25, color: ink.text, marginBottom: 12 },
+  cost: {
     flexDirection: 'row',
-    gap: 6,
+    marginTop: 8,
+    borderRadius: radius.control,
     borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    borderColor: ink.hairline,
+    backgroundColor: ink.card,
   },
-  chipLabel: { color: colors.muted, fontSize: 12, fontFamily: mono },
-  chipValue: { color: colors.text, fontSize: 12, fontWeight: '700', fontFamily: mono },
-  section: { color: colors.text, fontSize: 19, fontWeight: '800' },
-  hint: { color: colors.muted, fontSize: 13, marginTop: 3 },
-  ideaRow: { flexDirection: 'row', gap: 12, marginBottom: 12, alignItems: 'flex-start' },
-  ideaNum: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  ideaNumText: { fontWeight: '800', fontSize: 13 },
-  body: { color: colors.text, fontSize: 15, lineHeight: 22 },
-  codeBox: { backgroundColor: '#0A0D12', borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
-  code: { color: '#C9D4E5', fontFamily: mono, fontSize: 13, lineHeight: 20 },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 14,
-  },
+  costCell: { flex: 1, paddingVertical: 12, paddingHorizontal: 16 },
+  costDivider: { borderLeftWidth: 1, borderLeftColor: ink.hairline },
+  costLabel: { fontFamily: font.regular, fontSize: 13, color: ink.secondary },
+  costValue: { fontFamily: font.monoMedium, fontSize: 15, color: ink.text, marginTop: 2 },
+  codeBox: { borderRadius: radius.card, backgroundColor: '#18181b' },
+  code: { fontFamily: font.mono, fontSize: 13, lineHeight: 20, color: '#e4e4e7' },
   next: {
-    marginTop: 28,
-    borderWidth: 1,
-    borderRadius: radius.md,
+    marginTop: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
     padding: 16,
-    backgroundColor: colors.card,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    borderColor: ink.hairline,
+    backgroundColor: ink.card,
   },
-  nextLabel: { color: colors.muted, fontSize: 12, fontFamily: mono },
-  nextTitle: { fontSize: 18, fontWeight: '800', marginTop: 4 },
+  nextLabel: { fontFamily: font.regular, fontSize: 13, color: ink.secondary },
+  nextTitle: { fontFamily: font.medium, fontSize: 17, color: ink.text, marginTop: 2 },
 });
