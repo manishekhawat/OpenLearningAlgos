@@ -3,6 +3,9 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'system-design/**'
+      - '.github/workflows/system-design-apk.yml'
   workflow_dispatch:
 
 permissions:

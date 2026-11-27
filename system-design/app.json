@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "System Bytes",
+    "slug": "system-bytes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.manishekhawat.systembytes"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#f7f8f8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.manishekhawat.systembytes"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "scheme": "systembytes",
+    "backgroundColor": "#f7f8f8",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
