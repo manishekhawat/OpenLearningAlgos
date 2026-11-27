@@ -22,7 +22,12 @@ npx expo start
 
 Scan the QR code with Expo Go (Android) or the Camera app (iPhone). Phone and computer must be on the same Wi-Fi, or run `npx expo start --tunnel`.
 
-## Build an installable app
+## Download the APK
+
+Every push to `main` builds an APK with GitHub Actions and attaches it to a release:
+**Releases › latest › AlgoBytes-N.apk**. Open it on your Android phone to install.
+
+## Build with EAS (optional)
 
 ```bash
 npm install -g eas-cli
