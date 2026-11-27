@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - 'system-design/**'
       - '.github/workflows/system-design-apk.yml'
+      - 'electronics/**'
+      - '.github/workflows/electronics-apk.yml'
   workflow_dispatch:
 
 permissions:
