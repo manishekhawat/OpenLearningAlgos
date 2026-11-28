@@ -1,4 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { NotFound } from '../../components/NotFound';
 import { Check, ChevronRight, ListChecks } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -11,8 +12,8 @@ export default function ChapterScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   useContent();
   const found = findChapter(String(id));
-  const { done } = useProgress();
-  if (!found) return <Text style={{ padding: 20 }}>Chapter not found</Text>;
+  const { done, quiz } = useProgress();
+  if (!found) return <NotFound what="Chapter" />;
   const { chapter, course, index: ci } = found;
   applyCourse(course.id);
   const d = chapter.lessons.filter((l) => done.has(l.id)).length;
@@ -61,7 +62,7 @@ export default function ChapterScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.rowTitle}>Check what you learned</Text>
               <Text style={styles.rowSub}>
-                {[chapter.doc.quiz?.length ? `${chapter.doc.quiz.length} questions` : '', chapter.doc.exercises?.length ? `${chapter.doc.exercises.length} exercise${chapter.doc.exercises.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ')}
+                {[quiz[chapter.id] ? `Best ${quiz[chapter.id].best}/${quiz[chapter.id].total}` : '', chapter.doc.quiz?.length ? `${chapter.doc.quiz.length} questions` : '', chapter.doc.exercises?.length ? `${chapter.doc.exercises.length} exercise${chapter.doc.exercises.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ')}
               </Text>
             </View>
             <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />

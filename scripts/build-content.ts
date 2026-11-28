@@ -30,7 +30,7 @@ const read = <T,>(p: string): T | undefined => (existsSync(p) ? (JSON.parse(read
 type Extras = { chapters?: Record<string, { quiz?: Question[]; exercises?: Exercise[] }>; lessons?: Record<string, { quiz?: Question[]; exercises?: Exercise[] }> };
 type Additions = { chapters: (Partial<ChapterDoc> & { id: string; lessons: LessonDoc[] })[] };
 
-const AREA: Record<string, ModuleDoc['area']> = { algorithms: 'Computer science', 'system-design': 'Software engineering', electronics: 'Electronics', makers: 'Embedded systems' };
+const AREA: Record<string, ModuleDoc['area']> = { algorithms: 'Computer science', 'system-design': 'Software engineering', networking: 'Computer science', electronics: 'Electronics', makers: 'Embedded systems' };
 const short = (id: string) => id.slice(id.indexOf('~') + 1);
 const ns = (mod: string, id: string) => (id.includes('~') ? id : `${mod}~${id}`);
 
@@ -232,6 +232,9 @@ for (const m of modules) {
   writeFileSync(join(OUT, 'modules', `${m.id}.json`), body);
   index.modules.push({ id: m.id, title: m.title, file: `modules/${m.id}.json`, version: createHash('sha1').update(body).digest('hex').slice(0, 12), schema: m.schema });
 }
+// Keep the old timestamp when nothing changed, so re-running the build is a no-op (CI checks this).
+const prev = read<ContentIndex>(join(OUT, 'index.json'));
+if (prev && JSON.stringify(prev.modules) === JSON.stringify(index.modules)) index.updated = prev.updated;
 writeFileSync(join(OUT, 'index.json'), JSON.stringify(index, null, 1));
 
 // Static requires so the app bundles a copy of every pack.

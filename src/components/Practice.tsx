@@ -1,12 +1,26 @@
 import { Check, ChevronDown, ChevronUp, X } from 'lucide-react-native';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Exercise, Question } from '../content/schema';
 import { font, ink, radius, tones } from '../theme';
 
 /** Multiple choice, one question at a time, with the reason shown after each answer. */
-export function Quiz({ questions, onDone }: { questions: Question[]; onDone?: (score: number) => void }) {
+/** A stable shuffle per question, so the right answer is not always in the same place. */
+function shuffled(q: Question) {
+  let h = 2166136261;
+  for (const ch of q.q) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    const j = h % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { q: q.q, explain: q.explain, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+
+export function Quiz({ questions: raw, onDone }: { questions: Question[]; onDone?: (score: number, total: number) => void }) {
+  const questions = useMemo(() => raw.map(shuffled), [raw]);
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -34,7 +48,7 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone?: (s
   };
   const next = () => {
     const last = at + 1 >= questions.length;
-    if (last) onDone?.(score);
+    if (last) onDone?.(score, questions.length);
     setAt((a) => a + 1);
     setPicked(null);
   };

@@ -151,7 +151,7 @@ export const data: Chapter = {
           placed[k].push({ id: 'u' + id, v: id, tone: 'visited' });
           s.push(view(k, `User ${id}: ${id} mod 3 = ${k}, so it lives on shard ${k}.`));
         }
-        s.push(view(2, 'Looking up user 29 touches only shard 2. Each shard holds a third of the data and a third of the writes.'));
+        s.push(view(2, 'Looking up user 29 touches only shard 2. With many users, each shard ends up with about a third of the data and the writes.'));
         s.push(view(null, 'But "count all users in Pune" must ask every shard and combine the answers. And with mod 3, adding a fourth shard moves most users. Consistent hashing, next, softens that.'));
         return s;
       },

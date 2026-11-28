@@ -1,0 +1,44 @@
+{
+  "chapters": {
+    "layers": {
+      "quiz": [
+        { "q": "Which layer adds the source and destination IP addresses?", "options": ["Application", "Transport", "Internet", "Link"], "answer": 2, "explain": "IP, the internet layer, carries addresses end to end. TCP adds ports; Wi-Fi or Ethernet adds hardware addresses." },
+        { "q": "How many usable device addresses does a /24 network have?", "options": ["24", "254", "256", "65,534"], "answer": 1, "explain": "2⁸ = 256 addresses, minus the network and broadcast addresses." },
+        { "q": "ARP finds…", "options": ["The IP address for a name", "The MAC address for an IP address", "The fastest route", "A free port"], "answer": 1, "explain": "It asks the local network who owns an IP address and learns their hardware address." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Is 192.168.1.200 on the same /24 network as 192.168.1.20? What about 192.168.2.20?", "solution": "192.168.1.200 is: the first three bytes match. 192.168.2.20 is not, so traffic to it goes through the router." }]
+    },
+    "routing": {
+      "quiz": [
+        { "q": "What stops a packet circling forever in a routing loop?", "options": ["Its checksum", "The TTL counter reaching zero", "The firewall", "DNS"], "answer": 1, "explain": "Each router lowers TTL by one and drops the packet at zero." },
+        { "q": "NAT lets many home devices…", "options": ["Share one public IPv4 address", "Use IPv6", "Skip DNS", "Avoid TCP"], "answer": 0, "explain": "The router rewrites private addresses and ports to its public one and tracks the mapping." },
+        { "q": "The four DHCP messages in order are…", "options": ["Request, Offer, Discover, Ack", "Discover, Offer, Request, Ack", "Offer, Discover, Ack, Request", "Syn, Syn-Ack, Ack, Fin"], "answer": 1, "explain": "DORA: Discover, Offer, Request, Acknowledge." }
+      ],
+      "exercises": [{ "kind": "measure", "prompt": "Run traceroute (or tracert on Windows) to a website. How many hops is it, and where does the time jump?", "solution": "Typically 8–15 hops. A big jump usually marks a long-distance link, such as crossing an ocean." }]
+    },
+    "transport": {
+      "quiz": [
+        { "q": "The TCP handshake is…", "options": ["SYN, ACK", "SYN, SYN-ACK, ACK", "HELLO, CERT, DONE", "DISCOVER, OFFER"], "answer": 1, "explain": "Three messages agree on the starting sequence numbers." },
+        { "q": "What does TCP do when a segment is lost?", "options": ["Ignores it", "Resends it after a timeout or duplicate ACKs", "Closes the connection", "Switches to UDP"], "answer": 1, "explain": "Missing acknowledgements trigger a resend, and the receiver reorders the data." },
+        { "q": "Which suits a live video call best?", "options": ["TCP", "UDP", "FTP", "SMTP"], "answer": 1, "explain": "A late frame is useless, so it is better to skip it than wait for a resend." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Slow start begins with 1 segment and doubles each round trip. How many round trips until 32 segments are in flight?", "solution": "1, 2, 4, 8, 16, 32: five doublings, so during the sixth round trip." }]
+    },
+    "web": {
+      "quiz": [
+        { "q": "Which DNS record gives an IPv6 address?", "options": ["A", "AAAA", "MX", "CNAME"], "answer": 1, "explain": "A is IPv4, AAAA is IPv6." },
+        { "q": "A 404 status means…", "options": ["Server error", "Not found", "Moved permanently", "OK"], "answer": 1, "explain": "4xx codes mean the request was wrong; 404 is not found." },
+        { "q": "What does the TLS certificate prove?", "options": ["The site is fast", "The server really owns the name you typed", "The connection uses UDP", "The page has no bugs"], "answer": 1, "explain": "A trusted authority signed it for that name; the browser checks the signature and name." }
+      ],
+      "exercises": [{ "kind": "measure", "prompt": "Open your browser's developer tools, Network tab, and reload a page. How many requests did it make, and which took longest?", "solution": "Usually dozens: the HTML first, then styles, scripts, fonts and images. Large images or slow third-party scripts are often the longest." }]
+    },
+    "links": {
+      "quiz": [
+        { "q": "A switch decides where to send a frame by…", "options": ["The IP address", "The MAC address it learned on each port", "The TTL", "The port number"], "answer": 1, "explain": "It learns which MAC addresses live on which port." },
+        { "q": "Loading a web page with many small requests depends mostly on…", "options": ["Bandwidth", "Latency", "Screen size", "Disk speed"], "answer": 1, "explain": "Each round trip waits on latency; the data itself is small." },
+        { "q": "A sensible firewall default for a server is…", "options": ["Allow everything", "Deny incoming except what the service needs", "Deny everything outgoing", "Allow port 3306 from anywhere"], "answer": 1, "explain": "Open only the ports the service needs, such as 443." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "You download a 500 MB file on a 50 Mb/s connection. Roughly how long does it take?", "solution": "500 MB = 4,000 Mb; 4,000 ÷ 50 = 80 seconds, plus a little overhead." }]
+    }
+  }
+}

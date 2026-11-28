@@ -5,6 +5,7 @@ export const bundledIndex = require('../../content/index.json') as ContentIndex;
 export const bundledModules: Record<string, () => ModuleDoc> = {
   'algorithms': () => require('../../content/modules/algorithms.json') as ModuleDoc,
   'system-design': () => require('../../content/modules/system-design.json') as ModuleDoc,
+  'networking': () => require('../../content/modules/networking.json') as ModuleDoc,
   'electronics': () => require('../../content/modules/electronics.json') as ModuleDoc,
   'makers': () => require('../../content/modules/makers.json') as ModuleDoc,
   'robotics': () => require('../../content/modules/robotics.json') as ModuleDoc,

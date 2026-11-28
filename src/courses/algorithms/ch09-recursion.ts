@@ -71,7 +71,7 @@ export const recursion: Chapter = {
       points: [
         'fib(n) = fib(n − 1) + fib(n − 2). Each call makes two more calls, so the calls form a tree.',
         'The tree reveals the cost. Its size roughly doubles with each extra n, so naive Fibonacci is exponential, about O(2ⁿ).',
-        'It also reveals the waste: the same calls, like fib(2), appear again and again. Remembering their answers is the idea behind dynamic programming, two chapters from now.',
+        'It also reveals the waste: the same calls, like fib(2), appear again and again. Remembering their answers is the idea behind dynamic programming, in the Dynamic programming chapter.',
       ],
       code: `function fib(n) {
   if (n < 2) return n;

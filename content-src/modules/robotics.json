@@ -3,7 +3,7 @@
  "id": "robotics",
  "title": "Robotics",
  "tagline": "How a robot senses, decides and moves",
- "blurb": "A starter module written entirely as a content pack: no app update was needed to add it.",
+ "blurb": "Build a small rover in your head first: the loop every robot runs, bumper switches, and measuring distance with sound.",
  "area": "Robotics",
  "codeLabel": "Code",
  "codeStyle": "code",

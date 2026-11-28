@@ -46,7 +46,7 @@ export default function SettingsScreen() {
           <View style={styles.row}>
             <View style={{ flex: 1 }}>
               <Text style={styles.title}>
-                {courses.length} modules, {lessonCount} lessons
+                {courses.length} courses, {lessonCount} lessons
               </Text>
               <Text style={styles.sub}>{statusText}</Text>
               <Text style={styles.sub}>Content from {content.index.updated.slice(0, 10)}</Text>

@@ -1,4 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { NotFound } from '../../components/NotFound';
 import { Box, ChevronRight, PenLine } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -20,7 +21,7 @@ const PAD = 20;
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const at = locate(String(id));
-  const { markDone, visit } = useProgress();
+  const { markDone, visit, saveQuiz } = useProgress();
   const { width } = useWindowDimensions();
   const contentW = Math.min(width, 640) - PAD * 2;
   const [tab, setTab] = useState<'overview' | 'parts' | 'lab' | 'maths' | 'practice'>('overview');
@@ -37,7 +38,7 @@ export default function LessonScreen() {
     if (lessonId) markDone(lessonId);
   }, [lessonId, markDone]);
 
-  if (!at) return <Text style={{ padding: 20 }}>Lesson not found</Text>;
+  if (!at) return <NotFound what="Lesson" />;
   const { lesson, chapter, chapterIndex, index, next, course } = at;
   applyCourse(course.id);
   const src3d = sources3d(lesson);
@@ -156,7 +157,7 @@ export default function LessonScreen() {
 
         {tab === 'practice' && (
           <View style={{ gap: 16 }}>
-            {!!lesson.doc.quiz?.length && <Quiz key={lesson.id} questions={lesson.doc.quiz} />}
+            {!!lesson.doc.quiz?.length && <Quiz key={lesson.id} questions={lesson.doc.quiz} onDone={(s, t) => saveQuiz(lesson.id, s, t)} />}
             {!!lesson.doc.exercises?.length && <Exercises items={lesson.doc.exercises} />}
           </View>
         )}

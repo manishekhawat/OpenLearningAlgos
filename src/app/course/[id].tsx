@@ -1,4 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { NotFound } from '../../components/NotFound';
 import { Box, ChevronRight, Cpu } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -12,7 +13,7 @@ export default function CourseScreen() {
   useContent();
   const course = getCourse(String(id));
   const { done } = useProgress();
-  if (!course) return <Text style={{ padding: 20 }}>Course not found</Text>;
+  if (!course) return <NotFound what="Course" />;
   applyCourse(course.id);
   const t = themeOf(course.id);
   const all = courseLessons(course);

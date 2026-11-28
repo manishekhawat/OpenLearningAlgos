@@ -3,6 +3,7 @@ import type { CourseId } from '../theme';
 import { chapters as algoChapters } from './algorithms/chapters';
 import { chapters as elChapters } from './electronics/chapters';
 import { chapters as makerChapters } from './makers/chapters';
+import { chapters as netChapters } from './networking/chapters';
 import { chapters as sdChapters } from './system-design/chapters';
 
 export type Course = {
@@ -37,6 +38,14 @@ export const courses: Course[] = [
     blurb: 'Watch requests move through load balancers, caches, queues and databases, and see why each piece is there.',
     chapters: ns('system-design', sdChapters),
     codeLabel: 'Code',
+  },
+  {
+    id: 'networking',
+    title: 'Networking',
+    tagline: 'How data crosses the internet, packet by packet',
+    blurb: 'Addresses, routers, TCP and UDP, DNS, HTTP and TLS: follow real packets and see what each layer adds.',
+    chapters: ns('networking', netChapters),
+    codeLabel: 'Example',
   },
   {
     id: 'electronics',

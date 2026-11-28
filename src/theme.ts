@@ -10,7 +10,7 @@
 export type Tone = 'idle' | 'active' | 'compare' | 'swap' | 'found' | 'done' | 'visited' | 'muted';
 export type PtrColor = 'a' | 'b' | 'c' | 'd';
 export type PacketKind = 'req' | 'res' | 'err' | 'evt';
-export type CourseId = 'algorithms' | 'system-design' | 'electronics' | 'makers';
+export type CourseId = 'algorithms' | 'system-design' | 'networking' | 'electronics' | 'makers';
 
 /** Neutral shell colours. Accent and sheet colours are swapped per course. */
 export const ink = {
@@ -21,7 +21,7 @@ export const ink = {
   hairlineStrong: 'rgba(24,24,22,0.14)',
   text: '#181816',
   secondary: '#52524e',
-  muted: '#73736e',
+  muted: '#66665f',
   accent: '#2f5bd0',
   accentSoft: '#e8eefc',
   paper: '#f6f5f1',
@@ -83,6 +83,22 @@ export const courseThemes: Record<CourseId, CourseTheme> = {
     },
     legend: { active: 'Working', compare: 'Waiting or deciding', swap: 'Failing or blocked', found: 'Result', done: 'Healthy or finished', visited: 'Involved', muted: 'Idle or removed' },
     pointers: { a: '#0f766e', b: '#d4573f', c: '#b97a0f', d: '#5361d6' },
+  },
+  networking: {
+    accent: '#0369a1',
+    accentSoft: '#e0f0fa',
+    paper: '#f1f4f7',
+    paperDot: '#dce3ea',
+    sheet: 'grid',
+    tones: {
+      idle: { bg: '#ffffff', edge: '#c8d1da', text: '#0f1a24' },
+      active: { bg: '#e0f0fa', edge: '#0369a1', text: '#0c4a6e' },
+      ...shared,
+      visited: { bg: '#efe9fb', edge: '#7c5cc4', text: '#4c2f91' },
+      muted: { bg: '#eef1f4', edge: '#dde3e8', text: '#a0abb5' },
+    },
+    legend: { active: 'Sending', compare: 'Checking', swap: 'Lost or blocked', found: 'Delivered', done: 'Confirmed', visited: 'On the path', muted: 'Idle' },
+    pointers: { a: '#0369a1', b: '#d4573f', c: '#b97a0f', d: '#7c5cc4' },
   },
   electronics: {
     accent: '#b45309',

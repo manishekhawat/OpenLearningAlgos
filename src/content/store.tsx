@@ -20,7 +20,7 @@ const lessonsIn = (mods: ModuleDoc[]) => mods.reduce((a, m) => a + m.chapters.re
 
 /* ---------- device cache (expo-file-system; skipped on web) ---------- */
 
-type Cache = { read: (name: string) => string | undefined; write: (name: string, body: string) => void };
+type Cache = { read: (name: string) => string | undefined; write: (name: string, body: string) => void; clear: () => void };
 let cache: Cache | null = null;
 if (Platform.OS !== 'web') {
   try {
@@ -37,6 +37,10 @@ if (Platform.OS !== 'web') {
         const f = new File(dir, name);
         if (!f.exists) f.create();
         f.write(body);
+      },
+      clear: () => {
+        const f = new File(dir, 'index.json');
+        if (f.exists) f.delete();
       },
     };
   } catch {
@@ -74,9 +78,24 @@ function loadLocal(): { index: ContentIndex; mods: ModuleDoc[]; from: Status } {
   return { index, mods, from };
 }
 
+/** Quick structural check of a module before it is shown. */
+function sane(m: ModuleDoc): boolean {
+  return !!m && typeof m.id === 'string' && Array.isArray(m.chapters) && !!m.theme?.tones && m.chapters.every((c) => Array.isArray(c.lessons) && c.lessons.every((l) => typeof l.id === 'string' && Array.isArray(l.views?.diagram?.steps) && l.views.diagram.steps.length > 0));
+}
+
+const bundledMods = () => bundledIndex.modules.map((r) => bundledModules[r.id]?.()).filter((m): m is ModuleDoc => !!m);
+
 // Load synchronously at startup so every screen has content on first render.
-const initial = loadLocal();
-setModules(initial.mods);
+// If cached packs are damaged or fail to load, fall back to the bundled ones and forget the cache.
+let initial = loadLocal();
+try {
+  if (!initial.mods.every(sane)) throw new Error('bad cached pack');
+  setModules(initial.mods);
+} catch {
+  cache?.clear();
+  initial = { index: bundledIndex, mods: bundledMods(), from: 'bundled' };
+  setModules(initial.mods);
+}
 let currentIndex = initial.index;
 let currentMods = initial.mods;
 
@@ -95,10 +114,14 @@ async function fetchJson<T>(path: string, ms = 9000): Promise<T> {
 /** Download modules that changed. Returns how many new lessons arrived, or -1 if nothing changed. */
 async function update(): Promise<number> {
   const remote = await fetchJson<ContentIndex>('index.json');
-  if (remote.schema > SCHEMA || remote.updated <= currentIndex.updated) return -1;
+  // Any different index is taken, older or newer, so reverting a bad commit on GitHub also reverts phones.
+  // Any different index at least as new as the app's own bundled copy is taken, so reverting a bad
+  // commit on GitHub also reverts phones, but an app never goes back to older lessons than it shipped with.
+  if (remote.schema > SCHEMA || remote.updated === currentIndex.updated || remote.updated < bundledIndex.updated) return -1;
   const have = new Map(currentIndex.modules.map((m) => [m.id, m.version]));
   const byId = new Map(currentMods.map((m) => [m.id, m]));
   const next: ModuleDoc[] = [];
+  const fresh: ModuleDoc[] = [];
   for (const ref of remote.modules) {
     if (ref.schema > SCHEMA) {
       const old = byId.get(ref.id);
@@ -110,16 +133,23 @@ async function update(): Promise<number> {
       continue;
     }
     const m = await fetchJson<ModuleDoc>(ref.file, 20000);
-    if (m.id !== ref.id || !Array.isArray(m.chapters)) throw new Error(`bad module ${ref.id}`);
-    cache?.write(`${ref.id}.json`, JSON.stringify(m));
+    if (m.id !== ref.id || !sane(m)) throw new Error(`bad module ${ref.id}`);
+    fresh.push(m);
     next.push(m);
   }
+  // Try the new set before keeping it; on any error the current lessons stay.
+  try {
+    setModules(next);
+  } catch (e) {
+    setModules(currentMods);
+    throw e;
+  }
+  for (const m of fresh) cache?.write(`${m.id}.json`, JSON.stringify(m));
   // Write the index last, so a half-finished download is never used.
   cache?.write('index.json', JSON.stringify(remote));
   const added = lessonsIn(next) - lessonsIn(currentMods);
   currentIndex = remote;
   currentMods = next;
-  setModules(next);
   return Math.max(0, added);
 }
 
@@ -150,6 +180,18 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ status, index: currentIndex, version, newLessons, refresh }), [status, version, newLessons, refresh]);
   return <C.Provider value={value}>{children}</C.Provider>;
+}
+
+/** Forget downloaded lessons; the bundled copy is used from the next launch. */
+export function resetContentCache() {
+  try {
+    cache?.clear();
+  } catch {
+    // nothing cached
+  }
+  currentIndex = bundledIndex;
+  currentMods = bundledMods();
+  setModules(currentMods);
 }
 
 /** Re-renders the caller when new content arrives. */

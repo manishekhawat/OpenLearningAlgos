@@ -3,6 +3,16 @@ import type { Chapter, Item, Step } from '../../engine/types';
 import type { Tone } from '../../theme';
 import { fmt, link, node, pk, res, scene, trail } from './kit';
 
+const bytesOf = (n: number) => {
+  const u = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+  let i = 0;
+  while (n >= 1000 && i < u.length - 1) {
+    n /= 1000;
+    i++;
+  }
+  return `${+n.toFixed(n < 10 ? 1 : 0)} ${u[i]}`;
+};
+
 const web = scene(
   [
     node('you', 'Browser', 'client', 0, 0.55),
@@ -166,11 +176,11 @@ export const foundations: Chapter = {
             ),
           ),
           step(
-            `Storage: if each request writes about 1 KB, that is ${fmt(perDay * bytes)}B a day, roughly ${fmt(perDay * bytes * 365)}B a year. Too much for one machine’s memory, comfortable for a database cluster.`,
+            `Storage: if each request writes about 1 KB, that is ${bytesOf(perDay * bytes)} a day, roughly ${bytesOf(perDay * bytes * 365)} a year. Too much for one machine’s memory, comfortable for a database cluster.`,
             meter(
               [
-                { label: 'per day', value: perDay * bytes, display: `${fmt(perDay * bytes)}B`, tone: 'active' },
-                { label: 'per year', value: perDay * bytes * 365, display: `${fmt(perDay * bytes * 365)}B`, tone: 'compare' },
+                { label: 'per day', value: perDay * bytes, display: bytesOf(perDay * bytes), tone: 'active' },
+                { label: 'per year', value: perDay * bytes * 365, display: bytesOf(perDay * bytes * 365), tone: 'compare' },
               ],
               { max: perDay * bytes * 365 },
             ),

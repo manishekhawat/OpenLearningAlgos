@@ -114,7 +114,8 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
       PanResponder.create({
         onStartShouldSetPanResponder: () => true,
         onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) + Math.abs(g.dy) > 4,
-        onPanResponderTerminationRequest: () => false,
+        // Let the page scroll take over a mostly vertical one-finger drag.
+        onPanResponderTerminationRequest: (e, g) => e.nativeEvent.touches.length < 2 && Math.abs(g.dy) > 12 && Math.abs(g.dy) > 2 * Math.abs(g.dx),
         onPanResponderGrant: (e) => {
           touched.current = true;
           const t = e.nativeEvent.touches;
@@ -264,7 +265,7 @@ export const Thumb = memo(function Thumb({ modelKey, size }: { modelKey: string;
 const styles = StyleSheet.create({
   stage: { borderRadius: radius.stage, backgroundColor: '#ffffff', borderWidth: 1, borderColor: ink.hairline, overflow: 'hidden' },
   tools: { position: 'absolute', top: 10, right: 10, gap: 6 },
-  tool: { width: 34, height: 34, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1, borderColor: ink.hairline, alignItems: 'center', justifyContent: 'center' },
+  tool: { width: 44, height: 44, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1, borderColor: ink.hairline, alignItems: 'center', justifyContent: 'center' },
   hint: { position: 'absolute', left: 12, bottom: 10, fontFamily: font.regular, fontSize: 12, color: ink.muted },
   toggle: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, marginTop: 12, paddingHorizontal: 14, height: 38, borderRadius: 19, borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card },
   dot: { width: 10, height: 10, borderRadius: 5 },

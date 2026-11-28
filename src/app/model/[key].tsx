@@ -1,4 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { NotFound } from '../../components/NotFound';
 import { ScrollView, StyleSheet, Text, useWindowDimensions } from 'react-native';
 
 import { modelFor } from '../../three/catalog';
@@ -10,7 +11,7 @@ export default function ModelScreen() {
   const def = modelFor(String(key));
   const { width } = useWindowDimensions();
   applyCourse('makers');
-  if (!def) return <Text style={{ padding: 20 }}>Model not found</Text>;
+  if (!def) return <NotFound what="Model" />;
   const w = Math.min(width, 640) - 40;
   return (
     <>
