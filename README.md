@@ -11,6 +11,10 @@ Four courses in one Expo (React Native) app. Every lesson is an animated diagram
 
 Arduino and Raspberry Pi covers: getting started (microcontroller or computer, board tours, power safety), Arduino basics, analog input and PWM, motors and sound, I²C/SPI/UART modules, Raspberry Pi basics with Python and gpiozero, Pi projects (PWM, I²C, a Flask dashboard, Pi 4 vs Pi 5), and using a Pi and an Arduino together on a Wi-Fi rover.
 
+### 3D workbench
+
+32 models you can turn, zoom and explore with numbered labels: Arduino Uno, Raspberry Pi 4 and 5, a 400-point breadboard, batteries, a multimeter, 22 components, and two wired circuits (Blink on an Uno, a button and LED on a Pi 5) you can switch on. Lessons that use these parts get a 3D tab. The models are drawn by a small engine in `src/three/` (convex solids, back-face culling and a painter's sort, rendered with react-native-svg), so there are no native 3D dependencies.
+
 ## Download the APK
 
 Every push to `main` builds an Android APK with GitHub Actions and attaches it to a release:

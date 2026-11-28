@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { ChevronRight, Cpu } from 'lucide-react-native';
+import { Box, ChevronRight, Cpu } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { courseLessons, getCourse } from '../../courses';
@@ -44,6 +44,14 @@ export default function CourseScreen() {
           <Pressable accessibilityRole="button" onPress={() => router.push('/components')} style={({ pressed }) => [styles.link, pressed && { backgroundColor: ink.raised }]}>
             <Cpu size={18} strokeWidth={1.5} color={ink.secondary} />
             <Text style={styles.linkText}>Components library</Text>
+            <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />
+          </Pressable>
+        )}
+
+        {(course.id === 'makers' || course.id === 'electronics') && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/workbench')} style={({ pressed }) => [styles.link, pressed && { backgroundColor: ink.raised }]}>
+            <Box size={18} strokeWidth={1.5} color={ink.secondary} />
+            <Text style={styles.linkText}>3D workbench</Text>
             <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />
           </Pressable>
         )}

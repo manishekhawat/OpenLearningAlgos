@@ -251,6 +251,8 @@ export type Lesson = {
   parts?: string[];
   /** A hands-on circuit to play with. */
   lab?: Lab;
+  /** 3D workbench models to show. Defaults to the models of `parts`. */
+  models?: string[];
 };
 
 export type LabControl = { id: string; label: string; options: string[]; initial?: number; part?: string };

@@ -89,6 +89,7 @@ export const basics: Chapter = {
     },
     {
       id: 'cells',
+      models: ['battery9v', 'aa'],
       title: 'Batteries in series and parallel',
       summary: 'Stack cells for more voltage; put them side by side for more capacity',
       points: [
@@ -122,6 +123,7 @@ export const basics: Chapter = {
     },
     {
       id: 'breadboard',
+      models: ['breadboard'],
       title: 'Using a breadboard',
       summary: 'Push parts into hidden metal strips to build circuits without soldering',
       points: [

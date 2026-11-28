@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { courseLessons, courses, lessonCount, locate } from '../courses';
 import { useProgress } from '../state/progress';
+import { Thumb } from '../three/Viewer';
 import { courseThemes, font, ink, radius, type CourseId } from '../theme';
 
 /** Four small tiles, one per course colour: the app's mark. */
@@ -89,6 +90,24 @@ export default function Home() {
             </Pressable>
           );
         })}
+
+        <Text style={styles.h2}>Workbench</Text>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/workbench')} style={({ pressed }) => [styles.bench, pressed && { backgroundColor: ink.raised }]}>
+          <View style={styles.benchThumbs}>
+            {['uno', 'pi5', 'breadboard'].map((k) => (
+              <View key={k} style={styles.benchThumb}>
+                <Thumb modelKey={k} size={92} />
+              </View>
+            ))}
+          </View>
+          <View style={styles.benchText}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.cardTitle}>3D workbench</Text>
+              <Text style={styles.cardSub}>Turn an Arduino, a Raspberry Pi 4 and 5, a breadboard and 25 parts around in 3D.</Text>
+            </View>
+            <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />
+          </View>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
@@ -117,4 +136,8 @@ const styles = StyleSheet.create({
   bar: { flex: 1, height: 3, borderRadius: 2, backgroundColor: ink.raised, overflow: 'hidden' },
   barFill: { height: 3 },
   count: { fontFamily: font.mono, fontSize: 11, color: ink.muted },
+  bench: { borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, overflow: 'hidden' },
+  benchThumbs: { flexDirection: 'row', justifyContent: 'space-around', backgroundColor: '#fff', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: ink.hairline },
+  benchThumb: { alignItems: 'center' },
+  benchText: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16 },
 });

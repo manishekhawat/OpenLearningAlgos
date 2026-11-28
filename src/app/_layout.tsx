@@ -38,6 +38,8 @@ export default function RootLayout() {
         <Stack.Screen name="lesson/[id]" options={{ title: '' }} />
         <Stack.Screen name="components" options={{ title: 'Components' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="workbench" options={{ title: '3D workbench' }} />
+        <Stack.Screen name="model/[key]" options={{ title: '' }} />
       </Stack>
     </ProgressProvider>
   );

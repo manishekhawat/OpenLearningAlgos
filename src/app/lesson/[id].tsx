@@ -9,6 +9,8 @@ import { component } from '../../courses/electronics/components';
 import { LabView } from '../../engine/LabView';
 import { Player } from '../../engine/Player';
 import { useProgress } from '../../state/progress';
+import { componentModel, modelFor } from '../../three/catalog';
+import { ModelViewer } from '../../three/Viewer';
 import { applyCourse, font, ink, radius } from '../../theme';
 
 const PAD = 20;
@@ -19,7 +21,8 @@ export default function LessonScreen() {
   const { markDone, visit } = useProgress();
   const { width } = useWindowDimensions();
   const contentW = Math.min(width, 640) - PAD * 2;
-  const [tab, setTab] = useState<'overview' | 'parts' | 'lab' | 'maths'>('overview');
+  const [tab, setTab] = useState<'overview' | 'parts' | 'lab' | 'maths' | '3d'>('overview');
+  const [pick3d, setPick3d] = useState(0);
 
   const lessonId = at?.lesson.id;
   useEffect(() => {
@@ -33,6 +36,7 @@ export default function LessonScreen() {
   if (!at) return <Text style={{ padding: 20 }}>Lesson not found</Text>;
   const { lesson, chapter, chapterIndex, index, next, course } = at;
   applyCourse(course.id);
+  const models3d = [...new Set(lesson.models ?? (lesson.parts ?? []).map((k) => componentModel[k]).filter((k): k is string => !!k))];
 
   return (
     <>
@@ -55,9 +59,10 @@ export default function LessonScreen() {
               ['parts', 'Components'],
               ['lab', 'Try it'],
               ['maths', course.codeLabel],
+              ['3d', '3D'],
             ] as const
           )
-            .filter(([k]) => (k === 'lab' ? !!lesson.lab : k === 'maths' ? !!lesson.code : k === 'parts' ? !!lesson.parts?.length : true))
+            .filter(([k]) => (k === 'lab' ? !!lesson.lab : k === 'maths' ? !!lesson.code : k === 'parts' ? !!lesson.parts?.length : k === '3d' ? models3d.length > 0 : true))
             .map(([k, label]) => (
               <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
                 <Text style={[styles.tabText, tab === k && styles.tabTextOn]}>{label}</Text>
@@ -106,6 +111,21 @@ export default function LessonScreen() {
             );
           })}
 
+        {tab === '3d' && models3d.length > 0 && (
+          <View>
+            {models3d.length > 1 && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+                {models3d.map((k, i) => (
+                  <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: i === pick3d }} onPress={() => setPick3d(i)} style={[styles.chip, i === pick3d && styles.chipOn]}>
+                    <Text style={[styles.chipText, i === pick3d && { color: '#fff' }]}>{modelFor(k)?.name}</Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+            )}
+            <ModelViewer key={models3d[Math.min(pick3d, models3d.length - 1)]} modelKey={models3d[Math.min(pick3d, models3d.length - 1)]} width={contentW} />
+          </View>
+        )}
+
         {tab === 'lab' && lesson.lab && <LabView key={lesson.id} lab={lesson.lab} width={contentW} />}
 
         {tab === 'maths' && lesson.code && (
@@ -145,10 +165,14 @@ const styles = StyleSheet.create({
   lede: { fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: ink.secondary, marginTop: 6 },
   h2: { fontFamily: font.medium, fontSize: 18, color: ink.text, marginTop: 36, marginBottom: 8 },
   tabs: { flexDirection: 'row', marginTop: 32, marginBottom: 16, borderBottomWidth: 1, borderBottomColor: ink.hairline },
-  tab: { paddingVertical: 12, marginRight: 20, borderBottomWidth: 2, borderBottomColor: 'transparent', marginBottom: -1 },
+  tab: { paddingVertical: 12, marginRight: 18, borderBottomWidth: 2, borderBottomColor: 'transparent', marginBottom: -1 },
   tabOn: { borderBottomColor: ink.text },
   tabText: { fontFamily: font.medium, fontSize: 15, color: ink.muted },
   tabTextOn: { color: ink.text },
+  chips: { gap: 8, paddingBottom: 12 },
+  chip: { height: 34, paddingHorizontal: 14, borderRadius: 17, borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card, justifyContent: 'center' },
+  chipOn: { backgroundColor: ink.text, borderColor: ink.text },
+  chipText: { fontFamily: font.medium, fontSize: 13, color: ink.text },
   partRow: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: ink.hairline },
   partSym: { width: 84, height: 52, borderRadius: 8, backgroundColor: ink.paper, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   partName: { fontFamily: font.medium, fontSize: 15, color: ink.text },
