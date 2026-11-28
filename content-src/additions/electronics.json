@@ -1,0 +1,755 @@
+{
+ "chapters": [
+  {
+   "id": "leds-diodes",
+   "lessons": [
+    {
+     "id": "led-resistor-picker",
+     "title": "Pick the LED resistor",
+     "summary": "Choose a supply, an LED colour and a resistor, and see the current the solver works out",
+     "points": [
+      "The resistor takes whatever voltage the LED does not: the supply minus the LED's forward voltage.",
+      "Divide that by the resistance to get the current. Aim for 5 to 20 mA; most 5 mm LEDs are rated to about 20 mA.",
+      "This lab is solved live by the app's circuit simulator, so every combination of supply, colour and resistor gives a real answer."
+     ],
+     "code": "I = (Vsupply − Vf) ÷ R\nR = (5 − 2.0) ÷ 0.015 = 200 Ω → use 220 Ω",
+     "parts": [
+      "led",
+      "resistor",
+      "battery"
+     ],
+     "views": {
+      "diagram": {
+       "steps": [
+        {
+         "note": "A 5 V supply, a 220 Ω resistor and a red LED in one loop.",
+         "panels": [
+          {
+           "type": "circuit",
+           "parts": [
+            {
+             "kind": "battery",
+             "id": "bat",
+             "label": "5 V",
+             "side": 1,
+             "a": [
+              1,
+              3.7
+             ],
+             "b": [
+              1,
+              2.3
+             ]
+            },
+            {
+             "kind": "resistor",
+             "label": "220 Ω",
+             "id": "r",
+             "a": [
+              4.25,
+              1
+             ],
+             "b": [
+              5.75,
+              1
+             ]
+            },
+            {
+             "side": -1,
+             "kind": "led",
+             "glow": 0,
+             "color": "#ef4444",
+             "id": "led",
+             "a": [
+              9,
+              2.3
+             ],
+             "b": [
+              9,
+              3.7
+             ]
+            }
+           ],
+           "wires": [
+            {
+             "pts": [
+              [
+               1,
+               2.3
+              ],
+              [
+               1,
+               1
+              ],
+              [
+               4.25,
+               1
+              ]
+             ],
+             "flow": 0
+            },
+            {
+             "pts": [
+              [
+               5.75,
+               1
+              ],
+              [
+               9,
+               1
+              ],
+              [
+               9,
+               2.3
+              ]
+             ],
+             "flow": 0
+            },
+            {
+             "pts": [
+              [
+               9,
+               3.7
+              ],
+              [
+               9,
+               5
+              ],
+              [
+               1,
+               5
+              ],
+              [
+               1,
+               3.7
+              ]
+             ],
+             "flow": 0
+            }
+           ],
+           "cols": 10,
+           "rows": 6
+          }
+         ]
+        },
+        {
+         "note": "The red LED takes about 2 V. That leaves 3 V across the resistor.",
+         "panels": [
+          {
+           "type": "circuit",
+           "parts": [
+            {
+             "kind": "battery",
+             "id": "bat",
+             "label": "5 V",
+             "side": 1,
+             "a": [
+              1,
+              3.7
+             ],
+             "b": [
+              1,
+              2.3
+             ]
+            },
+            {
+             "kind": "resistor",
+             "label": "3 V",
+             "id": "r",
+             "tone": "compare",
+             "a": [
+              4.25,
+              1
+             ],
+             "b": [
+              5.75,
+              1
+             ]
+            },
+            {
+             "side": -1,
+             "kind": "led",
+             "glow": 0.9,
+             "color": "#ef4444",
+             "id": "led",
+             "label": "2 V",
+             "a": [
+              9,
+              2.3
+             ],
+             "b": [
+              9,
+              3.7
+             ]
+            }
+           ],
+           "wires": [
+            {
+             "pts": [
+              [
+               1,
+               2.3
+              ],
+              [
+               1,
+               1
+              ],
+              [
+               4.25,
+               1
+              ]
+             ],
+             "flow": 2
+            },
+            {
+             "pts": [
+              [
+               5.75,
+               1
+              ],
+              [
+               9,
+               1
+              ],
+              [
+               9,
+               2.3
+              ]
+             ],
+             "flow": 2
+            },
+            {
+             "pts": [
+              [
+               9,
+               3.7
+              ],
+              [
+               9,
+               5
+              ],
+              [
+               1,
+               5
+              ],
+              [
+               1,
+               3.7
+              ]
+             ],
+             "flow": 2
+            }
+           ],
+           "cols": 10,
+           "rows": 6
+          }
+         ],
+         "vars": {
+          "V across R": "3 V"
+         }
+        },
+        {
+         "note": "3 V ÷ 220 Ω ≈ 13.6 mA: bright and safe.",
+         "panels": [
+          {
+           "type": "circuit",
+           "parts": [
+            {
+             "kind": "battery",
+             "id": "bat",
+             "label": "5 V",
+             "side": 1,
+             "a": [
+              1,
+              3.7
+             ],
+             "b": [
+              1,
+              2.3
+             ]
+            },
+            {
+             "kind": "resistor",
+             "label": "220 Ω",
+             "id": "r",
+             "a": [
+              4.25,
+              1
+             ],
+             "b": [
+              5.75,
+              1
+             ]
+            },
+            {
+             "side": -1,
+             "kind": "led",
+             "glow": 0.9,
+             "color": "#ef4444",
+             "id": "led",
+             "a": [
+              9,
+              2.3
+             ],
+             "b": [
+              9,
+              3.7
+             ]
+            }
+           ],
+           "wires": [
+            {
+             "pts": [
+              [
+               1,
+               2.3
+              ],
+              [
+               1,
+               1
+              ],
+              [
+               4.25,
+               1
+              ]
+             ],
+             "flow": 2
+            },
+            {
+             "pts": [
+              [
+               5.75,
+               1
+              ],
+              [
+               9,
+               1
+              ],
+              [
+               9,
+               2.3
+              ]
+             ],
+             "flow": 2
+            },
+            {
+             "pts": [
+              [
+               9,
+               3.7
+              ],
+              [
+               9,
+               5
+              ],
+              [
+               1,
+               5
+              ],
+              [
+               1,
+               3.7
+              ]
+             ],
+             "flow": 2
+            }
+           ],
+           "cols": 10,
+           "rows": 6
+          }
+         ],
+         "vars": {
+          "I": "13.6 mA"
+         }
+        }
+       ]
+      },
+      "model": {
+       "caption": "The same circuit on a breadboard: the red wire brings + to the resistor, the LED's short leg returns to −.",
+       "scene": {
+        "breadboard": {},
+        "toggle": "Power on",
+        "yaw": -0.4,
+        "el": 0.85,
+        "zoom": 2.3,
+        "parts": [
+         {
+          "type": "wire",
+          "from": "rail:top:+:5",
+          "to": "j10",
+          "color": "#e0393e",
+          "rise": 5,
+          "id": "wires"
+         },
+         {
+          "type": "resistor",
+          "from": "h10",
+          "to": "h15",
+          "ohms": 220,
+          "id": "res"
+         },
+         {
+          "type": "led",
+          "anode": "f15",
+          "cathode": "f16",
+          "color": "red",
+          "lit": "on",
+          "id": "led"
+         },
+         {
+          "type": "wire",
+          "from": "j16",
+          "to": "rail:top:-:12",
+          "color": "#3a3a3d",
+          "rise": 5,
+          "id": "wires"
+         }
+        ],
+        "callouts": [
+         {
+          "id": "res",
+          "name": "220 Ω resistor",
+          "at": "h12",
+          "lift": 5,
+          "detail": "Red, red, brown: 220 Ω. It joins strip 10 to strip 15."
+         },
+         {
+          "id": "led",
+          "name": "LED",
+          "at": "f17",
+          "lift": 15,
+          "detail": "Long leg (anode) in strip 15 with the resistor; short leg in strip 16."
+         },
+         {
+          "id": "wires",
+          "name": "Supply wires",
+          "at": "j8",
+          "lift": 12,
+          "detail": "Red from the + rail, black back to the − rail. Feed the rails from a 5 V supply."
+         }
+        ],
+        "focus": [
+         38,
+         36,
+         6
+        ]
+       }
+      },
+      "ar": {
+       "target": "scene",
+       "surface": "table",
+       "size": "large",
+       "hint": "Point your phone at a clear patch of desk about 30 cm away. Build the real circuit next to it, hole for hole."
+      },
+      "lab": {
+       "intro": "Pick a supply, an LED colour and a resistor. The simulator solves the circuit each time.",
+       "controls": [
+        {
+         "id": "v",
+         "label": "Supply",
+         "options": [
+          "3 V",
+          "5 V",
+          "9 V"
+         ],
+         "initial": 1,
+         "part": "bat"
+        },
+        {
+         "id": "c",
+         "label": "LED colour",
+         "options": [
+          "red",
+          "green",
+          "blue"
+         ],
+         "part": "led"
+        },
+        {
+         "id": "r",
+         "label": "Resistor",
+         "options": [
+          "47 Ω",
+          "100 Ω",
+          "220 Ω",
+          "470 Ω",
+          "1 kΩ"
+         ],
+         "initial": 2,
+         "part": "r"
+        }
+       ],
+       "sim": {
+        "elements": [
+         {
+          "id": "V1",
+          "kind": "V",
+          "a": "p",
+          "b": "0",
+          "volts": "$v"
+         },
+         {
+          "id": "R1",
+          "kind": "R",
+          "a": "p",
+          "b": "a",
+          "ohms": "$r"
+         },
+         {
+          "id": "LED1",
+          "kind": "LED",
+          "a": "a",
+          "b": "0",
+          "vf": "$c"
+         }
+        ],
+        "values": {
+         "v": [
+          3,
+          5,
+          9
+         ],
+         "c": [
+          2.0,
+          2.2,
+          3.0
+         ],
+         "r": [
+          47,
+          100,
+          220,
+          470,
+          1000
+         ]
+        },
+        "panel": {
+         "type": "circuit",
+         "parts": [
+          {
+           "kind": "battery",
+           "id": "bat",
+           "label": "5 V",
+           "side": 1,
+           "a": [
+            1,
+            3.7
+           ],
+           "b": [
+            1,
+            2.3
+           ]
+          },
+          {
+           "kind": "resistor",
+           "label": "220 Ω",
+           "id": "r",
+           "a": [
+            4.25,
+            1
+           ],
+           "b": [
+            5.75,
+            1
+           ]
+          },
+          {
+           "side": -1,
+           "kind": "led",
+           "glow": 0,
+           "color": "#ef4444",
+           "id": "led",
+           "a": [
+            9,
+            2.3
+           ],
+           "b": [
+            9,
+            3.7
+           ]
+          }
+         ],
+         "wires": [
+          {
+           "pts": [
+            [
+             1,
+             2.3
+            ],
+            [
+             1,
+             1
+            ],
+            [
+             4.25,
+             1
+            ]
+           ],
+           "flow": 0
+          },
+          {
+           "pts": [
+            [
+             5.75,
+             1
+            ],
+            [
+             9,
+             1
+            ],
+            [
+             9,
+             2.3
+            ]
+           ],
+           "flow": 0
+          },
+          {
+           "pts": [
+            [
+             9,
+             3.7
+            ],
+            [
+             9,
+             5
+            ],
+            [
+             1,
+             5
+            ],
+            [
+             1,
+             3.7
+            ]
+           ],
+           "flow": 0
+          }
+         ],
+         "cols": 10,
+         "rows": 6
+        },
+        "bind": {
+         "wires": {
+          "0": "R1",
+          "1": "R1",
+          "2": "R1"
+         },
+         "glow": {
+          "led": "LED1"
+         },
+         "labels": {
+          "bat": "{V1.volts}",
+          "r": "{R1.ohms}"
+         },
+         "props": {
+          "led": {
+           "prop": "color",
+           "control": "c",
+           "values": [
+            "#ef4444",
+            "#22c55e",
+            "#3b82f6"
+           ]
+          }
+         },
+         "over": {
+          "led": {
+           "el": "LED1",
+           "max": 0.025
+          },
+          "r": {
+           "el": "R1",
+           "max": 0.025
+          }
+         }
+        },
+        "readouts": [
+         {
+          "k": "LED current",
+          "expr": "I(LED1)",
+          "unit": "A"
+         },
+         {
+          "k": "across R",
+          "expr": "V(p,a)",
+          "unit": "V"
+         },
+         {
+          "k": "across LED",
+          "expr": "V(a)",
+          "unit": "V"
+         }
+        ],
+        "notes": [
+         {
+          "power": false,
+          "text": "Switch on to solve the circuit."
+         },
+         {
+          "when": {
+           "expr": "I(LED1)",
+           "op": ">",
+           "value": 0.025
+          },
+          "text": "{I(LED1)} is too much: the LED would overheat and fail. Pick a bigger resistor."
+         },
+         {
+          "when": {
+           "expr": "I(LED1)",
+           "op": "<",
+           "value": 0.0005
+          },
+          "text": "The supply is barely above the LED's forward voltage, so almost no current flows. Use a higher supply or a red LED."
+         },
+         {
+          "when": {
+           "expr": "I(LED1)",
+           "op": "<",
+           "value": 0.004
+          },
+          "text": "{I(LED1)}: safe but dim. A smaller resistor would make it brighter."
+         },
+         {
+          "text": "{I(LED1)} through the LED: bright and safe. The resistor drops {V(p,a)} and the LED keeps {V(a)}."
+         }
+        ]
+       }
+      }
+     },
+     "quiz": [
+      {
+       "q": "With a 9 V supply and a blue LED (3 V), which resistor keeps the current near 13 mA?",
+       "options": [
+        "100 Ω",
+        "220 Ω",
+        "470 Ω",
+        "4.7 kΩ"
+       ],
+       "answer": 2,
+       "explain": "(9 − 3) ÷ 470 ≈ 12.8 mA."
+      },
+      {
+       "q": "Why does a blue LED on 3 V barely light?",
+       "options": [
+        "Blue needs AC",
+        "Its forward voltage is about 3 V, leaving nothing for current",
+        "The resistor is backwards",
+        "Blue LEDs are dim"
+       ],
+       "answer": 1,
+       "explain": "Current needs the supply to be above the forward voltage."
+      }
+     ],
+     "exercises": [
+      {
+       "kind": "build",
+       "prompt": "Open the 3D view and build the same circuit on a real breadboard, hole for hole. Measure the voltage across the resistor.",
+       "hint": "Meter in V mode, probes on both resistor legs.",
+       "solution": "About 3 V on a 5 V supply with a red LED, so I ≈ 3 ÷ 220 ≈ 14 mA."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -134,12 +134,23 @@ export const sheet = { pattern: 'dots' as 'dots' | 'grid' };
 export const packetColors: Record<PacketKind, string> = { req: '#0f766e', res: '#15803d', err: '#c2412d', evt: '#b97a0f' };
 export const packetLegend: Record<PacketKind, string> = { req: 'Request', res: 'Response', err: 'Error', evt: 'Message' };
 
-let current: CourseId | null = null;
+/** Themes by module id. Built-in ones are here; content packs register their own. */
+const themes: Record<string, CourseTheme> = { ...courseThemes };
+export function registerTheme(id: string, t: CourseTheme) {
+  themes[id] = t;
+  if (current === id) {
+    current = null;
+    applyCourse(id);
+  }
+}
+export const themeOf = (id: string): CourseTheme => themes[id] ?? courseThemes.algorithms;
+
+let current: string | null = null;
 /** Points the shared diagram palette at one course. Cheap and idempotent. */
-export function applyCourse(id: CourseId) {
+export function applyCourse(id: string) {
   if (current === id) return;
   current = id;
-  const t = courseThemes[id];
+  const t = themeOf(id);
   Object.assign(tones, t.tones);
   for (const k of Object.keys(toneLegend) as Tone[]) delete toneLegend[k];
   Object.assign(toneLegend, t.legend);

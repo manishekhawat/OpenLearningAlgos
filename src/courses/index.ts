@@ -1,74 +1,80 @@
+/**
+ * The live catalogue: modules from the content packs, turned into the shapes
+ * the screens and engines use. It is rebuilt whenever new packs arrive.
+ */
+import type { LessonDoc, ModuleDoc } from '../content/schema';
+import { labFrom } from '../content/sim';
 import type { Chapter, Lesson } from '../engine/types';
-import type { CourseId } from '../theme';
-import { chapters as algoChapters } from './algorithms/chapters';
-import { chapters as elChapters } from './electronics/chapters';
-import { chapters as makerChapters } from './makers/chapters';
-import { chapters as sdChapters } from './system-design/chapters';
+import { registerTheme } from '../theme';
+import { courses as builtin } from './builtin';
 
 export type Course = {
-  id: CourseId;
+  id: string;
   title: string;
-  /** One line under the title. */
   tagline: string;
   blurb: string;
-  chapters: Chapter[];
-  /** Heading for the lesson’s formula or code tab. */
+  area: ModuleDoc['area'];
+  chapters: (Chapter & { doc: ModuleDoc['chapters'][number] })[];
   codeLabel: string;
+  codeStyle: 'code' | 'maths';
   hasComponents?: boolean;
 };
 
-const ns = (course: CourseId, chs: Chapter[]): Chapter[] =>
-  chs.map((c) => ({ ...c, id: `${course}~${c.id}`, lessons: c.lessons.map((l) => ({ ...l, id: `${course}~${l.id}` })) }));
+export type RichLesson = Lesson & { doc: LessonDoc };
 
-export const courses: Course[] = [
-  {
-    id: 'algorithms',
-    title: 'Algorithms',
-    tagline: 'Data structures and algorithms, one step at a time',
-    blurb: 'Arrays, sorting, trees, graphs and dynamic programming, each as a diagram you step through.',
-    chapters: ns('algorithms', algoChapters),
-    codeLabel: 'Code',
-  },
-  {
-    id: 'system-design',
-    title: 'System design',
-    tagline: 'How large systems work, one request at a time',
-    blurb: 'Watch requests move through load balancers, caches, queues and databases, and see why each piece is there.',
-    chapters: ns('system-design', sdChapters),
-    codeLabel: 'Code',
-  },
-  {
-    id: 'electronics',
-    title: 'Electronics',
-    tagline: 'From the first circuit to logic chips',
-    blurb: 'Build circuits you can switch on and change, and watch the current flow.',
-    chapters: ns('electronics', elChapters),
-    codeLabel: 'Maths',
-    hasComponents: true,
-  },
-  {
-    id: 'makers',
-    title: 'Arduino and Raspberry Pi',
-    tagline: 'Make real hardware do things, from blinking an LED to a Wi-Fi rover',
-    blurb: 'Program an Arduino Uno in C++ and a Raspberry Pi 4 or 5 in Python, wire up sensors and motors, and make the two boards work together.',
-    chapters: ns('makers', makerChapters),
-    codeLabel: 'Code',
-  },
-];
+/** Built-in generators that can make fresh random examples, by lesson id. */
+const generators = new Map<string, Lesson['steps']>();
+for (const c of builtin) for (const ch of c.chapters) for (const l of ch.lessons) if (l.random) generators.set(l.id, l.steps);
 
-export type Located = {
-  course: Course;
-  chapter: Chapter;
-  chapterIndex: number;
-  lesson: Lesson;
-  index: number;
-  prev?: Lesson;
-  next?: Lesson;
-};
+function toLesson(doc: LessonDoc): RichLesson {
+  const gen = doc.views.diagram.generator ? generators.get(doc.views.diagram.generator) : undefined;
+  const steps = doc.views.diagram.steps;
+  return {
+    id: doc.id,
+    title: doc.title,
+    summary: doc.summary,
+    points: doc.points,
+    code: doc.code,
+    time: doc.time,
+    space: doc.space,
+    parts: doc.parts,
+    random: !!gen,
+    steps: gen ?? (() => steps),
+    lab: doc.views.lab ? labFrom(doc.views.lab) : undefined,
+    models: doc.views.model?.models,
+    doc,
+  };
+}
 
-const flat = courses.flatMap((course) => course.chapters.flatMap((chapter, ci) => chapter.lessons.map((lesson, index) => ({ course, chapter, chapterIndex: ci, lesson, index }))));
+function toCourse(m: ModuleDoc): Course {
+  registerTheme(m.id, m.theme);
+  return {
+    id: m.id,
+    title: m.title,
+    tagline: m.tagline,
+    blurb: m.blurb,
+    area: m.area,
+    codeLabel: m.codeLabel,
+    codeStyle: m.codeStyle,
+    hasComponents: m.hasComponents,
+    chapters: m.chapters.map((ch) => ({ id: ch.id, title: ch.title, blurb: ch.blurb, lessons: ch.lessons.map(toLesson), doc: ch })),
+  };
+}
 
-export const lessonCount = flat.length;
+/** Live list; replaced in place by setModules so existing imports see updates. */
+export const courses: Course[] = [];
+type Flat = { course: Course; chapter: Course['chapters'][number]; chapterIndex: number; lesson: RichLesson; index: number };
+let flat: Flat[] = [];
+export let lessonCount = 0;
+
+export function setModules(mods: ModuleDoc[]) {
+  courses.splice(0, courses.length, ...mods.map(toCourse));
+  flat = courses.flatMap((course) => course.chapters.flatMap((chapter, ci) => chapter.lessons.map((lesson, index) => ({ course, chapter, chapterIndex: ci, lesson: lesson as RichLesson, index }))));
+  lessonCount = flat.length;
+}
+
+export type Located = Flat & { prev?: Lesson; next?: Lesson };
+
 export const getCourse = (id: string) => courses.find((c) => c.id === id);
 export const courseLessons = (c: Course) => c.chapters.flatMap((ch) => ch.lessons);
 

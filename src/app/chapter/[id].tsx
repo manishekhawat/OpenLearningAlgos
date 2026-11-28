@@ -1,13 +1,15 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Check } from 'lucide-react-native';
+import { Check, ChevronRight, ListChecks } from 'lucide-react-native';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { findChapter } from '../../courses';
+import { useContent } from '../../content/store';
 import { useProgress } from '../../state/progress';
 import { applyCourse, font, ink, radius, tones } from '../../theme';
 
 export default function ChapterScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  useContent();
   const found = findChapter(String(id));
   const { done } = useProgress();
   if (!found) return <Text style={{ padding: 20 }}>Chapter not found</Text>;
@@ -52,12 +54,26 @@ export default function ChapterScreen() {
             );
           })}
         </View>
+
+        {(chapter.doc.quiz?.length || chapter.doc.exercises?.length) ? (
+          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/practice/[id]', params: { id: chapter.id } })} style={({ pressed }) => [styles.practice, pressed && { backgroundColor: ink.raised }]}>
+            <ListChecks size={20} strokeWidth={1.5} color={ink.accent} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.rowTitle}>Check what you learned</Text>
+              <Text style={styles.rowSub}>
+                {[chapter.doc.quiz?.length ? `${chapter.doc.quiz.length} questions` : '', chapter.doc.exercises?.length ? `${chapter.doc.exercises.length} exercise${chapter.doc.exercises.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ')}
+              </Text>
+            </View>
+            <ChevronRight size={18} strokeWidth={1.5} color={ink.muted} />
+          </Pressable>
+        ) : null}
       </ScrollView>
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  practice: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 16, padding: 16, borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline },
   page: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 48, maxWidth: 640, width: '100%', alignSelf: 'center' },
   h1: { fontFamily: font.medium, fontSize: 28, lineHeight: 34, color: ink.text, letterSpacing: -0.2 },
   lede: { fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: ink.secondary, marginTop: 8 },

@@ -1,0 +1,68 @@
+{
+  "chapters": {
+    "getting-started": {
+      "quiz": [
+        { "q": "Which board runs a full operating system?", "options": ["Arduino Uno", "Raspberry Pi", "Both", "Neither"], "answer": 1, "explain": "The Pi runs Linux; the Uno runs one sketch directly." },
+        { "q": "The Raspberry Pi's GPIO pins use…", "options": ["5 V logic", "3.3 V logic", "12 V logic", "Any voltage"], "answer": 1, "explain": "5 V on a Pi pin can damage it." },
+        { "q": "The Uno's pins marked ~ can…", "options": ["Read analog", "Do PWM", "Supply 12 V", "Only input"], "answer": 1, "explain": "analogWrite() works on them." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Pick a board for each: a battery bird-box sensor, a home media server, a robot arm's servo control.", "solution": "Arduino (low power), Pi (OS, storage, network), Arduino (precise timing), perhaps with a Pi above it." }]
+    },
+    "arduino-basics": {
+      "quiz": [
+        { "q": "setup() runs…", "options": ["Forever", "Once at power-on", "On every button press", "Never"], "answer": 1, "explain": "Then loop() repeats forever." },
+        { "q": "With INPUT_PULLUP, a pressed button wired to GND reads…", "options": ["HIGH", "LOW", "Random", "1023"], "answer": 1, "explain": "The press pulls the pin to 0 V." },
+        { "q": "Why avoid delay() in bigger sketches?", "options": ["It uses too much memory", "It blocks everything else while waiting", "It is inaccurate", "It is deprecated"], "answer": 1, "explain": "Use millis() to check time instead." }
+      ],
+      "exercises": [{ "kind": "code", "prompt": "Write a loop() that toggles pin 13 every 250 ms without delay().", "solution": "if (millis() - last >= 250) { last = millis(); state = !state; digitalWrite(13, state); }" }]
+    },
+    "analog-pwm": {
+      "quiz": [
+        { "q": "analogRead() returns a value from…", "options": ["0 to 255", "0 to 1023", "0 to 5", "−512 to 511"], "answer": 1, "explain": "The Uno's ADC is 10-bit." },
+        { "q": "analogWrite(9, 64) sets the duty cycle to about…", "options": ["25%", "50%", "64%", "6%"], "answer": 0, "explain": "64 of 255." },
+        { "q": "A reading of 512 on a 5 V Uno is about…", "options": ["1.0 V", "2.5 V", "3.3 V", "5 V"], "answer": 1, "explain": "512 ÷ 1023 × 5 ≈ 2.5 V." }
+      ],
+      "exercises": [{ "kind": "code", "prompt": "Make an LED's brightness follow a potentiometer on A0.", "solution": "analogWrite(9, map(analogRead(A0), 0, 1023, 0, 255));" }]
+    },
+    "motion-sound": {
+      "quiz": [
+        { "q": "A hobby servo's signal sets its…", "options": ["Speed", "Angle", "Voltage", "Current"], "answer": 1, "explain": "The pulse width maps to 0–180°." },
+        { "q": "Never drive a DC motor straight from a pin because…", "options": ["It is too quiet", "It needs more current than a pin can give", "It runs backwards", "It needs AC"], "answer": 1, "explain": "Use a transistor or driver, plus a flyback diode." },
+        { "q": "An echo time of 1,000 µs from an HC-SR04 means about…", "options": ["1.7 cm", "17 cm", "34 cm", "1 m"], "answer": 1, "explain": "Sound goes there and back: 1,000 × 0.0343 ÷ 2 ≈ 17 cm." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Your servo jitters and the Uno resets when it moves. Why, and what is the fix?", "solution": "The servo's current spikes pull the 5 V supply down. Power it from a separate 5 V supply with a shared GND, and add a capacitor." }]
+    },
+    "modules": {
+      "quiz": [
+        { "q": "How many wires does I²C use for data and clock?", "options": ["1", "2", "4", "8"], "answer": 1, "explain": "SDA and SCL, shared by every device." },
+        { "q": "Devices on an I²C bus are told apart by…", "options": ["Colour", "Their address", "Wire length", "Baud rate"], "answer": 1, "explain": "Each has a 7-bit address." },
+        { "q": "For UART, TX of one board connects to…", "options": ["TX of the other", "RX of the other", "GND", "5V"], "answer": 1, "explain": "Transmit to receive, both ways, plus a shared ground." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "You want a display, a temperature sensor and a clock module on two wires. Which bus, and what must you check?", "solution": "I²C. Check the three addresses are different and that pull-up resistors are present." }]
+    },
+    "pi-basics": {
+      "quiz": [
+        { "q": "Physical pin 11 on the Pi header is…", "options": ["GPIO11", "GPIO17", "GND", "3.3 V"], "answer": 1, "explain": "Code uses GPIO (BCM) numbers, not physical ones." },
+        { "q": "In gpiozero, LED(17) means…", "options": ["Physical pin 17", "GPIO17", "17 mA", "17 LEDs"], "answer": 1, "explain": "gpiozero uses GPIO numbers." },
+        { "q": "To read a 5 V sensor output on a Pi pin, use…", "options": ["A direct wire", "A voltage divider or level shifter", "A capacitor", "A longer wire"], "answer": 1, "explain": "Bring it down to 3.3 V first." }
+      ],
+      "exercises": [{ "kind": "code", "prompt": "Write gpiozero code that lights an LED on GPIO17 while a button on GPIO2 is held.", "solution": "led = LED(17); button = Button(2); button.when_pressed = led.on; button.when_released = led.off; pause()" }]
+    },
+    "pi-projects": {
+      "quiz": [
+        { "q": "PWMLED(18).value = 0.5 sets brightness to…", "options": ["5%", "50%", "18%", "Off"], "answer": 1, "explain": "Values run from 0.0 to 1.0." },
+        { "q": "i2cdetect -y 1 shows…", "options": ["CPU load", "Addresses of devices on the I²C bus", "Wi-Fi networks", "Pin voltages"], "answer": 1, "explain": "Each found device appears at its address." },
+        { "q": "The Pi 5 needs, for full USB power…", "options": ["5 V 1 A", "5 V 3 A", "5 V 5 A", "12 V"], "answer": 2, "explain": "The official 27 W supply." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Your Flask dashboard works on your phone at home but not on mobile data. Why?", "solution": "It only listens on the home network. Reaching it from outside needs a VPN or tunnel, with a password." }]
+    },
+    "together": {
+      "quiz": [
+        { "q": "In a rover, which board should stop the motors when an obstacle is close?", "options": ["The Pi, after asking the phone", "The Arduino, immediately", "Neither", "The phone"], "answer": 1, "explain": "Time-critical safety stays on the microcontroller." },
+        { "q": "An Arduino plugged into a Pi's USB appears as…", "options": ["/dev/sda", "/dev/ttyACM0", "eth0", "GPIO17"], "answer": 1, "explain": "A serial port, opened with pyserial." },
+        { "q": "A command timeout on the Arduino protects against…", "options": ["Overheating", "Lost Wi-Fi leaving the rover driving", "Low battery", "Bad code"], "answer": 1, "explain": "No new command within 500 ms means stop." }
+      ],
+      "exercises": [{ "kind": "code", "prompt": "Write the Arduino side of a serial protocol: ‘F’ drives forward, ‘S’ stops.", "solution": "if (Serial.available()) { char c = Serial.read(); if (c == 'F') forward(); else if (c == 'S') stopMotors(); last = millis(); }" }]
+    }
+  }
+}

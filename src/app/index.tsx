@@ -7,15 +7,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { courseLessons, courses, lessonCount, locate } from '../courses';
 import { useProgress } from '../state/progress';
 import { Thumb } from '../three/Viewer';
-import { courseThemes, font, ink, radius, type CourseId } from '../theme';
+import { useContent } from '../content/store';
+import { font, ink, radius, themeOf } from '../theme';
 
 /** Four small tiles, one per course colour: the app's mark. */
 function Mark() {
-  const ids: CourseId[] = ['algorithms', 'system-design', 'electronics', 'makers'];
+  const ids = ['algorithms', 'system-design', 'electronics', 'makers'];
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: 18, gap: 2 }}>
       {ids.map((id) => (
-        <View key={id} style={{ width: 8, height: 8, borderRadius: 2, backgroundColor: courseThemes[id].accent }} />
+        <View key={id} style={{ width: 8, height: 8, borderRadius: 2, backgroundColor: themeOf(id).accent }} />
       ))}
     </View>
   );
@@ -23,6 +24,7 @@ function Mark() {
 
 export default function Home() {
   const { done, last } = useProgress();
+  const content = useContent();
   const resume = useMemo(() => (last ? locate(last) : undefined), [last]);
   const upNext = resume && done.has(resume.lesson.id) && resume.next ? locate(resume.next.id) : resume;
 
@@ -43,10 +45,19 @@ export default function Home() {
           {courses.length} courses, {lessonCount} short lessons. Every lesson is a diagram you step through, and many have a circuit you can play with.
         </Text>
 
+        {content.status === 'updated' && content.newLessons > 0 && (
+          <View style={styles.news} accessibilityLiveRegion="polite">
+            <View style={[styles.newsDot, { backgroundColor: ink.positive }]} />
+            <Text style={styles.newsText}>
+              {content.newLessons === 1 ? '1 new lesson arrived' : `${content.newLessons} new lessons arrived`}. No app update needed.
+            </Text>
+          </View>
+        )}
+
         {upNext && (
           <Pressable
             onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: upNext.lesson.id } })}
-            style={({ pressed }) => [styles.resume, { borderLeftColor: courseThemes[upNext.course.id].accent }, pressed && { transform: [{ scale: 0.99 }] }]}
+            style={({ pressed }) => [styles.resume, { borderLeftColor: themeOf(upNext.course.id).accent }, pressed && { transform: [{ scale: 0.99 }] }]}
             accessibilityRole="button"
           >
             <View style={{ flex: 1 }}>
@@ -63,7 +74,7 @@ export default function Home() {
         {courses.map((c) => {
           const all = courseLessons(c);
           const d = all.filter((l) => done.has(l.id)).length;
-          const t = courseThemes[c.id];
+          const t = themeOf(c.id);
           return (
             <Pressable
               key={c.id}
@@ -75,6 +86,7 @@ export default function Home() {
                 <View style={[styles.swatchDot, { backgroundColor: t.accent }]} />
               </View>
               <View style={{ flex: 1 }}>
+                <Text style={styles.area}>{c.area}</Text>
                 <Text style={styles.cardTitle}>{c.title}</Text>
                 <Text style={styles.cardSub}>{c.tagline}</Text>
                 <View style={styles.meta}>
@@ -136,6 +148,10 @@ const styles = StyleSheet.create({
   bar: { flex: 1, height: 3, borderRadius: 2, backgroundColor: ink.raised, overflow: 'hidden' },
   barFill: { height: 3 },
   count: { fontFamily: font.mono, fontSize: 11, color: ink.muted },
+  area: { fontFamily: font.regular, fontSize: 12, color: ink.muted, marginBottom: 2 },
+  news: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 20, padding: 12, borderRadius: radius.control, backgroundColor: '#ecf7ef' },
+  newsDot: { width: 8, height: 8, borderRadius: 4 },
+  newsText: { flex: 1, fontFamily: font.regular, fontSize: 14, color: '#14532d' },
   bench: { borderRadius: radius.card, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, overflow: 'hidden' },
   benchThumbs: { flexDirection: 'row', justifyContent: 'space-around', backgroundColor: '#fff', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: ink.hairline },
   benchThumb: { alignItems: 'center' },

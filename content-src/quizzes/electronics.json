@@ -1,0 +1,507 @@
+{
+ "chapters": {
+  "basics": {
+   "quiz": [
+    {
+     "q": "Current flows only when the circuit is…",
+     "options": [
+      "Open",
+      "Closed: a complete loop",
+      "Insulated",
+      "Unpowered"
+     ],
+     "answer": 1,
+     "explain": "Charge needs an unbroken path back to the source."
+    },
+    {
+     "q": "A 9 V battery across 450 Ω gives a current of…",
+     "options": [
+      "2 mA",
+      "20 mA",
+      "200 mA",
+      "4 A"
+     ],
+     "answer": 1,
+     "explain": "I = V ÷ R = 9 ÷ 450 = 0.02 A."
+    },
+    {
+     "q": "On a breadboard, holes a to e in one column are…",
+     "options": [
+      "Not connected",
+      "Connected together",
+      "Connected to the rail",
+      "Shorted to ground"
+     ],
+     "answer": 1,
+     "explain": "A metal clip joins each group of five."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "measure",
+     "prompt": "With a multimeter, how do you measure the current through an LED circuit?",
+     "hint": "Current goes through the meter.",
+     "solution": "Move the red lead to the A or mA socket, break the loop, and put the meter in series in the gap."
+    }
+   ]
+  },
+  "resistors": {
+   "quiz": [
+    {
+     "q": "Bands red, red, brown, gold mean…",
+     "options": [
+      "22 Ω",
+      "220 Ω",
+      "2.2 kΩ",
+      "221 Ω"
+     ],
+     "answer": 1,
+     "explain": "2, 2, then one zero: 220 Ω, ±5%."
+    },
+    {
+     "q": "Two 1 kΩ resistors in parallel make…",
+     "options": [
+      "2 kΩ",
+      "1 kΩ",
+      "500 Ω",
+      "250 Ω"
+     ],
+     "answer": 2,
+     "explain": "Equal resistors in parallel halve the resistance."
+    },
+    {
+     "q": "A divider with 10 kΩ on top and 10 kΩ below, from 5 V, outputs…",
+     "options": [
+      "5 V",
+      "2.5 V",
+      "1 V",
+      "0 V"
+     ],
+     "answer": 1,
+     "explain": "Equal halves split the voltage equally."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "build",
+     "prompt": "Make 3.3 V from 5 V with resistors from the E12 range.",
+     "hint": "Vout = Vin × R2 ÷ (R1 + R2).",
+     "solution": "R1 = 1 kΩ on top, R2 = 2.2 kΩ below gives 3.44 V; 1.8 kΩ / 3.3 kΩ gives 3.24 V."
+    }
+   ]
+  },
+  "leds-diodes": {
+   "quiz": [
+    {
+     "q": "The longer leg of an LED is the…",
+     "options": [
+      "Cathode",
+      "Anode, which goes to +",
+      "Ground",
+      "Either"
+     ],
+     "answer": 1,
+     "explain": "The short leg and flat edge mark the cathode."
+    },
+    {
+     "q": "A blue LED needs roughly…",
+     "options": [
+      "0.7 V",
+      "2 V",
+      "3 V",
+      "9 V"
+     ],
+     "answer": 2,
+     "explain": "Blue and white LEDs drop about 3 V; red about 2 V."
+    },
+    {
+     "q": "Resistor for a red LED (2 V, 15 mA) on 5 V?",
+     "options": [
+      "20 Ω",
+      "200 Ω",
+      "2 kΩ",
+      "20 kΩ"
+     ],
+     "answer": 1,
+     "explain": "(5 − 2) ÷ 0.015 = 200 Ω; use 220 Ω."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "build",
+     "prompt": "Three red LEDs in series on 9 V at 15 mA. Which resistor?",
+     "solution": "(9 − 3 × 2) ÷ 0.015 = 200 Ω, so 220 Ω."
+    }
+   ]
+  },
+  "capacitors": {
+   "quiz": [
+    {
+     "q": "The time constant of a 10 kΩ resistor and 100 µF capacitor is…",
+     "options": [
+      "0.1 s",
+      "1 s",
+      "10 s",
+      "100 s"
+     ],
+     "answer": 1,
+     "explain": "τ = R × C = 10,000 × 0.0001 = 1 s."
+    },
+    {
+     "q": "After five time constants a capacitor is…",
+     "options": [
+      "Half full",
+      "About 63% full",
+      "Almost fully charged",
+      "Empty"
+     ],
+     "answer": 2,
+     "explain": "Over 99% charged."
+    },
+    {
+     "q": "The stripe on an electrolytic capacitor marks…",
+     "options": [
+      "The + leg",
+      "The − leg",
+      "Its value",
+      "Its age"
+     ],
+     "answer": 1,
+     "explain": "Reversing it can damage it."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "predict",
+     "prompt": "A capacitor charges through 1 kΩ from 5 V. What current flows at the instant you switch on?",
+     "solution": "5 mA: an empty capacitor has no voltage across it yet, so the resistor sees all 5 V."
+    }
+   ]
+  },
+  "switches": {
+   "quiz": [
+    {
+     "q": "Two switches in series act like…",
+     "options": [
+      "OR",
+      "AND",
+      "NOT",
+      "XOR"
+     ],
+     "answer": 1,
+     "explain": "Both must be closed for current to flow."
+    },
+    {
+     "q": "Two switches in parallel act like…",
+     "options": [
+      "OR",
+      "AND",
+      "NOT",
+      "NAND"
+     ],
+     "answer": 0,
+     "explain": "Either one completes the circuit."
+    },
+    {
+     "q": "A two-way switch is used for…",
+     "options": [
+      "Dimming",
+      "A stair light controlled from both ends",
+      "Fuses",
+      "Batteries"
+     ],
+     "answer": 1,
+     "explain": "Either switch toggles the lamp."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "build",
+     "prompt": "Draw a circuit where a lamp lights if switch A is on AND either B or C is on.",
+     "solution": "A in series with B and C, which are in parallel with each other."
+    }
+   ]
+  },
+  "transistors": {
+   "quiz": [
+    {
+     "q": "An NPN transistor switches on when the base is…",
+     "options": [
+      "Below the emitter",
+      "About 0.7 V above the emitter",
+      "Disconnected",
+      "At −9 V"
+     ],
+     "answer": 1,
+     "explain": "Then base current lets collector current flow."
+    },
+    {
+     "q": "With gain 100 and base current 0.2 mA, collector current can be up to…",
+     "options": [
+      "2 mA",
+      "20 mA",
+      "200 mA",
+      "0.2 mA"
+     ],
+     "answer": 1,
+     "explain": "100 × 0.2 mA = 20 mA."
+    },
+    {
+     "q": "A base resistor is needed to…",
+     "options": [
+      "Limit the base current",
+      "Make it louder",
+      "Store charge",
+      "Reverse polarity"
+     ],
+     "answer": 0,
+     "explain": "Otherwise the base-emitter junction draws far too much current."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "build",
+     "prompt": "Switch a 100 mA motor from a 5 V Arduino pin with an NPN (gain 100). Pick a base resistor.",
+     "solution": "Need ≥1 mA base; give 2–3 mA for a hard switch: (5 − 0.7) ÷ 0.002 ≈ 2.2 kΩ. Add a diode across the motor."
+    }
+   ]
+  },
+  "sensors": {
+   "quiz": [
+    {
+     "q": "An LDR's resistance in bright light is…",
+     "options": [
+      "High",
+      "Low",
+      "Zero",
+      "Unchanged"
+     ],
+     "answer": 1,
+     "explain": "More light, more conduction."
+    },
+    {
+     "q": "A common NTC thermistor's resistance, when heated…",
+     "options": [
+      "Rises",
+      "Falls",
+      "Stays the same",
+      "Drops to zero"
+     ],
+     "answer": 1,
+     "explain": "Negative temperature coefficient: hotter means lower resistance."
+    },
+    {
+     "q": "A reed switch closes when…",
+     "options": [
+      "Light falls on it",
+      "A magnet comes near",
+      "It gets hot",
+      "It is pressed"
+     ],
+     "answer": 1,
+     "explain": "The reeds are pulled together by the magnetic field."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "build",
+     "prompt": "Design a divider with an LDR so the output voltage rises as it gets dark.",
+     "solution": "Put a fixed resistor on top (to +) and the LDR below (to GND), and take the output from the middle. In the dark the LDR's resistance rises, so its share of the voltage, the output, rises."
+    }
+   ]
+  },
+  "op-amps": {
+   "quiz": [
+    {
+     "q": "Without feedback, an op-amp's output…",
+     "options": [
+      "Is exactly the input",
+      "Swings to one rail or the other",
+      "Is zero",
+      "Oscillates always"
+     ],
+     "answer": 1,
+     "explain": "Its huge gain makes it a comparator."
+    },
+    {
+     "q": "A non-inverting amplifier with Rf = 9 kΩ and Rg = 1 kΩ has gain…",
+     "options": [
+      "9",
+      "10",
+      "0.9",
+      "1"
+     ],
+     "answer": 1,
+     "explain": "Gain = 1 + Rf ÷ Rg = 10."
+    },
+    {
+     "q": "Hysteresis stops a comparator from…",
+     "options": [
+      "Heating",
+      "Chattering around the threshold",
+      "Using power",
+      "Amplifying"
+     ],
+     "answer": 1,
+     "explain": "Two thresholds give it a dead band."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "think",
+     "prompt": "Why does a night light with a plain comparator flicker at dusk, and how do you fix it?",
+     "solution": "Light level hovers at the threshold and noise flips the output. Add positive feedback for hysteresis (a Schmitt trigger)."
+    }
+   ]
+  },
+  "555-timer": {
+   "quiz": [
+    {
+     "q": "In monostable mode a 555 produces…",
+     "options": [
+      "A square wave",
+      "One pulse when triggered",
+      "DC",
+      "Nothing"
+     ],
+     "answer": 1,
+     "explain": "Its length is about 1.1 × R × C."
+    },
+    {
+     "q": "In astable mode the frequency is set by…",
+     "options": [
+      "The supply voltage only",
+      "R1, R2 and C",
+      "The load",
+      "Pin 8"
+     ],
+     "answer": 1,
+     "explain": "f ≈ 1.44 ÷ ((R1 + 2R2) × C)."
+    },
+    {
+     "q": "Pin 1 of a 555 is…",
+     "options": [
+      "Ground",
+      "+V",
+      "Output",
+      "Trigger"
+     ],
+     "answer": 0,
+     "explain": "Pin 8 is +V; pin 3 is the output."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "predict",
+     "prompt": "Monostable with R = 100 kΩ and C = 10 µF. How long is the pulse?",
+     "solution": "1.1 × 100,000 × 0.00001 = 1.1 s."
+    }
+   ]
+  },
+  "logic": {
+   "quiz": [
+    {
+     "q": "A NAND gate outputs 0 only when…",
+     "options": [
+      "Both inputs are 0",
+      "Both inputs are 1",
+      "Either input is 1",
+      "Never"
+     ],
+     "answer": 1,
+     "explain": "It is AND followed by NOT."
+    },
+    {
+     "q": "A 4-bit counter counts up to…",
+     "options": [
+      "4",
+      "8",
+      "15",
+      "16"
+     ],
+     "answer": 2,
+     "explain": "0000 to 1111 is 0 to 15."
+    },
+    {
+     "q": "To show ‘1’ on a 7-segment display, light segments…",
+     "options": [
+      "a and b",
+      "b and c",
+      "e and f",
+      "g only"
+     ],
+     "answer": 1,
+     "explain": "The two right-hand segments."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "think",
+     "prompt": "Build a NOT gate from one NAND gate.",
+     "solution": "Join both inputs together: NAND(A, A) = NOT A."
+    }
+   ]
+  }
+ },
+ "lessons": {
+  "resistor": {
+   "quiz": [
+    {
+     "q": "Doubling the resistance with the same battery…",
+     "options": [
+      "Doubles the current",
+      "Halves the current",
+      "Leaves it the same",
+      "Stops it"
+     ],
+     "answer": 1,
+     "explain": "I = V ÷ R."
+    },
+    {
+     "q": "Does a resistor have a + and − side?",
+     "options": [
+      "Yes, the gold band is +",
+      "No, it works either way round",
+      "Only above 1 kΩ",
+      "Only in AC"
+     ],
+     "answer": 1,
+     "explain": "Resistors are not polarised."
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "build",
+     "prompt": "In the 3D view, find the resistor in the Blink circuit. Which two breadboard strips does it join?",
+     "solution": "Strip 8 (with the wire from pin 13) and strip 13 (with the LED's long leg)."
+    }
+   ]
+  },
+  "colour-code": {
+   "quiz": [
+    {
+     "q": "Brown, black, red, gold is…",
+     "options": [
+      "102 Ω",
+      "1 kΩ",
+      "10 kΩ",
+      "100 Ω"
+     ],
+     "answer": 1,
+     "explain": "1, 0, two zeros: 1,000 Ω."
+    },
+    {
+     "q": "Yellow, violet, orange, gold is…",
+     "options": [
+      "4.7 kΩ",
+      "47 kΩ",
+      "470 Ω",
+      "473 Ω"
+     ],
+     "answer": 1,
+     "explain": "4, 7, three zeros: 47,000 Ω."
+    }
+   ]
+  }
+ }
+}

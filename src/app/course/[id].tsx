@@ -4,15 +4,17 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { courseLessons, getCourse } from '../../courses';
 import { useProgress } from '../../state/progress';
-import { applyCourse, courseThemes, font, ink, radius, tones } from '../../theme';
+import { useContent } from '../../content/store';
+import { applyCourse, font, ink, radius, themeOf, tones } from '../../theme';
 
 export default function CourseScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  useContent();
   const course = getCourse(String(id));
   const { done } = useProgress();
   if (!course) return <Text style={{ padding: 20 }}>Course not found</Text>;
   applyCourse(course.id);
-  const t = courseThemes[course.id];
+  const t = themeOf(course.id);
   const all = courseLessons(course);
   const next = all.find((l) => !done.has(l.id)) ?? all[0];
 

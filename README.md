@@ -1,13 +1,14 @@
 # Open Learning Courses
 
-Four courses in one Expo (React Native) app. Every lesson is an animated diagram you step through, with a plain-language explanation and the code or maths behind it. Many electronics and maker lessons also have a circuit you can switch on and change.
+Five modules in one Expo (React Native) app. Every lesson is an animated diagram you step through, with a plain-language explanation and the code or maths behind it. Many electronics and maker lessons also have a circuit you can switch on and change.
 
 | Course | Chapters | Lessons |
 | --- | --- | --- |
 | Algorithms | 14 | 86 |
 | System design | 9 | 40 |
-| Electronics (with a components library) | 10 | 68 |
+| Electronics (with a components library) | 10 | 69 |
 | Arduino and Raspberry Pi | 8 | 36 |
+| Robotics (written as a content pack) | 1 | 3 |
 
 Arduino and Raspberry Pi covers: getting started (microcontroller or computer, board tours, power safety), Arduino basics, analog input and PWM, motors and sound, I²C/SPI/UART modules, Raspberry Pi basics with Python and gpiozero, Pi projects (PWM, I²C, a Flask dashboard, Pi 4 vs Pi 5), and using a Pi and an Arduino together on a Wi-Fi rover.
 
@@ -27,16 +28,14 @@ npm install
 npx expo start
 ```
 
-## How it is built
+## Content packs
 
-```
-src/app/              screens (Expo Router): home, course, chapter, lesson, components, settings
-src/courses/          one folder per course; index.ts lists the courses
-src/engine/           the diagram engine: panel types, circuits, hands-on labs, the step player
-src/state/progress    progress and settings, saved on the device
-src/theme.ts          neutral palette plus one accent per course
-```
+Lessons are data. `content/index.json` and `content/modules/*.json` are fetched by the app at launch, so pushing new or changed packs updates every phone without a new APK. The app also bundles a copy for offline use.
 
-A lesson is plain data: `steps(rng)` returns a list of `{ panels, note, vars }`. Items keep stable ids between steps, so the engine can animate swaps, moves, insertions and removals.
+- `content-src/additions/` adds lessons to a module, `content-src/modules/` adds whole modules, `content-src/quizzes/` holds quizzes and exercises.
+- `npx tsx scripts/build-content.ts` exports the TypeScript courses, merges the JSON, validates everything and writes `content/`.
+- `npx tsx scripts/spice-check.ts content-src` checks every live circuit simulation against ngspice.
 
-Design pass follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0).
+Each lesson can show a 2D diagram and a 3D model (switch at the top), a camera view that places the model on your desk, a lab, and a quiz. See [docs/architecture.md](docs/architecture.md) for the design and its decisions.
+
+Design pass follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0). Architecture notes follow the architecture-designer skill (Jeffallan/claude-skills, MIT); the diagram was built with code-to-diagram (AIPris, MIT); simulations are cross-checked following circuit-sim (punkfab/circuit-skills).

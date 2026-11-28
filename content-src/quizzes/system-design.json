@@ -1,0 +1,76 @@
+{
+  "chapters": {
+    "foundations": {
+      "quiz": [
+        { "q": "Latency is…", "options": ["Requests per second", "How long one request takes", "Total storage", "Number of servers"], "answer": 1, "explain": "Throughput is how many requests per second; latency is the time for one." },
+        { "q": "Roughly how many seconds are in a day, for napkin maths?", "options": ["10,000", "100,000", "1,000,000", "10,000,000"], "answer": 1, "explain": "86,400 is close to 10⁵, which keeps the maths easy." },
+        { "q": "Which is usually slowest?", "options": ["Reading memory", "Reading an SSD", "A round trip to another continent", "A CPU addition"], "answer": 2, "explain": "Light in fibre needs around 100 ms to cross an ocean and back." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "An app has 10 million users and each makes 20 requests a day. Estimate average requests per second.", "solution": "200 million ÷ 100,000 s ≈ 2,000 requests per second, with peaks maybe 2–5× higher." }]
+    },
+    "scaling": {
+      "quiz": [
+        { "q": "Horizontal scaling means…", "options": ["A bigger machine", "More machines", "Faster disks", "Fewer users"], "answer": 1, "explain": "Add servers behind a load balancer." },
+        { "q": "Servers are easiest to add and remove when they are…", "options": ["Stateless", "Stateful", "Large", "Old"], "answer": 0, "explain": "If no session lives on the server, any server can take any request." },
+        { "q": "Least-connections load balancing sends a request to the server with…", "options": ["The lowest IP", "The fewest open requests", "The most memory", "The newest code"], "answer": 1, "explain": "It adapts when some requests take much longer than others." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Users lose their shopping cart when the load balancer sends them to another server. Suggest two fixes.", "solution": "Store the cart in a shared store (Redis or the database), or use sticky sessions. The shared store keeps servers stateless." }]
+    },
+    "data-storage": {
+      "quiz": [
+        { "q": "An index makes reads faster at the cost of…", "options": ["Nothing", "Slower writes and more storage", "Less security", "Lost data"], "answer": 1, "explain": "Every write must also update the index." },
+        { "q": "Consistent hashing is useful because adding a server…", "options": ["Moves every key", "Moves only a small share of keys", "Deletes the cache", "Needs downtime"], "answer": 1, "explain": "Only keys between the new server and its neighbour move." },
+        { "q": "Replication lag can cause…", "options": ["Reading your own write and not seeing it", "Lost disks", "Faster writes", "Bigger indexes"], "answer": 0, "explain": "A replica may not have the latest write yet." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "A product page is read 1,000 times for every update. Where would you add a cache, and what eviction policy?", "solution": "A cache in front of the database (or a CDN for the page) with LRU eviction and invalidation on update." }]
+    },
+    "communication": {
+      "quiz": [
+        { "q": "A message queue mainly lets…", "options": ["Producers and consumers work at different speeds", "Requests skip authentication", "Databases shard", "Users chat"], "answer": 0, "explain": "The queue absorbs bursts and decouples the two sides." },
+        { "q": "In publish/subscribe, one message goes to…", "options": ["One consumer", "Every subscriber of the topic", "The database", "Nobody"], "answer": 1, "explain": "Each subscriber gets its own copy." },
+        { "q": "For live chat updates, a good fit is…", "options": ["Polling every minute", "WebSockets", "Email", "Batch jobs"], "answer": 1, "explain": "A long-lived connection lets the server push messages instantly." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Uploading a video triggers transcoding that takes minutes. Sketch how the upload request should respond.", "solution": "Store the file, put a job on a queue, reply ‘processing’ at once; workers transcode and notify when done." }]
+    },
+    "reliability": {
+      "quiz": [
+        { "q": "Retries without backoff can…", "options": ["Fix every outage", "Overload a struggling service further", "Speed up writes", "Prevent timeouts"], "answer": 1, "explain": "Add exponential backoff with jitter." },
+        { "q": "An open circuit breaker…", "options": ["Sends every request", "Fails fast without calling the service", "Restarts the server", "Logs only"], "answer": 1, "explain": "It gives the failing service time to recover." },
+        { "q": "A token bucket rate limiter allows…", "options": ["No bursts", "Short bursts up to the bucket size", "Unlimited traffic", "Only one user"], "answer": 1, "explain": "Tokens refill steadily; a full bucket allows a burst." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Your payment provider times out 5% of the time. What three protections would you add?", "solution": "A timeout, a limited number of retries with backoff using an idempotency key, and a circuit breaker." }]
+    },
+    "architecture": {
+      "quiz": [
+        { "q": "A good reason to start with a monolith is…", "options": ["Small team, fast changes", "Thousands of engineers", "Independent scaling of 50 services", "Many languages"], "answer": 0, "explain": "Microservices add network and operational cost." },
+        { "q": "An idempotent request…", "options": ["Can be repeated safely with the same result", "Is always fast", "Never fails", "Uses GET only"], "answer": 0, "explain": "Retrying it twice will not charge a card twice." },
+        { "q": "A saga undoes earlier steps with…", "options": ["Rollback of one big transaction", "Compensating actions", "Deleting logs", "A cache flush"], "answer": 1, "explain": "Each service runs its own ‘undo’ step." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "List the steps of a travel booking saga (flight, hotel, payment) and what to do if payment fails.", "solution": "Reserve flight, reserve hotel, charge. If the charge fails: cancel hotel, then cancel flight." }]
+    },
+    "security": {
+      "quiz": [
+        { "q": "HTTPS protects against…", "options": ["Bugs in your code", "Eavesdropping and tampering on the network", "Weak passwords", "Denial of service"], "answer": 1, "explain": "TLS encrypts and authenticates the connection." },
+        { "q": "Role-based access control assigns permissions to…", "options": ["Each request", "Roles, which users hold", "IP addresses", "Databases"], "answer": 1, "explain": "Give users roles; roles carry permissions." },
+        { "q": "A signed token (JWT) lets a server…", "options": ["Check it was issued by you without a lookup", "Hide the user's data", "Skip HTTPS", "Never expire it"], "answer": 0, "explain": "The signature proves it was not altered." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Why should tokens expire, and how can a user stay logged in anyway?", "solution": "A stolen token stops working soon. A longer-lived refresh token, kept safely, gets new short-lived tokens." }]
+    },
+    "shipping": {
+      "quiz": [
+        { "q": "A canary release sends new code to…", "options": ["Everyone at once", "A small share of users first", "Testers only", "Nobody"], "answer": 1, "explain": "Watch the metrics, then widen or roll back." },
+        { "q": "A trace shows…", "options": ["One request's path through all services", "CPU temperature", "Disk usage", "User reviews"], "answer": 0, "explain": "Each hop is a span with its timing." },
+        { "q": "Feature flags let you…", "options": ["Turn features on without deploying", "Skip tests", "Remove logs", "Change the database"], "answer": 0, "explain": "Code ships dark and is switched on when ready." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "Pick three metrics you would watch during a canary release of a checkout service.", "solution": "Error rate, p95/p99 latency and successful orders per minute." }]
+    },
+    "case-studies": {
+      "quiz": [
+        { "q": "A URL shortener is dominated by…", "options": ["Writes", "Reads (redirects)", "Deletes", "Uploads"], "answer": 1, "explain": "Links are created once and followed many times: cache them." },
+        { "q": "Fan-out on write for a news feed means…", "options": ["Build each follower's feed when someone posts", "Build the feed when it is opened", "No feed", "One feed for all"], "answer": 0, "explain": "Fast reads, but costly for accounts with millions of followers." },
+        { "q": "Chat apps usually deliver messages over…", "options": ["Email", "Persistent connections", "FTP", "Cron jobs"], "answer": 1, "explain": "WebSockets or similar push messages instantly." }
+      ],
+      "exercises": [{ "kind": "think", "prompt": "How many characters of base62 do you need for 3.5 trillion short links?", "solution": "62⁷ ≈ 3.5 trillion, so 7 characters." }]
+    }
+  }
+}

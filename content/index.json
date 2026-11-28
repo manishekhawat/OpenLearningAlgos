@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "updated": "2026-11-28T13:42:27.283Z",
+ "modules": [
+  {
+   "id": "algorithms",
+   "title": "Algorithms",
+   "file": "modules/algorithms.json",
+   "version": "6def01a6528b",
+   "schema": 1
+  },
+  {
+   "id": "system-design",
+   "title": "System design",
+   "file": "modules/system-design.json",
+   "version": "225cfa4d599e",
+   "schema": 1
+  },
+  {
+   "id": "electronics",
+   "title": "Electronics",
+   "file": "modules/electronics.json",
+   "version": "94380591ee65",
+   "schema": 1
+  },
+  {
+   "id": "makers",
+   "title": "Arduino and Raspberry Pi",
+   "file": "modules/makers.json",
+   "version": "8d900aa7f69b",
+   "schema": 1
+  },
+  {
+   "id": "robotics",
+   "title": "Robotics",
+   "file": "modules/robotics.json",
+   "version": "d374af5f0471",
+   "schema": 1
+  }
+ ]
+}

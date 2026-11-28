@@ -1,4 +1,4 @@
-import { Minus, Plus, RotateCcw, Tag } from 'lucide-react-native';
+import { Camera, Minus, Plus, RotateCcw, Tag } from 'lucide-react-native';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, G, Path, RadialGradient, Stop, Text as SvgText } from 'react-native-svg';
@@ -11,7 +11,7 @@ import { prepare, render, type Drawn, type Prepared } from './geo';
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 /** The drawn scene. Memoised so the callout list does not redraw it. */
-const Scene = memo(function Scene({ p, yaw, el, zoom, w, h, sel, labels, accent }: { p: Prepared; yaw: number; el: number; zoom: number; w: number; h: number; sel?: string; labels: boolean; accent: string }) {
+export const Scene = memo(function Scene({ p, yaw, el, zoom, w, h, sel, labels, accent }: { p: Prepared; yaw: number; el: number; zoom: number; w: number; h: number; sel?: string; labels: boolean; accent: string }) {
   const f = render(p, { yaw, el, zoom, w, h }, sel, accent);
   const glowColors = [...new Set(f.items.filter((i): i is Extract<Drawn, { kind: 'glow' }> => i.kind === 'glow').map((i) => i.color))];
   return (
@@ -53,8 +53,8 @@ const Scene = memo(function Scene({ p, yaw, el, zoom, w, h, sel, labels, accent 
 });
 
 /** A model you can turn with a finger, pinch to zoom, and tap labels on. */
-export function ModelViewer({ modelKey, width, height, accent = ink.accent }: { modelKey: string; width: number; height?: number; accent?: string }) {
-  const def = modelFor(modelKey) as ModelDef;
+export function ModelViewer({ modelKey, def: given, width, height, accent = ink.accent, onAR }: { modelKey?: string; def?: ModelDef; width: number; height?: number; accent?: string; onAR?: () => void }) {
+  const def = (given ?? modelFor(modelKey ?? '')) as ModelDef;
   const h = height ?? Math.round(Math.min(width * 0.82, 420));
   const [on, setOn] = useState(false);
   const p = useMemo(() => {
@@ -153,6 +153,11 @@ export function ModelViewer({ modelKey, width, height, accent = ink.accent }: { 
           <Tool label={labels ? 'Hide labels' : 'Show labels'} on={labels} onPress={() => setLabels((l) => !l)}>
             <Tag size={15} strokeWidth={1.75} color={labels ? '#fff' : ink.secondary} />
           </Tool>
+          {onAR && (
+            <Tool label="View on your desk with the camera" onPress={onAR}>
+              <Camera size={15} strokeWidth={1.75} color={ink.secondary} />
+            </Tool>
+          )}
         </View>
         <Text style={styles.hint} pointerEvents="none">
           Drag to turn, pinch to zoom

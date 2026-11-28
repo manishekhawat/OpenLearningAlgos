@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, useWindowDimensions } from 'react-native';
 
 import { modelFor } from '../../three/catalog';
@@ -18,7 +18,7 @@ export default function ModelScreen() {
       <ScrollView contentContainerStyle={styles.page}>
         <Text style={styles.h1}>{def.name}</Text>
         <Text style={styles.lede}>{def.blurb}</Text>
-        <ModelViewer key={def.key} modelKey={def.key} width={w} height={Math.round(Math.min(w * 0.95, 460))} />
+        <ModelViewer key={def.key} modelKey={def.key} width={w} height={Math.round(Math.min(w * 0.95, 460))} onAR={() => router.push({ pathname: '/ar/[id]', params: { id: `model:${def.key}` } })} />
       </ScrollView>
     </>
   );

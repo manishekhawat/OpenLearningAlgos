@@ -4,6 +4,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 
+import { ContentProvider } from '../content/store';
 import { ProgressProvider } from '../state/progress';
 import { font, ink } from '../theme';
 
@@ -19,6 +20,7 @@ export default function RootLayout() {
   if (!loaded) return <View style={{ flex: 1, backgroundColor: ink.bg }} />;
 
   return (
+    <ContentProvider>
     <ProgressProvider>
       <StatusBar style="dark" />
       <Stack
@@ -40,7 +42,10 @@ export default function RootLayout() {
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="workbench" options={{ title: '3D workbench' }} />
         <Stack.Screen name="model/[key]" options={{ title: '' }} />
+        <Stack.Screen name="practice/[id]" options={{ title: 'Practice' }} />
+        <Stack.Screen name="ar/[id]" options={{ headerShown: false, animation: 'fade' }} />
       </Stack>
     </ProgressProvider>
+    </ContentProvider>
   );
 }

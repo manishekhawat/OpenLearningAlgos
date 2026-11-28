@@ -1,5 +1,8 @@
 import { pi, uno } from './boards';
 import { Builder, type Model, type V3 } from './geo';
+import { buildScene } from './scene';
+import { scenes } from './scenes';
+import type { SceneSpec } from '../content/schema';
 import * as P from './parts';
 
 export type ModelDef = {
@@ -27,39 +30,6 @@ const mkOn = (f: (b: Builder, on: boolean) => void) => (on: boolean) => {
   f(b, on);
   return b.done();
 };
-
-function blinkScene(b: Builder, on: boolean) {
-  const u = uno(b, { on: true, l13: on, callouts: false });
-  const bb = P.breadboard(b, 82, 0, 0, false);
-  P.jumper(b, u.d(13), bb.hole(8, 'a'), '#f5c518', 10, 'wires');
-  P.jumper(b, u.gnd, bb.rail('bottom', '-', 1), '#3a3a3d', 12, 'wires');
-  P.resistorAt(b, bb.hole(8, 'c'), bb.hole(13, 'c'), 220, 'res');
-  P.ledAt(b, bb.hole(13, 'e'), bb.hole(14, 'e'), 'red', on, 'led');
-  P.jumper(b, bb.hole(14, 'a'), bb.rail('bottom', '-', 13), '#3a3a3d', 5, 'wires');
-  const h = (c: number, r: string) => bb.hole(c, r);
-  b.callout('wires', 'Pin 13 and GND', [52, 51, 15], 'The yellow jumper carries pin 13 to the breadboard; the black one connects GND to the − rail.');
-  b.callout('res', '220 Ω resistor', [h(10, 'c')[0] + 1.3, h(10, 'c')[1], 12], 'In strip 8 with the yellow wire, and strip 13 with the LED’s long leg. It limits the current to about 14 mA.');
-  b.callout('led', 'LED', [h(13, 'e')[0] + 1.3, h(13, 'e')[1], 24], 'Long leg in strip 13, short leg in strip 14, which runs to the − rail.');
-}
-
-function piScene(b: Builder, on: boolean) {
-  const p = pi(b, 5, { callouts: false });
-  const bb = P.breadboard(b, 98, 0, 0, false);
-  P.jumper(b, p.gpio(11), bb.hole(15, 'j'), '#f5c518', 10, 'wires');
-  P.resistorAt(b, bb.hole(15, 'h'), bb.hole(20, 'h'), 220, 'res');
-  P.ledAt(b, bb.hole(20, 'f'), bb.hole(21, 'f'), 'green', on, 'led');
-  P.jumper(b, bb.hole(21, 'j'), bb.rail('top', '-', 18), '#3a3a3d', 5, 'wires');
-  P.jumper(b, p.gpio(9), bb.rail('top', '-', 1), '#3a3a3d', 14, 'wires');
-  P.jumper(b, p.gpio(3), bb.hole(6, 'j'), '#38bdf8', 12, 'wires');
-  const c6 = bb.hole(6, 'e');
-  const c8 = bb.hole(8, 'f');
-  P.buttonAt(b, [(c6[0] + c8[0]) / 2, (c6[1] + c8[1]) / 2, c6[2]], on, 'button');
-  P.jumper(b, bb.hole(8, 'a'), bb.rail('bottom', '-', 4), '#3a3a3d', 4, 'wires');
-  P.jumper(b, bb.rail('bottom', '-', 0), bb.rail('top', '-', 0), '#3a3a3d', 4, 'wires');
-  b.callout('wires', 'GPIO17, GPIO2 and GND', [60, 52, 20], 'Yellow: GPIO17 (pin 11) to the LED side. Blue: GPIO2 (pin 3) to the button. Black: GND (pin 9) to the − rails.');
-  b.callout('button', 'Button', [(c6[0] + c8[0]) / 2, (c6[1] + c8[1]) / 2, 14], 'Straddles the channel. Pressing it pulls GPIO2 to GND; gpiozero sees a press.');
-  b.callout('led', 'LED and resistor', [bb.hole(20, 'f')[0] + 1.3, bb.hole(20, 'f')[1], 24], 'GPIO17 → 220 Ω → LED → GND. 3.3 V gives about 6 mA.');
-}
 
 export const models: ModelDef[] = [
   { key: 'uno', name: 'Arduino Uno', kind: 'Boards', blurb: 'A microcontroller board: runs one sketch, instantly, with 5 V pins.', toggle: 'Blink pin 13', build: mkOn((b, on) => uno(b, { on: true, l13: on })), yaw: -0.5, el: 0.85 },
@@ -92,11 +62,16 @@ export const models: ModelDef[] = [
   { key: 'opamp', name: 'Op-amp', kind: 'Components', blurb: 'Two amplifiers in one 8-pin chip.', build: mk((b) => P.dip(b, 'LM358', 8)), yaw: -0.5, el: 0.65 },
   { key: 'gate', name: 'Logic gate chip', kind: 'Components', blurb: 'Four AND gates in a 14-pin chip.', build: mk((b) => P.dip(b, '74HC08', 14)), yaw: -0.5, el: 0.65 },
   { key: 'seg7', name: '7-segment display', kind: 'Components', blurb: 'Seven LED bars that draw a digit.', toggle: 'Light up', build: mkOn((b, on) => P.seg7(b, 'abcdg', on)), yaw: -0.3, el: 0.9 },
-  { key: 'blink-uno', name: 'Blink on a breadboard', kind: 'Circuits', blurb: 'Pin 13 → 220 Ω → LED → GND, wired on a breadboard.', toggle: 'Pin 13 HIGH', build: mkOn(blinkScene), yaw: -0.3, el: 0.9, focus: [100, 26, 6], zoom: 1.7 },
-  { key: 'pi-button', name: 'Pi: button and LED', kind: 'Circuits', blurb: 'A button on GPIO2 and an LED on GPIO17, as in the gpiozero lessons.', toggle: 'Press button', build: mkOn(piScene), yaw: -0.3, el: 0.9, focus: [112, 28, 6], zoom: 1.6 },
+  { key: 'blink-uno', name: 'Blink on a breadboard', kind: 'Circuits', blurb: 'Pin 13 → 220 Ω → LED → GND, wired on a breadboard.', toggle: scenes['blink-uno'].toggle, build: (on) => buildScene(scenes['blink-uno'], on), yaw: -0.3, el: 0.9, focus: [100, 26, 6], zoom: 1.7 },
+  { key: 'pi-button', name: 'Pi: button and LED', kind: 'Circuits', blurb: 'A button on GPIO2 and an LED on GPIO17, as in the gpiozero lessons.', toggle: scenes['pi-button'].toggle, build: (on) => buildScene(scenes['pi-button'], on), yaw: -0.3, el: 0.9, focus: [112, 28, 6], zoom: 1.6 },
 ];
 
 export const modelFor = (key: string) => models.find((m) => m.key === key);
+
+/** A workbench entry for a scene that came from a content pack. */
+export function sceneDef(key: string, name: string, scene: SceneSpec): ModelDef {
+  return { key, name, kind: 'Circuits', blurb: '', toggle: scene.toggle, build: (on) => buildScene(scene, on), yaw: scene.yaw ?? -0.3, el: scene.el ?? 0.9, focus: scene.focus, zoom: scene.zoom };
+}
 
 /** Component-library keys that have a 3D model. */
 export const componentModel: Record<string, string> = {

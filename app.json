@@ -2,7 +2,7 @@
   "expo": {
     "name": "Open Learning Courses",
     "slug": "open-learning-courses",
-    "version": "3.0.0",
+    "version": "4.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -25,7 +25,15 @@
     },
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "The camera shows 3D models of parts on your desk. Nothing is recorded.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
     ],
     "scheme": "openlearning",
     "backgroundColor": "#f8f8f7",

@@ -1,0 +1,39 @@
+%% src: scripts/build-content.ts scripts/spice-check.ts src/courses/builtin.ts src/courses/index.ts src/content/store.tsx src/content/sim.ts src/three/scene.ts src/three/Viewer.tsx src/app/lesson src/app/ar src/app/practice src/components/Practice.tsx
+flowchart TD
+  title Open Learning Courses: content platform
+  subgraph authoring [Authoring, in the repo]
+    TS[builtin.ts lessons]
+    SRC[content-src: quizzes,<br/>additions, modules]
+  end
+  BUILD[build-content.ts<br/>export and validate]
+  SPICE[spice-check.ts<br/>ngspice cross-check]
+  subgraph packs [content/ on GitHub]
+    IDX[(index.json)]
+    PK[(modules/*.json)]
+  end
+  subgraph app [App on the phone]
+    STORE[store.tsx: cache,<br/>bundled copy, update]
+    CAT[courses/index.ts]
+    LESSON[lesson screen:<br/>2D / 3D switch]
+    subgraph engines [Engines]
+      PLAYER[Player: 2D steps]
+      SIM[sim.ts: circuit solver]
+      SCENE[scene.ts and Viewer: 3D]
+      AR[ar screen: camera overlay]
+      QUIZ[Practice: quiz, exercises]
+    end
+  end
+  TS --> BUILD
+  SRC --> BUILD
+  SRC -.-> SPICE
+  BUILD --> IDX
+  BUILD --> PK
+  IDX -.->|fetch at launch| STORE
+  PK -.->|changed modules| STORE
+  STORE --> CAT
+  CAT --> LESSON
+  LESSON --> PLAYER
+  LESSON --> SIM
+  LESSON --> SCENE
+  LESSON --> AR
+  LESSON --> QUIZ
