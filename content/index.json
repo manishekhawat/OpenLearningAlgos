@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-28T13:42:27.283Z",
+ "updated": "2026-11-28T14:15:04.367Z",
  "modules": [
   {
    "id": "algorithms",
@@ -20,14 +20,14 @@
    "id": "electronics",
    "title": "Electronics",
    "file": "modules/electronics.json",
-   "version": "94380591ee65",
+   "version": "4419f33231c9",
    "schema": 1
   },
   {
    "id": "makers",
    "title": "Arduino and Raspberry Pi",
    "file": "modules/makers.json",
-   "version": "8d900aa7f69b",
+   "version": "19414725515a",
    "schema": 1
   },
   {

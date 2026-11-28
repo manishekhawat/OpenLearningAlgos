@@ -11,12 +11,13 @@
 import { createHash } from 'crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import type { ChapterDoc, ContentIndex, Exercise, LessonDoc, ModuleDoc, Question } from '../src/content/schema';
+import type { ChapterDoc, ContentIndex, Exercise, LessonDoc, ModuleDoc, Question, SceneSpec } from '../src/content/schema';
 import { SCHEMA } from '../src/content/schema';
+import { breadboardScene } from '../src/content/breadboard';
 import { labFrom, tableKey } from '../src/content/sim';
 import { courses } from '../src/courses/builtin';
 import { rngFrom } from '../src/engine/rng';
-import type { Lab, Lesson } from '../src/engine/types';
+import type { CircuitPanel, Lab, Lesson, Step } from '../src/engine/types';
 import { componentModel, modelFor } from '../src/three/catalog';
 import { buildScene } from '../src/three/scene';
 import { courseThemes } from '../src/theme';
@@ -58,9 +59,43 @@ function arFor(models: string[]): LessonDoc['views']['ar'] {
   };
 }
 
+const coverage = { tried: 0, built: 0, reasons: new Map<string, number>() };
+
+/** Lay the lesson's circuit out on a breadboard, if it has one. */
+function sceneFor(steps: Step[], lab?: Lab): SceneSpec | undefined {
+  const panels: CircuitPanel[] = [];
+  if (lab) {
+    const v = Object.fromEntries(lab.controls.map((c) => [c.id, c.initial ?? 0]));
+    panels.push(lab.run(v, true).panel);
+  }
+  for (const s of steps) for (const p of s.panels) if (p.type === 'circuit') panels.push(p);
+  if (!panels.length) return undefined;
+  const lit = new Set<string>();
+  const closes = new Set<string>();
+  const readings: Record<string, string> = {};
+  for (const p of panels)
+    for (const q of p.parts) {
+      const r = q as { id: string; glow?: number; on?: boolean; reading?: string; kind: string };
+      if ((r.glow ?? 0) > 0) lit.add(r.id);
+      if (r.on && (r.kind === 'switch' || r.kind === 'button' || r.kind === 'reed')) closes.add(r.id);
+      if (r.kind === 'meter' && r.reading) readings[r.id] = r.reading;
+    }
+  const main = lab ? panels[0] : panels[panels.length - 1];
+  coverage.tried++;
+  const sc = breadboardScene(main, { lit, closes, readings });
+  if (typeof sc === 'string') {
+    coverage.reasons.set(sc.replace(/ [A-Z0-9~]+$/, ''), (coverage.reasons.get(sc.replace(/ [A-Z0-9~]+$/, '')) ?? 0) + 1);
+    return undefined;
+  }
+  coverage.built++;
+  return sc;
+}
+
 function lessonDoc(mod: string, l: Lesson, extras?: Extras): LessonDoc {
   const models = [...new Set(l.models ?? (l.parts ?? []).map((k) => componentModel[k]).filter((k): k is string => !!k))];
   const ex = extras?.lessons?.[short(l.id)];
+  const steps = l.steps(rngFrom(1));
+  const scene = mod === 'electronics' || mod === 'makers' ? sceneFor(steps, l.lab) : undefined;
   return {
     id: l.id,
     title: l.title,
@@ -71,10 +106,10 @@ function lessonDoc(mod: string, l: Lesson, extras?: Extras): LessonDoc {
     space: l.space,
     parts: l.parts,
     views: {
-      diagram: { steps: l.steps(rngFrom(1)), generator: l.random ? l.id : undefined },
-      model: models.length ? { models } : undefined,
+      diagram: { steps, generator: l.random ? l.id : undefined },
+      model: scene || models.length ? { models, scene, caption: scene ? 'The circuit from the diagram, built on a breadboard. Use the steps below to build it yourself.' : undefined } : undefined,
       lab: l.lab ? { intro: l.lab.intro, controls: l.lab.controls, table: labTable(l.lab) } : undefined,
-      ar: models.length ? arFor(models) : undefined,
+      ar: scene ? { target: 'scene', surface: 'table', size: 'large', hint: 'Point the camera at a clear patch of desk and build the real circuit beside it, hole for hole.' } : models.length ? arFor(models) : undefined,
     },
     quiz: ex?.quiz,
     exercises: ex?.exercises,
@@ -208,4 +243,5 @@ writeFileSync(
 const lessons = modules.reduce((a, m) => a + m.chapters.reduce((b, c) => b + c.lessons.length, 0), 0);
 const quizzes = modules.reduce((a, m) => a + m.chapters.reduce((b, c) => b + (c.quiz?.length ?? 0) + c.lessons.reduce((d, l) => d + (l.quiz?.length ?? 0), 0), 0), 0);
 const sims = modules.reduce((a, m) => a + m.chapters.reduce((b, c) => b + c.lessons.filter((l) => l.views.lab?.sim).length, 0), 0);
+console.log(`Breadboard layouts: ${coverage.built} of ${coverage.tried} circuits.`, [...coverage.reasons].map(([k, v]) => `${k} ×${v}`).join(', '));
 console.log(`${modules.length} modules, ${lessons} lessons, ${quizzes} quiz questions, ${sims} live simulations. Written to content/.`);

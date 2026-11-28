@@ -12,7 +12,9 @@ export type ModelDef = {
   blurb: string;
   /** Label for the on/off switch, if the model has one. */
   toggle?: string;
-  build: (on: boolean) => Model;
+  build: (on: boolean, upto?: number) => Model;
+  /** Step-by-step build instructions (scenes only). */
+  steps?: { text: string; upto: number; part?: string }[];
   yaw?: number;
   el?: number;
   /** Start zoomed in on this point. */
@@ -70,7 +72,7 @@ export const modelFor = (key: string) => models.find((m) => m.key === key);
 
 /** A workbench entry for a scene that came from a content pack. */
 export function sceneDef(key: string, name: string, scene: SceneSpec): ModelDef {
-  return { key, name, kind: 'Circuits', blurb: '', toggle: scene.toggle, build: (on) => buildScene(scene, on), yaw: scene.yaw ?? -0.3, el: scene.el ?? 0.9, focus: scene.focus, zoom: scene.zoom };
+  return { key, name, kind: 'Circuits', blurb: '', toggle: scene.toggle, steps: scene.steps, build: (on, upto) => buildScene(scene, on, upto), yaw: scene.yaw ?? -0.3, el: scene.el ?? 0.9, focus: scene.focus, zoom: scene.zoom };
 }
 
 /** Component-library keys that have a 3D model. */

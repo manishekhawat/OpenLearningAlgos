@@ -450,3 +450,104 @@ export function meter(b: Builder) {
   b.callout('dial', 'Range dial', [0, -6, 15], 'Pick what to measure before you connect the probes.');
   b.callout('jacks', 'Probe sockets', [0, -23, 13], 'Black in COM. Red in V/Ω, or in A only to measure current.');
 }
+
+/* ---------------- more parts that sit on a breadboard ---------------- */
+
+/** A part standing on two legs between holes a and c, with its body drawn by `head` at the top centre. */
+function radialAt(b: Builder, a: V3, c: V3, lift: number, part: string, head: (top: V3) => void) {
+  const m: V3 = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, a[2] + lift];
+  b.group(2, part);
+  b.wire([[a[0], a[1], a[2] - 0.5], [a[0], a[1], m[2] - 1], [m[0] - 0.6, m[1], m[2]]], 0.28, C.lead);
+  b.group(2, part);
+  b.wire([[c[0], c[1], c[2] - 0.5], [c[0], c[1], m[2] - 1], [m[0] + 0.6, m[1], m[2]]], 0.28, C.lead);
+  b.group(2, part);
+  head(m);
+}
+
+/** A diode or Zener lying flat between two holes; the band marks the cathode end (c). */
+export function diodeAt(b: Builder, a: V3, c: V3, zener: boolean, part: string) {
+  const h = 2.6;
+  b.group(2, part);
+  b.wire([[a[0], a[1], a[2] - 0.5], [a[0], a[1], a[2] + h], [c[0], c[1], c[2] + h], [c[0], c[1], c[2] - 0.5]], 0.3, C.lead);
+  const mid: V3 = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, a[2] + h];
+  const len = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1;
+  const ux = (c[0] - a[0]) / len, uy = (c[1] - a[1]) / len;
+  const p = (t: number): V3 => [mid[0] + ux * t, mid[1] + uy * t, mid[2]];
+  b.group(2, part);
+  b.tube(p(-2.4), p(2.4), 1.2, zener ? '#e2643c' : C.black, 12, zener ? { opacity: 0.85 } : undefined);
+  b.tube(p(1.4), p(2.1), 1.26, zener ? C.black : C.tin, 12);
+}
+
+export function onBoard(b: Builder, kind: string, a: V3, c: V3, o: { lit: boolean; closed: boolean; part: string }) {
+  const { part } = o;
+  switch (kind) {
+    case 'diode':
+    case 'zener':
+      return diodeAt(b, a, c, kind === 'zener', part);
+    case 'cap':
+      return radialAt(b, a, c, 4, part, (m) => {
+        b.frustum(m, 2.6, 2.6, 8, '#23314f', undefined, 16);
+        b.disc(m[0], m[1], 2.5, m[2] + 8.01, C.tin);
+      });
+    case 'lamp':
+      return radialAt(b, a, c, 4, part, (m) => {
+        b.frustum(m, 2.4, 2.4, 3, C.tin, undefined, 14);
+        b.dome([m[0], m[1], m[2] + 3], 3.4, '#f5f3e6', o.lit ? { glow: '#fde68a' } : { opacity: 0.6 });
+      });
+    case 'ldr':
+      return radialAt(b, a, c, 6, part, (m) => {
+        b.frustum(m, 2.6, 2.6, 1.6, '#e9dcc0', undefined, 16);
+        for (let i = 0; i < 5; i++) b.rect(m[0] - 1.6 + i * 0.72, m[1] - 1.5, 0.3, 3, m[2] + 1.62, '#c2410c');
+      });
+    case 'thermistor':
+      return radialAt(b, a, c, 6, part, (m) => b.dome(m, 2, '#2c2c2e'));
+    case 'buzzer':
+      return radialAt(b, a, c, 1, part, (m) => {
+        b.frustum(m, 6, 6, 8, C.black, undefined, 18);
+        b.disc(m[0], m[1], 1, m[2] + 8.01, '#555');
+      });
+    case 'pot':
+      return radialAt(b, a, c, 1, part, (m) => {
+        b.box(m[0] - 3.5, m[1] - 3.5, m[2], 7, 7, 4, '#2f5bc4');
+        b.frustum([m[0], m[1], m[2] + 4], 2.4, 2.4, 1.4, C.white, undefined, 12);
+      });
+    case 'reed':
+      return diodeAt(b, a, c, false, part);
+    case 'switch':
+      return radialAt(b, a, c, 1, part, (m) => {
+        b.box(m[0] - 4.3, m[1] - 2.2, m[2], 8.6, 4.4, 4, C.metal);
+        b.box(m[0] + (o.closed ? 0.4 : -2.4), m[1] - 0.8, m[2] + 4, 2, 1.6, 3, C.black);
+      });
+    case 'button':
+    default:
+      return buttonAt(b, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, a[2]], o.closed, part);
+  }
+}
+
+/** A battery pack lying beside the board. Returns its + and − terminal points. */
+export function batteryPack(b: Builder, x: number, y: number, volts: number, part: string) {
+  b.group(2, part);
+  const big = volts > 4.5;
+  const w = big ? 26 : 30, d = big ? 46 : 32, h = big ? 17 : 16;
+  b.box(x, y, 0, w, d, h, big ? '#c08a2b' : C.black);
+  if (big) b.box(x, y + d - 9, 0, w, 9, h + 0.01, C.black);
+  b.print(`${volts} V`, x + w / 2, y + d / 2 - 2, h + 0.02, big ? 7 : 6, big ? '#1d1d1f' : '#f3f3ef', { bold: true });
+  const plus: V3 = [x + w - 5, y + d - 4, h];
+  const minus: V3 = [x + w - 5, y + 4, h];
+  b.disc(plus[0], plus[1], 1.4, h + 0.03, C.red);
+  b.disc(minus[0], minus[1], 1.4, h + 0.03, '#555');
+  return { plus, minus };
+}
+
+/** A multimeter beside the board. Returns where its red and black probe leads start. */
+export function meterAt(b: Builder, x: number, y: number, reading: string, part: string) {
+  b.group(2, part, `${part}-meter`);
+  b.box(x - 17, y - 32, 0, 34, 64, 12, '#f0b429');
+  b.box(x - 14, y - 30, 12, 28, 60, 1, '#2b2b2e');
+  b.rect(x - 11, y + 12, 22, 12, 13.01, '#a9b8a0');
+  b.print(reading, x, y + 15, 13.02, 5, '#1d1d1f', { bold: true });
+  b.frustum([x, y - 6, 13], 8, 8, 2, C.dark, undefined, 18);
+  b.disc(x - 8, y - 23, 1.6, 13.02, C.black);
+  b.disc(x + 4, y - 23, 1.6, 13.02, C.red);
+  return { red: [x + 4, y - 23, 13] as V3, black: [x - 8, y - 23, 13] as V3 };
+}

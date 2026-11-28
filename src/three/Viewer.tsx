@@ -1,4 +1,4 @@
-import { Camera, Minus, Plus, RotateCcw, Tag } from 'lucide-react-native';
+import { Camera, ChevronLeft, ChevronRight, Minus, Plus, RotateCcw, Tag } from 'lucide-react-native';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, G, Path, RadialGradient, Stop, Text as SvgText } from 'react-native-svg';
@@ -57,10 +57,15 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
   const def = (given ?? modelFor(modelKey ?? '')) as ModelDef;
   const h = height ?? Math.round(Math.min(width * 0.82, 420));
   const [on, setOn] = useState(false);
-  const p = useMemo(() => {
+  /** Index into def.steps while building step by step; null shows the finished circuit. */
+  const [buildAt, setBuildAt] = useState<number | null>(null);
+  const upto = buildAt !== null && def.steps ? def.steps[buildAt].upto : undefined;
+  const full = useMemo(() => {
     const q = prepare(def.build(on));
     return def.focus ? { ...q, centre: def.focus } : q;
   }, [def, on]);
+  // Partial builds keep the finished model's framing, so the view does not jump between steps.
+  const p = useMemo(() => (upto === undefined ? full : { ...prepare(def.build(on, upto)), centre: full.centre, radius: full.radius }), [full, def, on, upto]);
   const home = { yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, zoom: def.zoom ?? 1 };
   const [cam, setCam] = useState(home);
   const [sel, setSel] = useState<string | undefined>();
@@ -76,6 +81,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
     touched.current = false;
     setCam({ yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, zoom: def.zoom ?? 1 });
     setSel(undefined);
+    setBuildAt(null);
     setOn(false);
     if (settings.reduceMotion) return;
     let raf = 0;
@@ -107,7 +113,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
     () =>
       PanResponder.create({
         onStartShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponderCapture: () => true,
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) + Math.abs(g.dy) > 4,
         onPanResponderTerminationRequest: () => false,
         onPanResponderGrant: (e) => {
           touched.current = true;
@@ -138,8 +144,10 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
 
   return (
     <View>
-      <View style={[styles.stage, { width, height: h }]} {...pan.panHandlers} accessibilityLabel={`3D model of ${def.name}. Drag to turn it.`}>
-        <Scene p={p} yaw={cam.yaw} el={cam.el} zoom={cam.zoom} w={width} h={h} sel={sel} labels={labels} accent={accent} />
+      <View style={[styles.stage, { width, height: h }]}>
+        <View style={StyleSheet.absoluteFill} {...pan.panHandlers} accessibilityLabel={`3D model of ${def.name}. Drag to turn it.`}>
+          <Scene p={p} yaw={cam.yaw} el={cam.el} zoom={cam.zoom} w={width} h={h} sel={sel} labels={labels} accent={accent} />
+        </View>
         <View style={styles.tools} pointerEvents="box-none">
           <Tool label="Zoom out" onPress={() => { touched.current = true; setCam((c) => ({ ...c, zoom: clamp(c.zoom / 1.3, 0.6, 4) })); }}>
             <Minus size={16} strokeWidth={1.75} color={ink.secondary} />
@@ -163,6 +171,43 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
           Drag to turn, pinch to zoom
         </Text>
       </View>
+
+      {def.steps && def.steps.length > 0 && (
+        <View style={styles.build}>
+          <View style={styles.buildHead}>
+            <Text style={styles.buildTitle}>Build it on a breadboard</Text>
+            <Text style={styles.buildMeta}>{buildAt === null ? `${def.steps.length} steps` : `Step ${buildAt + 1} of ${def.steps.length}`}</Text>
+          </View>
+          {buildAt === null ? (
+            <Text style={styles.detail}>Follow along part by part. Each step adds one piece to the model and highlights it.</Text>
+          ) : (
+            <Text style={styles.buildText}>{def.steps[buildAt].text}</Text>
+          )}
+          <View style={styles.buildRow}>
+            {buildAt === null ? (
+              <Pressable accessibilityRole="button" onPress={() => { setBuildAt(0); setSel(def.steps![0].part); setLabels(false); }} style={styles.buildPrimary}>
+                <Text style={styles.buildPrimaryText}>Start building</Text>
+              </Pressable>
+            ) : (
+              <>
+                <Pressable accessibilityRole="button" accessibilityLabel="Previous step" disabled={buildAt === 0} onPress={() => { const k = buildAt - 1; setBuildAt(k); setSel(def.steps![k].part); }} style={[styles.buildBtn, buildAt === 0 && { opacity: 0.4 }]}>
+                  <ChevronLeft size={18} color={ink.text} />
+                </Pressable>
+                {buildAt + 1 < def.steps.length ? (
+                  <Pressable accessibilityRole="button" onPress={() => { const k = buildAt + 1; setBuildAt(k); setSel(def.steps![k].part); if (k === def.steps!.length - 1) setOn(true); }} style={styles.buildPrimary}>
+                    <Text style={styles.buildPrimaryText}>Next step</Text>
+                    <ChevronRight size={16} color="#fff" />
+                  </Pressable>
+                ) : (
+                  <Pressable accessibilityRole="button" onPress={() => { setBuildAt(null); setSel(undefined); setLabels(true); }} style={styles.buildPrimary}>
+                    <Text style={styles.buildPrimaryText}>Done</Text>
+                  </Pressable>
+                )}
+              </>
+            )}
+          </View>
+        </View>
+      )}
 
       {def.toggle && (
         <Pressable accessibilityRole="switch" accessibilityState={{ checked: on }} onPress={() => setOn((v) => !v)} style={[styles.toggle, on && { backgroundColor: ink.text, borderColor: ink.text }]}>
@@ -224,6 +269,15 @@ const styles = StyleSheet.create({
   toggle: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, marginTop: 12, paddingHorizontal: 14, height: 38, borderRadius: 19, borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card },
   dot: { width: 10, height: 10, borderRadius: 5 },
   toggleText: { fontFamily: font.medium, fontSize: 14, color: ink.text },
+  build: { marginTop: 12, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card },
+  buildHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  buildTitle: { fontFamily: font.medium, fontSize: 16, color: ink.text },
+  buildMeta: { fontFamily: font.mono, fontSize: 12, color: ink.muted },
+  buildText: { fontFamily: font.regular, fontSize: 15, lineHeight: 22, color: ink.text, marginTop: 8 },
+  buildRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  buildBtn: { width: 44, height: 40, borderRadius: radius.control, borderWidth: 1, borderColor: ink.hairlineStrong, alignItems: 'center', justifyContent: 'center' },
+  buildPrimary: { flex: 1, flexDirection: 'row', gap: 4, height: 40, borderRadius: radius.control, backgroundColor: ink.text, alignItems: 'center', justifyContent: 'center' },
+  buildPrimaryText: { fontFamily: font.medium, fontSize: 15, color: '#fff' },
   list: { marginTop: 12, borderRadius: radius.card, borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card, overflow: 'hidden' },
   row: { flexDirection: 'row', gap: 12, paddingVertical: 11, paddingHorizontal: 14, alignItems: 'flex-start' },
   rowBorder: { borderTopWidth: 1, borderTopColor: ink.hairline },

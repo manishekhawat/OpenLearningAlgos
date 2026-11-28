@@ -144,7 +144,14 @@ export type ScenePart =
   | { type: 'resistor'; from: Ref; to: Ref; ohms: number; id?: string }
   | { type: 'led'; anode: Ref; cathode: Ref; color: 'red' | 'green' | 'blue' | 'yellow'; lit?: 'on' | 'always' | 'never'; id?: string }
   | { type: 'button'; legs: [Ref, Ref]; id?: string }
-  | { type: 'wire'; from: Ref; to: Ref; color: string; rise?: number; id?: string };
+  | { type: 'wire'; from: Ref; to: Ref; color: string; rise?: number; id?: string }
+  | { type: 'part'; kind: BoardPartKind; from: Ref; to: Ref; label?: string; lit?: 'on' | 'always' | 'never'; closed?: 'on' | 'always' | 'never'; id?: string }
+  /** A battery pack beside the breadboard, with leads to two points. */
+  | { type: 'battery'; volts: number; plus: Ref; minus: Ref; slot?: number; id?: string }
+  /** A multimeter beside the breadboard, probes on two points. */
+  | { type: 'meter'; a: Ref; b: Ref; mode: 'V' | 'A' | 'Ω'; reading?: string; id?: string };
+
+export type BoardPartKind = 'diode' | 'zener' | 'cap' | 'lamp' | 'switch' | 'button' | 'pot' | 'ldr' | 'thermistor' | 'buzzer' | 'reed';
 
 export type SceneSpec = {
   board?: { type: 'uno' | 'pi4' | 'pi5'; l13?: 'on' };
@@ -158,6 +165,8 @@ export type SceneSpec = {
   yaw?: number;
   el?: number;
   callouts?: { id: string; name: string; at: Ref | [number, number, number]; lift?: number; detail: string }[];
+  /** How to build it: each step shows the first `upto` parts and highlights `part`. */
+  steps?: { text: string; upto: number; part?: string }[];
 };
 
 /* ---------------- circuit simulation as data ---------------- */
