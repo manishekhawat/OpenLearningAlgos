@@ -1,0 +1,479 @@
+{
+ "packets-layers": {
+  "title": "Network layers and packets",
+  "question": "How does data travel through network layers?",
+  "objectives": [
+   "Name the four layers",
+   "Explain encapsulation"
+  ],
+  "quiz": [
+   {
+    "q": "Which layer adds port numbers?",
+    "options": [
+     "Transport",
+     "Internet",
+     "Link"
+    ],
+    "answer": 0,
+    "explain": "TCP and UDP use ports to pick the right program."
+   }
+  ]
+ },
+ "ipv4": {
+  "title": "IPv4 addresses",
+  "question": "What is an IP address?",
+  "objectives": [
+   "Read a dotted IPv4 address",
+   "Tell the network part from the device part"
+  ],
+  "quiz": [
+   {
+    "q": "How many bits are in an IPv4 address?",
+    "options": [
+     "32",
+     "64",
+     "128"
+    ],
+    "answer": 0,
+    "explain": "Four 8-bit numbers make 32 bits."
+   }
+  ]
+ },
+ "subnets": {
+  "title": "Subnets and CIDR notation",
+  "question": "What does the /24 in an IP address mean?",
+  "objectives": [
+   "Read CIDR notation",
+   "Count addresses in a subnet"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "How many addresses are in a /28 network?",
+    "options": [],
+    "answer": 0,
+    "value": 16,
+    "tolerance": 0,
+    "unit": "addresses",
+    "explain": "32 − 28 = 4 host bits, and 2⁴ = 16 addresses (14 usable)."
+   }
+  ]
+ },
+ "mac-arp": {
+  "title": "MAC addresses and ARP",
+  "question": "How does a device find the hardware address for an IP?",
+  "objectives": [
+   "Explain MAC addresses",
+   "Trace an ARP request and reply"
+  ],
+  "quiz": [
+   {
+    "q": "ARP requests are sent…",
+    "options": [
+     "To everyone on the local network",
+     "To the router only",
+     "Across the internet"
+    ],
+    "answer": 0,
+    "explain": "The request is broadcast; only the owner of the IP replies."
+   }
+  ]
+ },
+ "ipv6": {
+  "question": "Why does IPv6 exist?",
+  "objectives": [
+   "Compare IPv4 and IPv6 address sizes",
+   "Read a shortened IPv6 address"
+  ],
+  "quiz": [
+   {
+    "q": "How many bits are in an IPv6 address?",
+    "options": [
+     "128",
+     "32",
+     "64"
+    ],
+    "answer": 0,
+    "explain": "That is enough for every device many times over."
+   }
+  ]
+ },
+ "routers": {
+  "title": "Routers and hops",
+  "question": "How do routers move packets across the internet?",
+  "objectives": [
+   "Explain next-hop routing",
+   "Use a routing table"
+  ],
+  "quiz": [
+   {
+    "q": "Each router decides…",
+    "options": [
+     "Only the next hop",
+     "The whole route",
+     "The final address"
+    ],
+    "answer": 0,
+    "explain": "No router knows the whole path; each forwards one step closer."
+   }
+  ]
+ },
+ "nat": {
+  "title": "NAT: sharing one public IP address",
+  "question": "How do many home devices share one public IP address?",
+  "objectives": [
+   "Explain address and port rewriting",
+   "Know why inbound connections need port forwarding"
+  ],
+  "quiz": [
+   {
+    "q": "Why can't an outside computer start a connection to your laptop behind NAT by default?",
+    "options": [
+     "The router has no entry saying which device should receive it",
+     "Laptops block all traffic",
+     "Public IPs are secret"
+    ],
+    "answer": 0,
+    "explain": "NAT only knows about connections started from inside."
+   }
+  ]
+ },
+ "dhcp": {
+  "title": "DHCP: how devices get an IP address",
+  "question": "How does a device get an IP address automatically?",
+  "objectives": [
+   "Name the four DHCP messages",
+   "Explain leases"
+  ],
+  "quiz": [
+   {
+    "q": "What are the four DHCP steps, in order?",
+    "options": [
+     "Discover, offer, request, acknowledge",
+     "Request, offer, discover, acknowledge",
+     "Hello, address, done, ack"
+    ],
+    "answer": 0,
+    "explain": "Known as DORA."
+   }
+  ]
+ },
+ "traceroute": {
+  "title": "Traceroute: tracing the route",
+  "question": "How does traceroute show every hop?",
+  "objectives": [
+   "Explain TTL",
+   "Read traceroute output"
+  ],
+  "quiz": [
+   {
+    "q": "Traceroute finds each hop by…",
+    "options": [
+     "Sending packets with TTL 1, 2, 3… and noting who reports them expired",
+     "Asking each router for its routing table",
+     "Pinging every IP"
+    ],
+    "answer": 0,
+    "explain": "Each router reduces TTL by one and reports back when it hits zero."
+   }
+  ]
+ },
+ "ports": {
+  "title": "Network ports",
+  "question": "What is a port number for?",
+  "objectives": [
+   "Explain how ports pick a program",
+   "Name common ports"
+  ],
+  "quiz": [
+   {
+    "q": "Which port does HTTPS use by default?",
+    "options": [
+     "443",
+     "80",
+     "22"
+    ],
+    "answer": 0,
+    "explain": "80 is plain HTTP; 22 is SSH."
+   }
+  ]
+ },
+ "handshake": {
+  "title": "The TCP three-way handshake",
+  "question": "How does a TCP connection start?",
+  "objectives": [
+   "Trace SYN, SYN-ACK, ACK",
+   "Explain sequence numbers"
+  ],
+  "quiz": [
+   {
+    "q": "What is the third message of the TCP handshake?",
+    "options": [
+     "ACK",
+     "SYN",
+     "FIN"
+    ],
+    "answer": 0,
+    "explain": "SYN, then SYN-ACK, then ACK."
+   }
+  ]
+ },
+ "reliable": {
+  "title": "TCP reliable delivery",
+  "question": "How does TCP make sure data arrives?",
+  "objectives": [
+   "Number and acknowledge segments",
+   "Resend lost ones"
+  ],
+  "quiz": [
+   {
+    "q": "What does TCP do when an acknowledgement doesn't arrive in time?",
+    "options": [
+     "Resends the segment",
+     "Gives up",
+     "Sends the next one only"
+    ],
+    "answer": 0,
+    "explain": "Retransmission fills gaps from lost packets."
+   }
+  ]
+ },
+ "congestion": {
+  "title": "TCP flow control and congestion control",
+  "question": "How does TCP avoid overloading the network?",
+  "objectives": [
+   "Explain the congestion window",
+   "Describe slow start and backing off"
+  ],
+  "quiz": [
+   {
+    "q": "When TCP detects loss, it usually…",
+    "options": [
+     "Shrinks its sending window",
+     "Sends faster",
+     "Closes the connection"
+    ],
+    "answer": 0,
+    "explain": "Loss suggests congestion, so it backs off."
+   }
+  ]
+ },
+ "udp": {
+  "title": "UDP: fast and simple",
+  "question": "When is UDP better than TCP?",
+  "objectives": [
+   "Compare UDP and TCP",
+   "Name uses such as video calls and games"
+  ],
+  "quiz": [
+   {
+    "q": "Why do video calls often use UDP?",
+    "options": [
+     "A late packet is useless, so resending it would only add delay",
+     "UDP is encrypted",
+     "UDP guarantees order"
+    ],
+    "answer": 0,
+    "explain": "Live media prefers fresh data over complete data."
+   }
+  ]
+ },
+ "dns": {
+  "title": "How DNS works",
+  "question": "How does DNS turn a name into an IP address?",
+  "objectives": [
+   "Trace a lookup from resolver to root, TLD and authoritative server",
+   "Explain caching"
+  ],
+  "quiz": [
+   {
+    "q": "Which server finally gives the IP address for example.com?",
+    "options": [
+     "The authoritative server for example.com",
+     "The root server",
+     "Your router"
+    ],
+    "answer": 0,
+    "explain": "Root and TLD servers only point the way."
+   }
+  ]
+ },
+ "records": {
+  "title": "DNS record types: A, AAAA, CNAME, MX, TXT",
+  "question": "What do the main DNS record types do?",
+  "objectives": [
+   "Match record types to purposes",
+   "Read a simple zone"
+  ],
+  "quiz": [
+   {
+    "q": "Which record says where a domain's email goes?",
+    "options": [
+     "MX",
+     "CNAME",
+     "AAAA"
+    ],
+    "answer": 0,
+    "explain": "MX stands for mail exchanger."
+   }
+  ]
+ },
+ "http": {
+  "title": "HTTP requests and responses",
+  "question": "What is in an HTTP request and response?",
+  "objectives": [
+   "Read a method, path and headers",
+   "Read status codes"
+  ],
+  "quiz": [
+   {
+    "q": "What does status 404 mean?",
+    "options": [
+     "Not found",
+     "Server error",
+     "Redirect"
+    ],
+    "answer": 0,
+    "explain": "4xx codes are client errors; 5xx are server errors."
+   }
+  ]
+ },
+ "tls": {
+  "title": "How HTTPS and TLS keep web traffic private",
+  "question": "How does HTTPS keep a connection private?",
+  "objectives": [
+   "Explain certificates",
+   "Explain how a shared key is agreed"
+  ],
+  "quiz": [
+   {
+    "q": "What does the server's certificate prove?",
+    "options": [
+     "That it owns the domain name",
+     "That it is fast",
+     "That it has no bugs"
+    ],
+    "answer": 0,
+    "explain": "A trusted authority vouches for the name in the certificate."
+   }
+  ]
+ },
+ "http-versions": {
+  "title": "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+  "question": "What changed between HTTP/1.1, HTTP/2 and HTTP/3?",
+  "objectives": [
+   "Explain multiplexing",
+   "Explain why HTTP/3 uses QUIC over UDP"
+  ],
+  "quiz": [
+   {
+    "q": "HTTP/3 runs over…",
+    "options": [
+     "QUIC, on top of UDP",
+     "TCP only",
+     "FTP"
+    ],
+    "answer": 0,
+    "explain": "QUIC avoids TCP's head-of-line blocking."
+   }
+  ]
+ },
+ "websockets": {
+  "question": "What is a WebSocket for?",
+  "objectives": [
+   "Explain the upgrade from HTTP",
+   "Name uses such as chat"
+  ],
+  "quiz": [
+   {
+    "q": "A WebSocket lets…",
+    "options": [
+     "Both sides send messages at any time over one connection",
+     "Only the client send",
+     "Only the server send once"
+    ],
+    "answer": 0,
+    "explain": "It stays open in both directions."
+   }
+  ]
+ },
+ "switches": {
+  "title": "How network switches learn addresses",
+  "question": "How does a network switch know where to send a frame?",
+  "objectives": [
+   "Explain the MAC address table",
+   "Explain flooding unknown addresses"
+  ],
+  "quiz": [
+   {
+    "q": "A switch receives a frame for an unknown MAC address. It…",
+    "options": [
+     "Sends it out of every other port",
+     "Drops it",
+     "Sends it to the router"
+    ],
+    "answer": 0,
+    "explain": "Flooding finds the device; the reply teaches the switch where it lives."
+   }
+  ]
+ },
+ "wifi": {
+  "title": "How Wi-Fi works",
+  "question": "How do many devices share one Wi-Fi channel?",
+  "objectives": [
+   "Explain listen-before-talk",
+   "Compare 2.4 GHz and 5 GHz"
+  ],
+  "quiz": [
+   {
+    "q": "Compared with 5 GHz, 2.4 GHz Wi-Fi usually…",
+    "options": [
+     "Reaches further but is slower and more crowded",
+     "Is faster and reaches further",
+     "Is wired"
+    ],
+    "answer": 0,
+    "explain": "Lower frequencies pass walls better but have fewer channels."
+   }
+  ]
+ },
+ "speed": {
+  "title": "Bandwidth vs latency",
+  "question": "What is the difference between bandwidth and latency?",
+  "objectives": [
+   "Define each",
+   "Know which one matters for a task"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "How many seconds to download 100 MB at 100 Mbit/s, ignoring overhead?",
+    "options": [],
+    "answer": 0,
+    "value": 8,
+    "tolerance": 0.1,
+    "unit": "s",
+    "explain": "100 MB = 800 Mbit, and 800 ÷ 100 = 8 s."
+   }
+  ]
+ },
+ "firewalls": {
+  "question": "What does a firewall do?",
+  "objectives": [
+   "Explain allow and deny rules",
+   "Explain stateful filtering"
+  ],
+  "quiz": [
+   {
+    "q": "A stateful firewall lets a reply in because…",
+    "options": [
+     "It remembers the outgoing request",
+     "All replies are safe",
+     "It checks the colour of the packet"
+    ],
+    "answer": 0,
+    "explain": "It tracks connections and allows traffic that belongs to one."
+   }
+  ]
+ }
+}

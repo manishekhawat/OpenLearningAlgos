@@ -5,15 +5,27 @@ import { dur, tones, type Tone } from '../theme';
 
 export const ease = Easing.bezier(0.22, 1, 0.36, 1);
 
+// Motion is reduced when the phone asks for it OR the app setting is on.
+let osReduce = false;
+let appReduce = false;
 let reduceMotion = false;
+const sync = () => (reduceMotion = osReduce || appReduce);
 AccessibilityInfo.isReduceMotionEnabled?.()
-  .then((v) => (reduceMotion = !!v))
+  .then((v) => {
+    osReduce = !!v;
+    sync();
+  })
   .catch(() => {});
+AccessibilityInfo.addEventListener?.('reduceMotionChanged', (v) => {
+  osReduce = !!v;
+  sync();
+});
 
 export const ms = (d: number) => (reduceMotion ? 0 : d);
 export const isReduced = () => reduceMotion;
 export const setReduced = (v: boolean) => {
-  reduceMotion = v;
+  appReduce = v;
+  sync();
 };
 
 /** An animated number that eases to `value` whenever it changes. */

@@ -1,0 +1,722 @@
+{
+ "mcu-vs-sbc": {
+  "title": "Microcontroller vs single-board computer",
+  "question": "Should I use an Arduino or a Raspberry Pi?",
+  "objectives": [
+   "Compare a microcontroller with a Linux computer",
+   "Pick one for a project"
+  ],
+  "quiz": [
+   {
+    "q": "Which board starts running your program the instant it gets power?",
+    "options": [
+     "Arduino Uno",
+     "Raspberry Pi 5",
+     "Neither"
+    ],
+    "answer": 0,
+    "explain": "A microcontroller has no operating system to boot."
+   }
+  ]
+ },
+ "uno-tour": {
+  "title": "Arduino Uno pinout tour",
+  "question": "What are the pins on an Arduino Uno for?",
+  "objectives": [
+   "Find digital, analog and PWM pins",
+   "Find the power pins"
+  ],
+  "quiz": [
+   {
+    "q": "Which Uno pins can produce PWM with analogWrite()?",
+    "options": [
+     "Pins marked with ~ (3, 5, 6, 9, 10, 11)",
+     "A0 to A5",
+     "Every digital pin"
+    ],
+    "answer": 0,
+    "explain": "Only pins with hardware timers support PWM."
+   }
+  ]
+ },
+ "pi-tour": {
+  "title": "Raspberry Pi 4 and 5 tour",
+  "question": "What is on a Raspberry Pi board?",
+  "objectives": [
+   "Find the GPIO header and ports",
+   "Know what the Pi needs to boot"
+  ],
+  "quiz": [
+   {
+    "q": "How many pins does the Raspberry Pi's GPIO header have?",
+    "options": [
+     "40",
+     "20",
+     "14"
+    ],
+    "answer": 0,
+    "explain": "The 40-pin header has been standard since the Model B+."
+   }
+  ]
+ },
+ "power-safety": {
+  "title": "Power and pin safety for Arduino and Raspberry Pi",
+  "question": "How much current can a board pin safely supply?",
+  "objectives": [
+   "Know safe pin currents",
+   "Avoid shorts and wrong voltages"
+  ],
+  "quiz": [
+   {
+    "q": "About how much current should one Arduino Uno pin supply, at most, for safe use?",
+    "options": [
+     "20 mA",
+     "200 mA",
+     "2 A"
+    ],
+    "answer": 0,
+    "explain": "40 mA is the absolute limit; 20 mA leaves a safe margin."
+   }
+  ]
+ },
+ "blink": {
+  "title": "Arduino Blink: your first sketch",
+  "question": "How do you make an Arduino blink an LED?",
+  "objectives": [
+   "Use setup() and loop()",
+   "Use pinMode, digitalWrite and delay"
+  ],
+  "quiz": [
+   {
+    "q": "How often does loop() run?",
+    "options": [
+     "Over and over, forever",
+     "Once, after setup()",
+     "Every second"
+    ],
+    "answer": 0,
+    "explain": "When loop() ends, it starts again at once."
+   }
+  ]
+ },
+ "digital-output": {
+  "title": "Arduino digital outputs",
+  "question": "How do you switch LEDs on and off from Arduino pins?",
+  "objectives": [
+   "Set a pin as OUTPUT",
+   "Give each LED its own resistor"
+  ],
+  "quiz": [
+   {
+    "q": "digitalWrite(8, HIGH) on an Uno puts what on pin 8?",
+    "options": [
+     "5 V",
+     "3.3 V",
+     "1 V"
+    ],
+    "answer": 0,
+    "explain": "An Uno pin is either 0 V (LOW) or 5 V (HIGH)."
+   }
+  ]
+ },
+ "button-input": {
+  "title": "Read a button with Arduino",
+  "question": "How does an Arduino read a button press?",
+  "objectives": [
+   "Use INPUT_PULLUP",
+   "Read LOW as pressed"
+  ],
+  "quiz": [
+   {
+    "q": "With INPUT_PULLUP and a button to GND, digitalRead gives LOW when…",
+    "options": [
+     "The button is pressed",
+     "The button is released",
+     "The pin is unplugged"
+    ],
+    "answer": 0,
+    "explain": "The internal pull-up holds the pin HIGH until the button connects it to ground."
+   }
+  ]
+ },
+ "serial-monitor": {
+  "title": "Arduino serial monitor",
+  "question": "How do you see what an Arduino is doing?",
+  "objectives": [
+   "Start Serial at a baud rate",
+   "Print values to your computer"
+  ],
+  "quiz": [
+   {
+    "q": "Garbled text in the serial monitor usually means…",
+    "options": [
+     "The baud rates do not match",
+     "The board is broken",
+     "The USB cable is too long"
+    ],
+    "answer": 0,
+    "explain": "Both ends must agree on the speed, such as 9600."
+   }
+  ]
+ },
+ "millis": {
+  "title": "Arduino millis(): timing without delay()",
+  "question": "How do you do two things at once on an Arduino?",
+  "objectives": [
+   "Compare millis() with a saved time",
+   "Avoid blocking delay()"
+  ],
+  "quiz": [
+   {
+    "q": "Why avoid delay() in a sketch that reads a button?",
+    "options": [
+     "The board can't do anything else while it waits",
+     "delay() is inaccurate",
+     "delay() uses too much memory"
+    ],
+    "answer": 0,
+    "explain": "delay() stops the whole program; millis() lets loop() keep running."
+   }
+  ]
+ },
+ "debounce": {
+  "title": "Button debouncing",
+  "question": "Why does one button press register several times?",
+  "objectives": [
+   "Explain contact bounce",
+   "Ignore changes shorter than a few milliseconds"
+  ],
+  "quiz": [
+   {
+    "q": "A typical debounce delay is about…",
+    "options": [
+     "10 to 50 ms",
+     "1 second",
+     "1 microsecond"
+    ],
+    "answer": 0,
+    "explain": "Bounce usually settles within a few milliseconds."
+   }
+  ]
+ },
+ "analog-read": {
+  "title": "Arduino analogRead()",
+  "question": "How does an Arduino read a voltage?",
+  "objectives": [
+   "Use analogRead()",
+   "Convert 0–1023 to volts"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "analogRead() returns 512 on a 5 V Uno. About how many volts is that?",
+    "options": [],
+    "answer": 0,
+    "value": 2.5,
+    "tolerance": 0.05,
+    "unit": "V",
+    "explain": "512 ÷ 1023 × 5 ≈ 2.5 V."
+   }
+  ]
+ },
+ "adc-math": {
+  "title": "Converting sensor readings to units",
+  "question": "How do you turn raw readings into volts or degrees?",
+  "objectives": [
+   "Scale a reading to volts",
+   "Apply a sensor's formula"
+  ],
+  "quiz": [
+   {
+    "q": "A TMP36 outputs 0.75 V. Its formula is (V − 0.5) × 100. What temperature is that?",
+    "options": [
+     "25 °C",
+     "75 °C",
+     "50 °C"
+    ],
+    "answer": 0,
+    "explain": "(0.75 − 0.5) × 100 = 25 °C."
+   }
+  ]
+ },
+ "pwm-fade": {
+  "title": "Fade an LED with PWM",
+  "question": "How do you fade an LED with analogWrite()?",
+  "objectives": [
+   "Use analogWrite from 0 to 255",
+   "Explain duty cycle"
+  ],
+  "quiz": [
+   {
+    "q": "analogWrite(9, 128) gives about what duty cycle?",
+    "options": [
+     "50%",
+     "12.8%",
+     "100%"
+    ],
+    "answer": 0,
+    "explain": "128 out of 255 is about half."
+   }
+  ]
+ },
+ "map-constrain": {
+  "title": "Arduino map() and constrain()",
+  "question": "How do you scale one range of numbers to another?",
+  "objectives": [
+   "Use map()",
+   "Keep values in range with constrain()"
+  ],
+  "quiz": [
+   {
+    "q": "map(512, 0, 1023, 0, 255) returns about…",
+    "options": [
+     "127",
+     "512",
+     "255"
+    ],
+    "answer": 0,
+    "explain": "Halfway through one range maps to halfway through the other."
+   }
+  ]
+ },
+ "light-logger": {
+  "title": "Logging light levels",
+  "question": "How do you measure light with an Arduino?",
+  "objectives": [
+   "Wire an LDR divider to an analog pin",
+   "Log readings over serial"
+  ],
+  "quiz": [
+   {
+    "q": "With the LDR at the top of the divider and a fixed resistor at the bottom, brighter light makes the reading…",
+    "options": [
+     "Rise",
+     "Fall",
+     "Stay the same"
+    ],
+    "answer": 0,
+    "explain": "The LDR's resistance drops, so more of the voltage appears across the fixed resistor."
+   }
+  ]
+ },
+ "servo": {
+  "title": "Control a servo motor",
+  "question": "How do you set a servo's angle?",
+  "objectives": [
+   "Send 1–2 ms pulses",
+   "Use the Servo library"
+  ],
+  "quiz": [
+   {
+    "q": "A 1.5 ms pulse usually puts a servo at…",
+    "options": [
+     "The middle, about 90°",
+     "0°",
+     "180°"
+    ],
+    "answer": 0,
+    "explain": "1 ms is one end, 2 ms the other, 1.5 ms the middle."
+   }
+  ]
+ },
+ "dc-motor": {
+  "title": "Drive a DC motor with a transistor",
+  "question": "How do you run a motor from an Arduino?",
+  "objectives": [
+   "Switch the motor with a transistor",
+   "Fit a flyback diode"
+  ],
+  "quiz": [
+   {
+    "q": "Why does the motor need a diode across it?",
+    "options": [
+     "To absorb the voltage spike when it switches off",
+     "To make it spin faster",
+     "To reverse it"
+    ],
+    "answer": 0,
+    "explain": "A motor's coil kicks back a high voltage that could destroy the transistor."
+   }
+  ]
+ },
+ "buzzer-tone": {
+  "title": "Make sounds with tone()",
+  "question": "How do you play notes on an Arduino?",
+  "objectives": [
+   "Use tone() with a frequency",
+   "Play a short tune"
+  ],
+  "quiz": [
+   {
+    "q": "tone(8, 440) plays…",
+    "options": [
+     "The note A at 440 Hz",
+     "For 440 ms",
+     "At volume 440"
+    ],
+    "answer": 0,
+    "explain": "The second argument is the frequency in hertz."
+   }
+  ]
+ },
+ "ultrasonic": {
+  "title": "Ultrasonic distance sensor (HC-SR04)",
+  "question": "How does an ultrasonic sensor measure distance?",
+  "objectives": [
+   "Time an echo",
+   "Halve the round trip"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "An echo returns after 1,000 µs. Sound travels 0.343 mm per µs. How far is the object, in cm?",
+    "options": [],
+    "answer": 0,
+    "value": 17.2,
+    "tolerance": 0.2,
+    "unit": "cm",
+    "explain": "1,000 × 0.343 ÷ 2 ≈ 171.5 mm ≈ 17.2 cm; halve because the sound goes there and back."
+   }
+  ]
+ },
+ "i2c": {
+  "title": "I²C: many devices, two wires",
+  "question": "How does I²C connect many devices on two wires?",
+  "objectives": [
+   "Name SDA and SCL",
+   "Address each device"
+  ],
+  "quiz": [
+   {
+    "q": "How does an I²C device know a message is for it?",
+    "options": [
+     "Each message starts with the device's address",
+     "Each device has its own wire",
+     "It replies to everything"
+    ],
+    "answer": 0,
+    "explain": "Up to 127 addresses share the same two wires."
+   }
+  ]
+ },
+ "spi": {
+  "title": "SPI: fast serial for displays and sensors",
+  "question": "How is SPI different from I²C?",
+  "objectives": [
+   "Name MOSI, MISO, SCK and CS",
+   "Explain chip-select"
+  ],
+  "quiz": [
+   {
+    "q": "How does SPI choose which device to talk to?",
+    "options": [
+     "A separate chip-select line per device",
+     "An address in each message",
+     "It talks to all at once"
+    ],
+    "answer": 0,
+    "explain": "Pulling one CS line low selects that device."
+   }
+  ]
+ },
+ "uart": {
+  "title": "UART serial between devices",
+  "question": "How do two devices talk over UART?",
+  "objectives": [
+   "Cross TX and RX",
+   "Agree on a baud rate and share ground"
+  ],
+  "quiz": [
+   {
+    "q": "UART wiring between two boards is…",
+    "options": [
+     "TX to RX, RX to TX, and GND to GND",
+     "TX to TX, RX to RX",
+     "Only TX to RX"
+    ],
+    "answer": 0,
+    "explain": "Each side's transmitter must feed the other's receiver."
+   }
+  ]
+ },
+ "libraries": {
+  "title": "Using Arduino libraries",
+  "question": "How do you add a library to an Arduino sketch?",
+  "objectives": [
+   "Install from the Library Manager",
+   "Include and use it"
+  ],
+  "quiz": [
+   {
+    "q": "Which line makes a library available in a sketch?",
+    "options": [
+     "#include <Servo.h>",
+     "import Servo",
+     "require('Servo')"
+    ],
+    "answer": 0,
+    "explain": "Arduino uses C++ #include lines."
+   }
+  ]
+ },
+ "pi-os": {
+  "title": "Raspberry Pi OS and the terminal",
+  "question": "How do you set up a Raspberry Pi?",
+  "objectives": [
+   "Flash a card with Raspberry Pi Imager",
+   "Run commands in the terminal"
+  ],
+  "quiz": [
+   {
+    "q": "Which command updates the list of software packages on Raspberry Pi OS?",
+    "options": [
+     "sudo apt update",
+     "pip update",
+     "npm install"
+    ],
+    "answer": 0,
+    "explain": "apt manages system packages."
+   }
+  ]
+ },
+ "gpio-numbering": {
+  "title": "Raspberry Pi GPIO pin numbering",
+  "question": "Why are there two numbers for each Raspberry Pi pin?",
+  "objectives": [
+   "Tell physical pins from GPIO (BCM) numbers",
+   "Look up a pin"
+  ],
+  "quiz": [
+   {
+    "q": "gpiozero's LED(17) refers to…",
+    "options": [
+     "GPIO 17, which is physical pin 11",
+     "Physical pin 17",
+     "The 17th LED"
+    ],
+    "answer": 0,
+    "explain": "gpiozero uses BCM (GPIO) numbers by default."
+   }
+  ]
+ },
+ "gpiozero-blink": {
+  "title": "Blink an LED with Python on a Raspberry Pi",
+  "question": "How do you blink an LED with Python on a Pi?",
+  "objectives": [
+   "Create an LED object with gpiozero",
+   "Call on(), off() or blink()"
+  ],
+  "quiz": [
+   {
+    "q": "Which gpiozero call flashes an LED on and off in the background?",
+    "options": [
+     "led.blink()",
+     "led.flash()",
+     "led.loop()"
+    ],
+    "answer": 0,
+    "explain": "blink() runs in a background thread so your program can carry on."
+   }
+  ]
+ },
+ "pi-button": {
+  "title": "Raspberry Pi button events",
+  "question": "How do you react to a button on a Raspberry Pi?",
+  "objectives": [
+   "Use Button with when_pressed",
+   "Explain callbacks"
+  ],
+  "quiz": [
+   {
+    "q": "button.when_pressed = led.on means…",
+    "options": [
+     "led.on runs each time the button is pressed",
+     "The LED turns on now",
+     "The button turns into an LED"
+    ],
+    "answer": 0,
+    "explain": "You hand the library a function to call later."
+   }
+  ]
+ },
+ "level-shift": {
+  "title": "3.3 V logic and level shifting",
+  "question": "Can you connect 5 V signals to a Raspberry Pi?",
+  "objectives": [
+   "Explain the Pi's 3.3 V limit",
+   "Use a divider or level shifter"
+  ],
+  "quiz": [
+   {
+    "q": "To read a 5 V signal on a Pi pin, you can…",
+    "options": [
+     "Use a voltage divider such as 1 kΩ and 2 kΩ",
+     "Connect it directly",
+     "Add a 5 V Zener"
+    ],
+    "answer": 0,
+    "explain": "5 × 2 ÷ 3 ≈ 3.3 V is safe for the Pi."
+   }
+  ]
+ },
+ "pi-pwm": {
+  "title": "Dim an LED with PWMLED on a Raspberry Pi",
+  "question": "How do you dim an LED on a Raspberry Pi?",
+  "objectives": [
+   "Use PWMLED",
+   "Set value between 0 and 1"
+  ],
+  "quiz": [
+   {
+    "q": "led.value = 0.25 sets the LED to…",
+    "options": [
+     "About a quarter brightness",
+     "25 V",
+     "Off"
+    ],
+    "answer": 0,
+    "explain": "The value is the PWM duty cycle."
+   }
+  ]
+ },
+ "pi-i2c": {
+  "title": "I²C sensors on the Raspberry Pi",
+  "question": "How do you read an I²C sensor on a Pi?",
+  "objectives": [
+   "Enable I²C and find the address",
+   "Read data in Python"
+  ],
+  "quiz": [
+   {
+    "q": "Which command lists the I²C addresses on bus 1?",
+    "options": [
+     "i2cdetect -y 1",
+     "ls /dev",
+     "ping 1"
+    ],
+    "answer": 0,
+    "explain": "i2cdetect scans the bus and prints any device it finds."
+   }
+  ]
+ },
+ "pi-web": {
+  "title": "Raspberry Pi web dashboard",
+  "question": "How can you control Pi pins from your phone?",
+  "objectives": [
+   "Run a small Python web server",
+   "Map buttons to GPIO actions"
+  ],
+  "quiz": [
+   {
+    "q": "Why is it risky to open the dashboard to the whole internet?",
+    "options": [
+     "Anyone who finds it could control your pins",
+     "It makes the Pi slower",
+     "Phones can't use it"
+    ],
+    "answer": 0,
+    "explain": "Keep it on your home network, or add a login."
+   }
+  ]
+ },
+ "pi4-vs-pi5": {
+  "title": "Raspberry Pi 4 vs Raspberry Pi 5",
+  "question": "Should I use a Pi 4 or a Pi 5?",
+  "objectives": [
+   "Compare speed and power needs",
+   "Know what code carries over"
+  ],
+  "quiz": [
+   {
+    "q": "What power supply does a Raspberry Pi 5 need for full USB power?",
+    "options": [
+     "5 V 5 A USB-C",
+     "5 V 1 A micro-USB",
+     "12 V barrel jack"
+    ],
+    "answer": 0,
+    "explain": "Lower-rated supplies work but limit USB current."
+   }
+  ]
+ },
+ "which-board": {
+  "title": "Arduino or Raspberry Pi for each job",
+  "question": "Which board suits which part of a project?",
+  "objectives": [
+   "Match jobs to boards",
+   "Split a project between them"
+  ],
+  "quiz": [
+   {
+    "q": "Which job suits an Arduino better than a Pi?",
+    "options": [
+     "Precise, steady motor timing",
+     "Running a web server",
+     "Recognising faces with a camera"
+    ],
+    "answer": 0,
+    "explain": "No operating system interrupts the Arduino's timing."
+   }
+  ]
+ },
+ "pi-arduino-serial": {
+  "title": "Connect a Raspberry Pi to an Arduino over USB serial",
+  "question": "How do a Pi and an Arduino talk to each other?",
+  "objectives": [
+   "Open the serial port in Python",
+   "Send and parse simple messages"
+  ],
+  "quiz": [
+   {
+    "q": "The Arduino usually appears on the Pi as…",
+    "options": [
+     "/dev/ttyACM0 or /dev/ttyUSB0",
+     "COM3",
+     "/dev/sda"
+    ],
+    "answer": 0,
+    "explain": "Linux names USB serial devices this way."
+   }
+  ]
+ },
+ "brain-and-muscle": {
+  "title": "Build a rover: Pi brain, Arduino muscle",
+  "question": "How do you split a robot's work between a Pi and an Arduino?",
+  "objectives": [
+   "Put decisions on the Pi",
+   "Put motors and sensors on the Arduino"
+  ],
+  "quiz": [
+   {
+    "q": "In this rover, which board reads the bump switches?",
+    "options": [
+     "The Arduino",
+     "The Pi",
+     "Neither"
+    ],
+    "answer": 0,
+    "explain": "The Arduino senses and drives; it reports to the Pi, which decides."
+   }
+  ]
+ },
+ "remote-wifi": {
+  "title": "Remote control a robot over Wi-Fi",
+  "question": "How do you drive a robot from your phone?",
+  "objectives": [
+   "Send commands from phone to Pi over Wi-Fi",
+   "Relay them to the Arduino over serial"
+  ],
+  "quiz": [
+   {
+    "q": "What should the robot do if the Wi-Fi drops?",
+    "options": [
+     "Stop the motors after a short timeout",
+     "Keep the last command forever",
+     "Reboot the Pi"
+    ],
+    "answer": 0,
+    "explain": "A failsafe timeout stops a runaway robot."
+   }
+  ]
+ }
+}

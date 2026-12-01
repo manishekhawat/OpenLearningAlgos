@@ -1,0 +1,794 @@
+{
+ "request-travels": {
+  "title": "What happens when you load a web page",
+  "question": "What happens between typing a URL and seeing the page?",
+  "objectives": [
+   "Name each hop of a request",
+   "Spot where the time goes"
+  ],
+  "quiz": [
+   {
+    "q": "Which step usually comes first when you load a new site?",
+    "options": [
+     "A DNS lookup for its name",
+     "The database query",
+     "Rendering the page"
+    ],
+    "answer": 0,
+    "explain": "The browser needs an IP address before it can connect."
+   }
+  ]
+ },
+ "latency-throughput": {
+  "title": "Latency vs throughput",
+  "question": "What is the difference between latency and throughput?",
+  "objectives": [
+   "Define each one",
+   "Explain why improving one may not improve the other"
+  ],
+  "quiz": [
+   {
+    "q": "A server handles 1,000 requests per second, each taking 50 ms. The 50 ms is its…",
+    "options": [
+     "Latency",
+     "Throughput",
+     "Bandwidth"
+    ],
+    "answer": 0,
+    "explain": "Latency is time per request; throughput is requests per second."
+   }
+  ]
+ },
+ "napkin-math": {
+  "title": "Back-of-the-envelope estimates",
+  "question": "How do you quickly check whether a design can work?",
+  "objectives": [
+   "Estimate requests per second from daily users",
+   "Estimate storage per year"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "8.64 million requests a day is about how many per second, on average?",
+    "options": [],
+    "answer": 0,
+    "value": 100,
+    "tolerance": 1,
+    "unit": "req/s",
+    "explain": "A day has 86,400 seconds, and 8,640,000 ÷ 86,400 = 100."
+   }
+  ]
+ },
+ "vertical-horizontal": {
+  "title": "Vertical vs horizontal scaling",
+  "question": "Should you buy a bigger server or add more servers?",
+  "objectives": [
+   "Compare scaling up and scaling out",
+   "Name the limits of each"
+  ],
+  "quiz": [
+   {
+    "q": "What is the main limit of vertical scaling?",
+    "options": [
+     "There is a biggest machine you can buy, and it is one point of failure",
+     "It needs a load balancer",
+     "It only works for databases"
+    ],
+    "answer": 0,
+    "explain": "Scaling up is simple but has a ceiling."
+   }
+  ]
+ },
+ "load-balancers": {
+  "question": "What does a load balancer do?",
+  "objectives": [
+   "Spread requests across servers",
+   "Route around unhealthy servers with health checks"
+  ],
+  "quiz": [
+   {
+    "q": "A server fails its health checks. The load balancer…",
+    "options": [
+     "Stops sending it traffic",
+     "Restarts it",
+     "Sends it more traffic"
+    ],
+    "answer": 0,
+    "explain": "Traffic goes only to healthy servers."
+   }
+  ]
+ },
+ "balancing-strategies": {
+  "title": "Load balancing algorithms",
+  "question": "How does a load balancer choose a server?",
+  "objectives": [
+   "Compare round robin, least connections and hashing",
+   "Pick one for sticky sessions"
+  ],
+  "quiz": [
+   {
+    "q": "Which strategy sends the same user to the same server?",
+    "options": [
+     "Hashing on the user or IP",
+     "Round robin",
+     "Random"
+    ],
+    "answer": 0,
+    "explain": "The same key always hashes to the same server."
+   }
+  ]
+ },
+ "stateless-services": {
+  "title": "Stateless services",
+  "question": "Why should web servers be stateless?",
+  "objectives": [
+   "Move session state to a shared store",
+   "Explain why any server can then answer"
+  ],
+  "quiz": [
+   {
+    "q": "Where should session data live in a stateless design?",
+    "options": [
+     "In a shared store such as Redis or a database",
+     "In each server's memory",
+     "In the load balancer"
+    ],
+    "answer": 0,
+    "explain": "Then any server can handle any request."
+   }
+  ]
+ },
+ "autoscaling": {
+  "question": "How does autoscaling add and remove servers?",
+  "objectives": [
+   "Set scaling rules on load",
+   "Explain warm-up and cool-down"
+  ],
+  "quiz": [
+   {
+    "q": "Why add a cool-down period between scaling steps?",
+    "options": [
+     "To avoid flapping up and down on short spikes",
+     "To save disk space",
+     "To let servers update"
+    ],
+    "answer": 0,
+    "explain": "New servers need time before their effect shows in the metrics."
+   }
+  ]
+ },
+ "choosing-a-database": {
+  "title": "SQL vs NoSQL: choosing a database",
+  "question": "Which kind of database should you use?",
+  "objectives": [
+   "Compare relational, document and key–value stores",
+   "Match one to a workload"
+  ],
+  "quiz": [
+   {
+    "q": "You need joins across orders, customers and products with transactions. Which fits best?",
+    "options": [
+     "A relational (SQL) database",
+     "A key–value store",
+     "A cache"
+    ],
+    "answer": 0,
+    "explain": "Relational databases are built for joins and transactions."
+   }
+  ]
+ },
+ "indexes": {
+  "title": "Database indexes",
+  "question": "How does an index make queries fast?",
+  "objectives": [
+   "Explain the sorted lookup",
+   "Know the cost on writes"
+  ],
+  "quiz": [
+   {
+    "q": "What is the main cost of adding an index?",
+    "options": [
+     "Slower writes and extra storage",
+     "Slower reads",
+     "Lost data"
+    ],
+    "answer": 0,
+    "explain": "Every insert or update must also update the index."
+   }
+  ]
+ },
+ "replication": {
+  "title": "Database replication",
+  "question": "Why keep copies of a database?",
+  "objectives": [
+   "Explain leader and followers",
+   "Use replicas for reads and failover"
+  ],
+  "quiz": [
+   {
+    "q": "In leader–follower replication, writes go to…",
+    "options": [
+     "The leader",
+     "Any follower",
+     "All replicas at random"
+    ],
+    "answer": 0,
+    "explain": "Followers copy the leader's changes."
+   }
+  ]
+ },
+ "replication-lag": {
+  "question": "Why might you not see your own update right away?",
+  "objectives": [
+   "Explain replication lag",
+   "Use read-your-writes fixes"
+  ],
+  "quiz": [
+   {
+    "q": "A fix for read-your-own-writes is to…",
+    "options": [
+     "Read from the leader for a short time after a user writes",
+     "Turn off replication",
+     "Add more followers"
+    ],
+    "answer": 0,
+    "explain": "The leader always has the latest data."
+   }
+  ]
+ },
+ "sharding": {
+  "title": "Database sharding",
+  "question": "How do you split a huge database across machines?",
+  "objectives": [
+   "Pick a shard key",
+   "Spot hot shards"
+  ],
+  "quiz": [
+   {
+    "q": "A poor shard key often leads to…",
+    "options": [
+     "One shard getting most of the traffic",
+     "Faster joins",
+     "Smaller indexes"
+    ],
+    "answer": 0,
+    "explain": "Hot keys overload one shard while others sit idle."
+   }
+  ]
+ },
+ "consistent-hashing": {
+  "question": "How does consistent hashing reduce data movement?",
+  "objectives": [
+   "Place servers and keys on a ring",
+   "Explain virtual nodes"
+  ],
+  "quiz": [
+   {
+    "q": "Adding one server to a ring of 4 moves roughly what share of keys?",
+    "options": [
+     "About a fifth",
+     "All of them",
+     "Half"
+    ],
+    "answer": 0,
+    "explain": "Only the keys in the new server's arc move: about 1 ÷ (n + 1)."
+   }
+  ]
+ },
+ "caching": {
+  "question": "How does a cache speed up reads?",
+  "objectives": [
+   "Explain cache-aside",
+   "Pick a time to live"
+  ],
+  "quiz": [
+   {
+    "q": "In cache-aside, on a cache miss the app…",
+    "options": [
+     "Reads the database and stores the result in the cache",
+     "Returns an error",
+     "Waits for the cache to fill itself"
+    ],
+    "answer": 0,
+    "explain": "The next request then hits the cache."
+   }
+  ]
+ },
+ "cache-eviction": {
+  "title": "Cache eviction policies (LRU)",
+  "question": "What should a full cache throw away?",
+  "objectives": [
+   "Explain least recently used",
+   "Compare with LFU and FIFO"
+  ],
+  "quiz": [
+   {
+    "q": "LRU evicts…",
+    "options": [
+     "The item not used for the longest time",
+     "The newest item",
+     "The biggest item"
+    ],
+    "answer": 0,
+    "explain": "Recently used items are likely to be used again."
+   }
+  ]
+ },
+ "write-strategies": {
+  "title": "Cache write strategies",
+  "question": "How should writes reach a cache and a database?",
+  "objectives": [
+   "Compare write-through, write-back and write-around",
+   "Name each one's risk"
+  ],
+  "quiz": [
+   {
+    "q": "Which strategy risks losing data if the cache crashes?",
+    "options": [
+     "Write-back",
+     "Write-through",
+     "Write-around"
+    ],
+    "answer": 0,
+    "explain": "Write-back confirms before the database has the data."
+   }
+  ]
+ },
+ "cap-theorem": {
+  "title": "CAP theorem explained",
+  "question": "What does the CAP theorem say?",
+  "objectives": [
+   "Explain the choice during a network partition",
+   "Give examples of each choice"
+  ],
+  "quiz": [
+   {
+    "q": "During a network partition, a CP system…",
+    "options": [
+     "Refuses some requests to stay correct",
+     "Answers everything with possibly stale data",
+     "Ignores the partition"
+    ],
+    "answer": 0,
+    "explain": "Consistency over availability."
+   }
+  ]
+ },
+ "blob-storage-cdn": {
+  "title": "Object storage and CDNs",
+  "question": "Where should you keep images and videos?",
+  "objectives": [
+   "Use object storage for big files",
+   "Use a CDN to serve them near users"
+  ],
+  "quiz": [
+   {
+    "q": "A CDN mainly reduces…",
+    "options": [
+     "Latency, by serving copies close to users",
+     "Storage cost",
+     "Database load for writes"
+    ],
+    "answer": 0,
+    "explain": "Edge servers cache content near people."
+   }
+  ]
+ },
+ "apis": {
+  "title": "REST APIs and HTTP",
+  "question": "How do services talk over HTTP APIs?",
+  "objectives": [
+   "Map verbs to actions",
+   "Read status codes"
+  ],
+  "quiz": [
+   {
+    "q": "Which HTTP method should create a new resource?",
+    "options": [
+     "POST",
+     "GET",
+     "DELETE"
+    ],
+    "answer": 0,
+    "explain": "GET reads; POST creates; DELETE removes."
+   }
+  ]
+ },
+ "message-queues": {
+  "question": "Why put a queue between services?",
+  "objectives": [
+   "Hand off slow work",
+   "Absorb traffic spikes"
+  ],
+  "quiz": [
+   {
+    "q": "What happens to queued jobs if a worker crashes mid-job?",
+    "options": [
+     "The message becomes visible again and another worker retries it",
+     "The job is lost forever",
+     "The queue deletes itself"
+    ],
+    "answer": 0,
+    "explain": "Unacknowledged messages are redelivered."
+   }
+  ]
+ },
+ "pub-sub": {
+  "title": "Publish–subscribe messaging",
+  "question": "How does one event reach many services?",
+  "objectives": [
+   "Explain topics and subscribers",
+   "Compare with a work queue"
+  ],
+  "quiz": [
+   {
+    "q": "In pub/sub, each subscriber gets…",
+    "options": [
+     "Its own copy of every event",
+     "A share of the events",
+     "Only the first event"
+    ],
+    "answer": 0,
+    "explain": "A work queue shares jobs; pub/sub copies events."
+   }
+  ]
+ },
+ "realtime": {
+  "title": "Polling vs long polling vs WebSockets",
+  "question": "How does a browser hear about changes immediately?",
+  "objectives": [
+   "Compare polling, long polling and WebSockets",
+   "Pick one for chat"
+  ],
+  "quiz": [
+   {
+    "q": "Which keeps one connection open for messages both ways?",
+    "options": [
+     "WebSockets",
+     "Polling",
+     "Long polling"
+    ],
+    "answer": 0,
+    "explain": "Long polling still makes a new request after each reply."
+   }
+  ]
+ },
+ "timeouts-retries": {
+  "title": "Timeouts, retries and exponential backoff",
+  "question": "How should a service handle slow or failed calls?",
+  "objectives": [
+   "Set timeouts",
+   "Retry with exponential backoff and jitter"
+  ],
+  "quiz": [
+   {
+    "q": "Why add random jitter to retry delays?",
+    "options": [
+     "So many clients don't retry at the same moment",
+     "To make retries faster",
+     "To hide errors"
+    ],
+    "answer": 0,
+    "explain": "Synchronised retries cause another spike."
+   }
+  ]
+ },
+ "circuit-breakers": {
+  "title": "Circuit breaker pattern",
+  "question": "How do you stop calling a failing service?",
+  "objectives": [
+   "Explain closed, open and half-open states",
+   "Pick thresholds"
+  ],
+  "quiz": [
+   {
+    "q": "In the half-open state, a circuit breaker…",
+    "options": [
+     "Lets a few test calls through",
+     "Blocks every call",
+     "Sends all calls"
+    ],
+    "answer": 0,
+    "explain": "Successful tests close it again."
+   }
+  ]
+ },
+ "rate-limiting": {
+  "title": "Rate limiting with a token bucket",
+  "question": "How do you cap how many requests a user can make?",
+  "objectives": [
+   "Explain the token bucket",
+   "Allow short bursts"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "A bucket refills 5 tokens per second and holds 20. After a quiet minute, how many requests can arrive at once?",
+    "options": [],
+    "answer": 0,
+    "value": 20,
+    "tolerance": 0,
+    "unit": "requests",
+    "explain": "The bucket is full at 20, so a burst of 20 passes; then 5 per second."
+   }
+  ]
+ },
+ "redundancy-failover": {
+  "title": "Redundancy and failover",
+  "question": "How do systems stay up when a machine or data centre fails?",
+  "objectives": [
+   "Run spares in separate zones",
+   "Fail over automatically"
+  ],
+  "quiz": [
+   {
+    "q": "Why put replicas in different availability zones?",
+    "options": [
+     "So one zone's outage doesn't take them all down",
+     "To make writes faster",
+     "To lower costs"
+    ],
+    "answer": 0,
+    "explain": "Failures are often local to a building or power feed."
+   }
+  ]
+ },
+ "monolith-microservices": {
+  "title": "Monolith vs microservices",
+  "question": "Should you build a monolith or microservices?",
+  "objectives": [
+   "Compare deploys, teams and failure modes",
+   "Know when to split"
+  ],
+  "quiz": [
+   {
+    "q": "A common reason to start with a monolith is…",
+    "options": [
+     "It is simpler to build, test and deploy for a small team",
+     "It scales infinitely",
+     "It never fails"
+    ],
+    "answer": 0,
+    "explain": "Microservices add network calls and operations work."
+   }
+  ]
+ },
+ "api-gateway": {
+  "question": "What does an API gateway do?",
+  "objectives": [
+   "Route requests to services",
+   "Handle auth and rate limits in one place"
+  ],
+  "quiz": [
+   {
+    "q": "Which job belongs in an API gateway?",
+    "options": [
+     "Checking tokens and rate limits for every request",
+     "Storing user data",
+     "Running database migrations"
+    ],
+    "answer": 0,
+    "explain": "It is one front door for cross-cutting checks."
+   }
+  ]
+ },
+ "sagas": {
+  "title": "Saga pattern for distributed transactions",
+  "question": "How do you run a transaction across several services?",
+  "objectives": [
+   "Run local steps in order",
+   "Undo with compensating actions on failure"
+  ],
+  "quiz": [
+   {
+    "q": "A payment step fails after an order was created. A saga…",
+    "options": [
+     "Runs a compensating step to cancel the order",
+     "Rolls back the database automatically",
+     "Retries forever"
+    ],
+    "answer": 0,
+    "explain": "Each step has an undo."
+   }
+  ]
+ },
+ "idempotency": {
+  "title": "Idempotency keys",
+  "question": "How do you make retries safe?",
+  "objectives": [
+   "Use an idempotency key",
+   "Store and reuse the first result"
+  ],
+  "quiz": [
+   {
+    "q": "A client retries a payment with the same idempotency key. The server…",
+    "options": [
+     "Returns the first result without charging again",
+     "Charges twice",
+     "Returns an error"
+    ],
+    "answer": 0,
+    "explain": "The key identifies the request as a repeat."
+   }
+  ]
+ },
+ "authentication": {
+  "title": "Sessions vs tokens (authentication)",
+  "question": "How does a server know who sent each request?",
+  "objectives": [
+   "Compare session cookies and tokens",
+   "Explain expiry"
+  ],
+  "quiz": [
+   {
+    "q": "Why give access tokens a short expiry?",
+    "options": [
+     "A stolen token stops working soon",
+     "To save memory",
+     "To make logins faster"
+    ],
+    "answer": 0,
+    "explain": "Refresh tokens get new ones without a fresh login."
+   }
+  ]
+ },
+ "authorization": {
+  "title": "Authorisation: roles and permissions",
+  "question": "How do you decide what a user may do?",
+  "objectives": [
+   "Separate authentication from authorisation",
+   "Use roles"
+  ],
+  "quiz": [
+   {
+    "q": "Authentication answers \"who are you?\". Authorisation answers…",
+    "options": [
+     "\"What may you do?\"",
+     "\"Where are you?\"",
+     "\"Are you human?\""
+    ],
+    "answer": 0,
+    "explain": "Identity alone does not grant access."
+   }
+  ]
+ },
+ "https-tls": {
+  "title": "Securing service traffic with HTTPS",
+  "question": "How does HTTPS protect traffic between users and services?",
+  "objectives": [
+   "Explain the handshake at a high level",
+   "Know where TLS ends"
+  ],
+  "quiz": [
+   {
+    "q": "Where is TLS often terminated in a large system?",
+    "options": [
+     "At the load balancer or gateway",
+     "In the database",
+     "In the browser cache"
+    ],
+    "answer": 0,
+    "explain": "The edge decrypts; internal traffic may be re-encrypted."
+   }
+  ]
+ },
+ "observability": {
+  "title": "Logs, metrics and traces",
+  "question": "How do you see what a running system is doing?",
+  "objectives": [
+   "Tell logs, metrics and traces apart",
+   "Pick one for a question"
+  ],
+  "quiz": [
+   {
+    "q": "Which tool best shows where time went across several services in one request?",
+    "options": [
+     "A distributed trace",
+     "A CPU metric",
+     "A single log line"
+    ],
+    "answer": 0,
+    "explain": "Traces follow one request through every hop."
+   }
+  ]
+ },
+ "safe-deploys": {
+  "title": "Canary releases",
+  "question": "How do you release a new version safely?",
+  "objectives": [
+   "Send a small share of traffic to the new version",
+   "Roll back on bad metrics"
+  ],
+  "quiz": [
+   {
+    "q": "A canary release first sends…",
+    "options": [
+     "A small slice of traffic to the new version",
+     "All traffic at once",
+     "No traffic"
+    ],
+    "answer": 0,
+    "explain": "Watch errors and latency before going wider."
+   }
+  ]
+ },
+ "feature-flags": {
+  "question": "How do feature flags separate deploying from releasing?",
+  "objectives": [
+   "Ship code switched off",
+   "Turn it on for chosen users"
+  ],
+  "quiz": [
+   {
+    "q": "What is a risk of feature flags?",
+    "options": [
+     "Old flags pile up and make code hard to follow",
+     "They need a deploy to change",
+     "They slow down the database"
+    ],
+    "answer": 0,
+    "explain": "Remove flags once a feature is fully launched."
+   }
+  ]
+ },
+ "url-shortener": {
+  "title": "System design: URL shortener",
+  "question": "How would you design a URL shortener?",
+  "objectives": [
+   "Generate short IDs",
+   "Serve redirects fast with a cache"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "How many different 7-character codes can you make from 62 characters, in trillions (rounded)?",
+    "options": [],
+    "answer": 0,
+    "value": 3.5,
+    "tolerance": 0.1,
+    "unit": "trillion",
+    "explain": "62⁷ ≈ 3.5 × 10¹² codes."
+   }
+  ]
+ },
+ "news-feed": {
+  "title": "System design: news feed",
+  "question": "How would you design a social news feed?",
+  "objectives": [
+   "Compare fan-out on write and on read",
+   "Handle accounts with millions of followers"
+  ],
+  "quiz": [
+   {
+    "q": "Why not fan out on write for a celebrity with 50 million followers?",
+    "options": [
+     "One post would trigger 50 million feed writes",
+     "Celebrities post less",
+     "Reads would be slower"
+    ],
+    "answer": 0,
+    "explain": "Their posts are merged at read time instead."
+   }
+  ]
+ },
+ "chat-app": {
+  "title": "System design: chat app",
+  "question": "How would you design a chat app?",
+  "objectives": [
+   "Deliver live messages over open connections",
+   "Store history and push to offline users"
+  ],
+  "quiz": [
+   {
+    "q": "How does a message reach a user whose app is closed?",
+    "options": [
+     "A push notification, and the message waits in storage",
+     "It is dropped",
+     "The server keeps retrying the socket forever"
+    ],
+    "answer": 0,
+    "explain": "Live sockets are only for online users."
+   }
+  ]
+ }
+}

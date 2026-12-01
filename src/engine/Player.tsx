@@ -41,8 +41,9 @@ export function Player({ lesson, width, onFinish }: { lesson: Lesson; width: num
     Animated.timing(note, { toValue: 1, duration: ms(dur.enter), easing: ease, useNativeDriver: false }).start();
   }, [idx, seed, note]);
 
+  // Reaching the last step of a multi-step diagram counts as watching it; a one-step lesson is finished from its button.
   useEffect(() => {
-    if (idx === last) onFinish?.();
+    if (last > 0 && idx === last) onFinish?.();
   }, [idx, last, onFinish]);
 
   useEffect(() => {
@@ -84,7 +85,9 @@ export function Player({ lesson, width, onFinish }: { lesson: Lesson; width: num
   return (
     <View style={{ width }}>
       <Pressable onPress={() => go(idx + 1)} accessibilityHint="Shows the next step">
-        <Stage step={step} width={width} stepKey={`${seed}-${idx}`} />
+        <View accessible accessibilityRole="image" accessibilityLabel={`Diagram, step ${idx + 1} of ${steps.length}. ${step.note}`}>
+          <Stage step={step} width={width} stepKey={`${seed}-${idx}`} />
+        </View>
       </Pressable>
 
       {!!step.vars?.length && (
@@ -106,7 +109,9 @@ export function Player({ lesson, width, onFinish }: { lesson: Lesson; width: num
           marginTop: 12,
         }}
       >
-        <Text style={styles.note}>{step.note}</Text>
+        <Text style={styles.note} accessibilityLiveRegion="polite" aria-live="polite">
+          {step.note}
+        </Text>
       </Animated.View>
 
       <View style={styles.metaRow}>
@@ -135,11 +140,11 @@ export function Player({ lesson, width, onFinish }: { lesson: Lesson; width: num
           style={({ pressed }) => [styles.primary, pressed && { transform: [{ scale: 0.98 }], opacity: 0.92 }]}
         >
           {playing ? (
-            <Pause size={18} strokeWidth={1.5} color="#fff" />
+            <Pause size={18} strokeWidth={1.5} color={ink.onText} />
           ) : atEnd ? (
-            <RotateCcw size={18} strokeWidth={1.5} color="#fff" />
+            <RotateCcw size={18} strokeWidth={1.5} color={ink.onText} />
           ) : (
-            <Play size={18} strokeWidth={1.5} color="#fff" />
+            <Play size={18} strokeWidth={1.5} color={ink.onText} />
           )}
           <Text style={styles.primaryText}>{playing ? 'Pause' : atEnd ? 'Play again' : 'Play'}</Text>
         </Pressable>
@@ -169,7 +174,7 @@ const styles = StyleSheet.create({
   note: { fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: ink.text },
   metaRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, height: 24 },
   meta: { fontFamily: font.mono, fontSize: 12, color: ink.muted },
-  textBtn: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  textBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 4 },
   textBtnLabel: { fontFamily: font.medium, fontSize: 13, color: ink.secondary },
   track: { height: 3, borderRadius: 2, backgroundColor: ink.raised, marginTop: 8, overflow: 'hidden' },
   fill: { height: 3, backgroundColor: ink.accent },
@@ -194,5 +199,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primaryText: { color: '#fff', fontFamily: font.medium, fontSize: 15 },
+  primaryText: { color: ink.onText, fontFamily: font.medium, fontSize: 15 },
 });

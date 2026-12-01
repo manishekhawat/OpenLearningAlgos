@@ -226,7 +226,7 @@ export class Builder {
 
 export type Cam = { yaw: number; el: number; zoom: number; w: number; h: number };
 
-export type Prepared = Model & { centre: V3; radius: number; groupC: Map<string, V3>; glows: { group: string; layer: number; mid: V3; size: number; color: string; reveal?: string }[] };
+export type Prepared = Model & { centre: V3; radius: number; lo: V3; hi: V3; groupC: Map<string, V3>; glows: { group: string; layer: number; mid: V3; size: number; color: string; reveal?: string }[] };
 
 export function prepare(m: Model): Prepared {
   const pts = m.objs.filter((o) => !o.reveal).flatMap((o) => o.faces.flatMap((f) => f.pts));
@@ -259,7 +259,7 @@ export function prepare(m: Model): Prepared {
     const mid = mean(g.pts);
     return { group, layer: g.layer, mid, size: Math.max(...g.pts.map((p) => Math.hypot(...sub(p, mid)))), color: g.color, reveal: g.reveal };
   });
-  return { ...m, centre, radius, groupC, glows };
+  return { ...m, centre, radius, lo, hi, groupC, glows };
 }
 
 export type Drawn =
@@ -267,7 +267,7 @@ export type Drawn =
   | { kind: 'text'; text: string; m: [number, number, number, number, number, number]; size: number; color: string; bold?: boolean; anchor: 'start' | 'middle' | 'end' }
   | { kind: 'glow'; x: number; y: number; r: number; color: string };
 
-export type Frame = { items: Drawn[]; callouts: { id: string; n: number; x: number; y: number; front: boolean }[] };
+export type Frame = { items: Drawn[]; callouts: { id: string; n: number; x: number; y: number; front: boolean }[]; shadow?: { x: number; y: number; rx: number; ry: number } };
 
 const LIGHT = norm([-0.35, -0.6, 0.75]);
 
@@ -290,7 +290,43 @@ export function shade(c: string, k: number, tint?: string): string {
   return toHex(r * k, g * k, b * k);
 }
 
-export function render(m: Prepared, cam: Cam, selected?: string, tint = '#e11d48', opts: { minArea?: number; texts?: boolean } = {}): Frame {
+/**
+ * The zoom that makes the model's bounding box fill about 88% of the view from this camera angle,
+ * so long breadboards and small parts both arrive well framed.
+ */
+export function fitZoom(m: Prepared, cam: Omit<Cam, 'zoom'>): number {
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), ce = Math.cos(cam.el), se = Math.sin(cam.el);
+  const scale = (Math.min(cam.w, cam.h) / (2 * m.radius)) * 0.92;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const X of [m.lo[0], m.hi[0]])
+    for (const Y of [m.lo[1], m.hi[1]])
+      for (const Z of [m.lo[2], m.hi[2]]) {
+        const x = X - m.centre[0], y = Y - m.centre[1], z = Z - m.centre[2];
+        const xr = x * cy - y * sy;
+        const up = (x * sy + y * cy) * se + z * ce;
+        x0 = Math.min(x0, xr * scale); x1 = Math.max(x1, xr * scale);
+        y0 = Math.min(y0, up * scale); y1 = Math.max(y1, up * scale);
+      }
+  const need = Math.max((x1 - x0) / (cam.w * 0.88), (y1 - y0) / (cam.h * 0.88));
+  return Math.max(0.6, Math.min(3, 1 / Math.max(need, 1e-3)));
+}
+
+/** Pushes overlapping callout markers apart so every number stays readable. */
+function spread(cs: { x: number; y: number }[], gap = 22) {
+  for (let pass = 0; pass < 6; pass++)
+    for (let i = 0; i < cs.length; i++)
+      for (let j = i + 1; j < cs.length; j++) {
+        const dx = cs[j].x - cs[i].x, dy = cs[j].y - cs[i].y;
+        const d = Math.hypot(dx, dy);
+        if (d >= gap) continue;
+        const ux = d > 0.01 ? dx / d : 1, uy = d > 0.01 ? dy / d : 0;
+        const push = (gap - d) / 2;
+        cs[i].x -= ux * push; cs[i].y -= uy * push;
+        cs[j].x += ux * push; cs[j].y += uy * push;
+      }
+}
+
+export function render(m: Prepared, cam: Cam, selected?: string, tint = '#e11d48', opts: { minArea?: number; texts?: boolean; dim?: string; dimTo?: string } = {}): Frame {
   const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
   const ce = Math.cos(cam.el), se = Math.sin(cam.el);
   const scale = (Math.min(cam.w, cam.h) / (2 * m.radius)) * 0.92 * cam.zoom;
@@ -322,7 +358,9 @@ export function render(m: Prepared, cam: Cam, selected?: string, tint = '#e11d48
       depth: depthOf(o.group),
       order,
       draw: () => {
-        const tintIt = selected && o.part === selected ? tint : undefined;
+        // While building step by step, the part being added is tinted and other parts fade back.
+        const faded = opts.dim && o.part && o.part !== opts.dim && !o.glow;
+        const tintIt = selected && o.part === selected ? tint : faded ? opts.dimTo : undefined;
         const out: Drawn[] = [];
         let d = '';
         let fill = '';
@@ -389,5 +427,8 @@ export function render(m: Prepared, cam: Cam, selected?: string, tint = '#e11d48
     const p = proj(c.at);
     return { id: c.id, n: i + 1, x: p.x, y: p.y, front: true };
   });
-  return { items: drawn, callouts };
+  spread(callouts);
+  const foot = proj([m.centre[0], m.centre[1], m.lo[2]]);
+  const rx = Math.max(m.hi[0] - m.lo[0], m.hi[1] - m.lo[1]) * 0.5 * scale;
+  return { items: drawn, callouts, shadow: { x: foot.x, y: foot.y + 4, rx, ry: rx * Math.max(0.12, se) * 0.55 } };
 }

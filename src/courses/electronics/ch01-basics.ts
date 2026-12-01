@@ -17,7 +17,7 @@ export const basics: Chapter = {
       points: [
         'A battery pushes electric charge out of its + terminal and pulls it back in at the − terminal. Charge can only move if there is a complete path between the two.',
         'That complete path is a closed circuit. Break it anywhere, with a switch, a loose wire or a blown bulb, and the whole loop stops at once: an open circuit.',
-        'A switch is simply a deliberate gap you can close and open. The copper dots in these diagrams show current moving; they only appear where current really flows.',
+        'A switch is simply a deliberate gap you can close and open. In the diagrams, moving dots show the current. They only appear where current really flows.',
       ],
       steps: () => [
         step('A battery, a switch and a lamp, joined in a loop. The switch is open, so there is a gap.', loop({ bat: '3 V', top: [SW(false, { label: 'switch' })], right: [LAMP(0, { label: 'lamp' })] })),

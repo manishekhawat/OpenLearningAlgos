@@ -343,7 +343,12 @@ const ch4: Chapter = {
         'A and AAAA give IPv4 and IPv6 addresses. CNAME points one name at another. MX says which servers take email. TXT holds text, often used to prove you own a domain.',
         'Changing a record takes effect as old cached copies expire, which is why lowering the TTL before a move helps.',
       ],
-      steps: () => [step('Records for example.com.', tbl([['A', 'example.com', '93.184.216.34'], ['AAAA', 'example.com', '2606:2800:220:1::'], ['CNAME', 'www.example.com', 'example.com'], ['MX', 'example.com', 'mail.example.com'], ['TXT', 'example.com', 'v=spf1 …']], ['type', 'name', 'value']))],
+      steps: () => [
+        step('Records for example.com. Each row is one record: a type, a name and a value.', tbl([['A', 'example.com', '93.184.216.34'], ['AAAA', 'example.com', '2606:2800:220:1::'], ['CNAME', 'www.example.com', 'example.com'], ['MX', 'example.com', 'mail.example.com'], ['TXT', 'example.com', 'v=spf1 …']], ['type', 'name', 'value'])),
+        step('Looking up www.example.com: the CNAME says “ask for example.com instead”, and its A record gives the address.', tbl([['1', 'www.example.com', 'CNAME → example.com'], ['2', 'example.com', 'A → 93.184.216.34']], ['ask', 'name', 'answer'])),
+        step('Sending email to someone@example.com: the mail server looks up the MX record, then the A record of the server it names.', tbl([['1', 'example.com', 'MX → mail.example.com'], ['2', 'mail.example.com', 'A → 93.184.216.40']], ['ask', 'name', 'answer'])),
+        step('Every record has a TTL in seconds. Resolvers keep a copy that long, so a change can take up to the TTL to reach everyone.', tbl([['A', 'example.com', '3600 s = 1 hour'], ['A, before a move', 'example.com', '300 s = 5 minutes']], ['type', 'name', 'TTL'])),
+      ],
     },
     {
       id: 'http',

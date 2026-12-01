@@ -65,7 +65,7 @@ export function ListView({ p, width }: { p: ListPanel; width: number }) {
         justifyContent: 'center',
       }}
     >
-      <Text style={{ fontFamily: font.mono, fontSize: 10, color: ink.muted }}>null</Text>
+      <Text style={{ fontFamily: font.mono, fontSize: 11, color: ink.muted }}>null</Text>
     </View>
   );
 

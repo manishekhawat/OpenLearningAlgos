@@ -104,7 +104,7 @@ function Box({ n, x, y, w, leaving }: { n: FlowNode; x: number; y: number; w: nu
           </Animated.Text>
         </View>
         {n.sub !== undefined && (
-          <Animated.Text numberOfLines={1} style={{ fontFamily: font.mono, fontSize: 10, color: c.text, opacity: 0.8, marginTop: 2 }}>
+          <Animated.Text numberOfLines={1} style={{ fontFamily: font.mono, fontSize: 11, color: c.text, opacity: 0.8, marginTop: 2 }}>
             {n.sub}
           </Animated.Text>
         )}
@@ -151,7 +151,7 @@ function PacketDot({ x1, y1, x2, y2, kind, label, delay }: { x1: number; y1: num
         ],
       }}
     >
-      {label ? <Text style={{ color: '#fff', fontFamily: font.monoMedium, fontSize: 10, lineHeight: 12 }}>{label}</Text> : null}
+      {label ? <Text style={{ color: '#fff', fontFamily: font.monoMedium, fontSize: 11, lineHeight: 13 }}>{label}</Text> : null}
     </Animated.View>
   );
 }
@@ -218,7 +218,7 @@ export function FlowView({ p, width, stepKey }: { p: FlowPanel; width: number; s
               alignItems: 'center',
             }}
           >
-            <Text style={{ fontFamily: font.mono, fontSize: 10, color: ink.secondary, backgroundColor: ink.paper, paddingHorizontal: 3, borderRadius: 3 }}>{l.label}</Text>
+            <Text style={{ fontFamily: font.mono, fontSize: 11, color: ink.secondary, backgroundColor: ink.paper, paddingHorizontal: 3, borderRadius: 3 }}>{l.label}</Text>
           </View>
         );
       })}

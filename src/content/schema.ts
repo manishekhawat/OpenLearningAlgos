@@ -18,6 +18,15 @@ export type ContentIndex = {
   schema: number;
   updated: string;
   modules: ModuleRef[];
+  /** Licence of the lesson content (SPDX id) and how to credit it. */
+  license?: string;
+  attribution?: string;
+  /** Subject areas in display order; modules name theirs in `area`. */
+  areas?: { id: string; title: string; blurb: string }[];
+  /** Suggested routes through several courses. */
+  paths?: { id: string; title: string; blurb: string; steps: { label: string; lesson: string }[] }[];
+  /** Old lesson or chapter ids that now live elsewhere. Progress follows them. */
+  redirects?: Record<string, string>;
 };
 
 export type ModuleRef = {
@@ -49,7 +58,7 @@ export type ModuleDoc = {
   tagline: string;
   blurb: string;
   /** Subject area, for grouping on the home screen as the catalogue grows. */
-  area: 'Computer science' | 'Software engineering' | 'Electronics' | 'Embedded systems' | 'Robotics' | 'Engineering';
+  area: string;
   /** Heading for the lesson's formula or code tab, and how it is set. */
   codeLabel: string;
   codeStyle: 'code' | 'maths';
@@ -78,6 +87,18 @@ export type LessonDoc = {
   space?: string;
   /** Component-library keys. */
   parts?: string[];
+  /** The question this lesson answers, phrased as a learner would ask it. */
+  question?: string;
+  /** What you can do after the lesson. */
+  objectives?: string[];
+  /** Estimated minutes, and level within its course. */
+  minutes?: number;
+  level?: 'Beginner' | 'Intermediate' | 'Advanced';
+  /** Lesson ids worth reading first, and related lessons in any course. */
+  requires?: string[];
+  related?: string[];
+  /** When the lesson text last changed (YYYY-MM-DD). */
+  updated?: string;
   /** One concept, several ways to see it. */
   views: Views;
   quiz?: Question[];
@@ -119,8 +140,14 @@ export type ARPlacement = {
 
 export type Question = {
   q: string;
+  /** Multiple choice (default) or a number to type. */
+  kind?: 'choice' | 'number';
   options: string[];
   answer: number;
+  /** For number questions: the value, how close counts as right, and its unit. */
+  value?: number;
+  tolerance?: number;
+  unit?: string;
   explain: string;
 };
 

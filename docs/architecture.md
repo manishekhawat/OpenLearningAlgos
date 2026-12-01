@@ -1,4 +1,4 @@
-# Open Learning Courses: architecture
+# Stepwise Lab: architecture
 
 The app is a learning platform, not a single course. It ships engines; everything a learner reads, steps through, simulates, turns in 3D or answers is data in content packs. New lessons, modules, quizzes, simulations and 3D scenes reach phones without a new APK.
 

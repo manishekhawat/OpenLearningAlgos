@@ -150,7 +150,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="title" value="&lt;b&gt;Open Learning Courses: content platform&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;align=left;" vertex="1" parent="1">
+        <mxCell id="title" value="&lt;b&gt;Stepwise Lab: content platform&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;align=left;" vertex="1" parent="1">
           <mxGeometry x="40" y="40" width="390.50" height="28" as="geometry" />
         </mxCell>
       </root>

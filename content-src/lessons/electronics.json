@@ -1,0 +1,1382 @@
+{
+ "closed-loop": {
+  "title": "Open and closed circuits",
+  "question": "Why does a circuit need a complete loop?",
+  "objectives": [
+   "Tell an open circuit from a closed one",
+   "Explain how a switch opens the loop"
+  ],
+  "quiz": [
+   {
+    "q": "A lamp, battery and switch are in one loop. The switch is open. What happens?",
+    "options": [
+     "No current flows anywhere, so the lamp is off",
+     "The lamp glows dimly",
+     "Current flows until the switch"
+    ],
+    "answer": 0,
+    "explain": "Current needs an unbroken path back to the battery; one gap stops it everywhere."
+   }
+  ]
+ },
+ "conductors": {
+  "title": "Conductors and insulators",
+  "question": "Which materials let electricity flow?",
+  "objectives": [
+   "Sort materials into conductors and insulators",
+   "Explain why wires have plastic coats"
+  ],
+  "quiz": [
+   {
+    "q": "Which of these is the best conductor?",
+    "options": [
+     "Copper",
+     "Rubber",
+     "Dry wood"
+    ],
+    "answer": 0,
+    "explain": "Metals have free electrons that carry charge easily."
+   }
+  ]
+ },
+ "ohms-law": {
+  "title": "Ohm's law: volts, amps and ohms",
+  "question": "How are voltage, current and resistance related?",
+  "objectives": [
+   "Use I = V ÷ R to find current",
+   "Rearrange it to find voltage or resistance"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "A 9 V battery drives current through a 450 Ω resistor. How many milliamps flow?",
+    "options": [],
+    "answer": 0,
+    "value": 20,
+    "tolerance": 0.5,
+    "unit": "mA",
+    "explain": "I = V ÷ R = 9 ÷ 450 = 0.02 A = 20 mA."
+   }
+  ]
+ },
+ "circuit-types": {
+  "title": "Series and parallel circuits",
+  "question": "What is the difference between series and parallel circuits?",
+  "objectives": [
+   "Trace one path versus several paths",
+   "Predict what happens when one lamp fails"
+  ],
+  "quiz": [
+   {
+    "q": "In a parallel circuit, one lamp breaks. The others…",
+    "options": [
+     "Stay lit",
+     "All go out",
+     "Get dimmer"
+    ],
+    "answer": 0,
+    "explain": "Each branch has its own path to the battery."
+   }
+  ]
+ },
+ "cells": {
+  "title": "Batteries in series and parallel",
+  "question": "What happens when you join batteries in series or in parallel?",
+  "objectives": [
+   "Add voltages for cells in series",
+   "Explain how parallel cells add capacity"
+  ],
+  "quiz": [
+   {
+    "q": "Four 1.5 V cells in series give…",
+    "options": [
+     "6 V",
+     "1.5 V",
+     "3 V"
+    ],
+    "answer": 0,
+    "explain": "Series voltages add: 4 × 1.5 = 6 V."
+   }
+  ]
+ },
+ "ac-dc": {
+  "title": "AC and DC electricity",
+  "question": "What is the difference between AC and DC?",
+  "objectives": [
+   "Describe direct and alternating current",
+   "Name where each one is used"
+  ],
+  "quiz": [
+   {
+    "q": "Which of these supplies AC?",
+    "options": [
+     "A wall socket",
+     "A AA battery",
+     "A USB power bank"
+    ],
+    "answer": 0,
+    "explain": "Mains electricity alternates direction many times a second (50 or 60 Hz)."
+   }
+  ]
+ },
+ "breadboard": {
+  "title": "How to use a breadboard",
+  "question": "How do the holes in a breadboard connect?",
+  "objectives": [
+   "Know which holes share a metal strip",
+   "Place a part across the centre gap"
+  ],
+  "quiz": [
+   {
+    "q": "On a standard breadboard, holes a to e in one column are…",
+    "options": [
+     "Connected together",
+     "Isolated from each other",
+     "Connected to the power rail"
+    ],
+    "answer": 0,
+    "explain": "Each half-column of five holes shares one metal strip."
+   }
+  ]
+ },
+ "multimeter": {
+  "title": "How to use a multimeter",
+  "question": "How do you measure voltage, current and resistance with a multimeter?",
+  "objectives": [
+   "Measure voltage across a part",
+   "Measure current in series and resistance with power off"
+  ],
+  "quiz": [
+   {
+    "q": "To measure current, the meter goes…",
+    "options": [
+     "In series, breaking the loop",
+     "Across the part, in parallel",
+     "Anywhere, with the power off"
+    ],
+    "answer": 0,
+    "explain": "All the current must flow through the meter to be counted."
+   }
+  ]
+ },
+ "kirchhoff": {
+  "title": "Kirchhoff's current and voltage laws",
+  "question": "What are Kirchhoff's two laws?",
+  "objectives": [
+   "Apply current in equals current out at a junction",
+   "Add voltages round a loop to zero"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "A 9 V battery drives two resistors in series. One drops 4 V. How many volts does the other drop?",
+    "options": [],
+    "answer": 0,
+    "value": 5,
+    "tolerance": 0,
+    "unit": "V",
+    "explain": "Voltages round the loop add up: 9 − 4 = 5 V."
+   }
+  ]
+ },
+ "resistor": {
+  "title": "How a resistor works",
+  "question": "What does a resistor do in a circuit?",
+  "objectives": [
+   "Explain how a resistor limits current",
+   "Say where the lost energy goes"
+  ],
+  "quiz": [
+   {
+    "q": "Where does the energy go when current flows through a resistor?",
+    "options": [
+     "It turns into heat",
+     "It is stored for later",
+     "It goes back into the battery"
+    ],
+    "answer": 0,
+    "explain": "Resistors convert electrical energy to heat."
+   }
+  ]
+ },
+ "colour-code": {
+  "title": "Resistor colour code",
+  "question": "How do you read a resistor's colour bands?",
+  "objectives": [
+   "Read two digits and a multiplier",
+   "Read the tolerance band"
+  ],
+  "quiz": [
+   {
+    "q": "Brown, black, red, gold is…",
+    "options": [
+     "1 kΩ ±5%",
+     "10 Ω ±5%",
+     "100 Ω ±10%"
+    ],
+    "answer": 0,
+    "explain": "Brown 1, black 0, red ×100 = 1,000 Ω; gold is ±5%."
+   }
+  ]
+ },
+ "series": {
+  "title": "Resistors in series",
+  "question": "How do resistors in series add up?",
+  "objectives": [
+   "Add series resistances",
+   "Find the current through a series chain"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "What is the total of 220 Ω, 330 Ω and 1 kΩ in series, in ohms?",
+    "options": [],
+    "answer": 0,
+    "value": 1550,
+    "tolerance": 0,
+    "unit": "Ω",
+    "explain": "Series resistances add: 220 + 330 + 1,000 = 1,550 Ω."
+   }
+  ]
+ },
+ "parallel": {
+  "title": "Resistors in parallel",
+  "question": "How do resistors in parallel combine?",
+  "objectives": [
+   "Use the product-over-sum rule",
+   "Explain why the total drops below the smallest"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "Two 1 kΩ resistors in parallel give how many ohms?",
+    "options": [],
+    "answer": 0,
+    "value": 500,
+    "tolerance": 0,
+    "unit": "Ω",
+    "explain": "Two equal resistors in parallel give half: 1,000 × 1,000 ÷ 2,000 = 500 Ω."
+   }
+  ]
+ },
+ "e12": {
+  "title": "Standard resistor values (E12 series)",
+  "question": "Why do resistors only come in certain values?",
+  "objectives": [
+   "Pick the nearest E12 value",
+   "Explain how tolerance makes the series work"
+  ],
+  "quiz": [
+   {
+    "q": "You calculate 410 Ω for an LED's current-limiting resistor. Which E12 value should you fit?",
+    "options": [
+     "470 Ω",
+     "390 Ω",
+     "400 Ω"
+    ],
+    "answer": 0,
+    "explain": "400 Ω is not made. For current limiting, round up to the next value, so the current stays safe."
+   }
+  ]
+ },
+ "divider": {
+  "title": "Voltage divider",
+  "question": "How do two resistors split a voltage?",
+  "objectives": [
+   "Use Vout = Vin × R2 ÷ (R1 + R2)",
+   "Choose resistors for a target voltage"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "9 V across 10 kΩ (top) and 5 kΩ (bottom). What is the output across the bottom resistor, in volts?",
+    "options": [],
+    "answer": 0,
+    "value": 3,
+    "tolerance": 0.05,
+    "unit": "V",
+    "explain": "9 × 5 ÷ (10 + 5) = 3 V."
+   }
+  ]
+ },
+ "pot": {
+  "title": "Potentiometers (variable resistors)",
+  "question": "How does a potentiometer work?",
+  "objectives": [
+   "Explain the wiper and track",
+   "Use a pot as an adjustable divider"
+  ],
+  "quiz": [
+   {
+    "q": "A pot used as a volume knob is wired as…",
+    "options": [
+     "An adjustable voltage divider",
+     "A fixed resistor",
+     "A switch"
+    ],
+    "answer": 0,
+    "explain": "The wiper picks off any fraction of the voltage across the track."
+   }
+  ]
+ },
+ "pullup": {
+  "title": "Pull-up and pull-down resistors",
+  "question": "Why does an input pin need a pull-up or pull-down resistor?",
+  "objectives": [
+   "Explain floating inputs",
+   "Read a button with a pull-up"
+  ],
+  "quiz": [
+   {
+    "q": "With a pull-up resistor and a button to ground, the pin reads LOW when…",
+    "options": [
+     "The button is pressed",
+     "The button is released",
+     "The board is off"
+    ],
+    "answer": 0,
+    "explain": "Pressing connects the pin straight to ground; released, the resistor pulls it HIGH."
+   }
+  ]
+ },
+ "power": {
+  "title": "Power and heat in resistors",
+  "question": "How much power does a resistor burn, and when does it overheat?",
+  "objectives": [
+   "Use P = V × I and P = I² × R",
+   "Pick a resistor's power rating"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "A resistor carries 0.1 A with 5 V across it. How many watts does it dissipate?",
+    "options": [],
+    "answer": 0,
+    "value": 0.5,
+    "tolerance": 0.01,
+    "unit": "W",
+    "explain": "P = V × I = 5 × 0.1 = 0.5 W, so a ¼ W resistor would overheat."
+   }
+  ]
+ },
+ "bridge": {
+  "title": "Wheatstone bridge",
+  "question": "How does a Wheatstone bridge measure an unknown resistance?",
+  "objectives": [
+   "Balance two dividers",
+   "Find the unknown from the ratio"
+  ],
+  "quiz": [
+   {
+    "q": "A Wheatstone bridge is balanced when…",
+    "options": [
+     "The meter between the dividers reads zero",
+     "All resistors are equal",
+     "The battery is flat"
+    ],
+    "answer": 0,
+    "explain": "Zero means both midpoints sit at the same voltage, so the ratios match."
+   }
+  ]
+ },
+ "led-polarity": {
+  "title": "LED polarity: which way round",
+  "question": "Which way round does an LED go?",
+  "objectives": [
+   "Identify the anode and cathode",
+   "Explain why reversed LEDs stay dark"
+  ],
+  "quiz": [
+   {
+    "q": "How can you spot an LED's cathode?",
+    "options": [
+     "The shorter leg and the flat edge of the case",
+     "The longer leg",
+     "The red wire"
+    ],
+    "answer": 0,
+    "explain": "The cathode goes to the negative side."
+   }
+  ]
+ },
+ "led-colours": {
+  "title": "LED colours and forward voltage",
+  "question": "Why do different LED colours need different voltages?",
+  "objectives": [
+   "Match colours to typical forward voltages",
+   "Use the forward voltage in resistor sums"
+  ],
+  "quiz": [
+   {
+    "q": "Which colour usually needs the most forward voltage?",
+    "options": [
+     "Blue",
+     "Red",
+     "Yellow"
+    ],
+    "answer": 0,
+    "explain": "Blue and white LEDs need about 3 V; red needs about 2 V."
+   }
+  ]
+ },
+ "led-burn": {
+  "title": "Why LEDs need a resistor",
+  "question": "What happens if you connect an LED without a resistor?",
+  "objectives": [
+   "Explain the LED's steep current curve",
+   "Pick a safe current"
+  ],
+  "quiz": [
+   {
+    "q": "Without a resistor on a 9 V battery, an LED…",
+    "options": [
+     "Draws too much current and burns out",
+     "Glows normally",
+     "Doesn't light"
+    ],
+    "answer": 0,
+    "explain": "Above its forward voltage an LED's current rises very steeply; only the resistor limits it."
+   }
+  ]
+ },
+ "diode": {
+  "title": "How a diode works",
+  "question": "What does a diode do?",
+  "objectives": [
+   "Explain forward and reverse bias",
+   "Use the 0.7 V drop"
+  ],
+  "quiz": [
+   {
+    "q": "A silicon diode conducting forward drops about…",
+    "options": [
+     "0.7 V",
+     "0 V",
+     "5 V"
+    ],
+    "answer": 0,
+    "explain": "Silicon diodes drop roughly 0.6 to 0.7 V when conducting."
+   }
+  ]
+ },
+ "zener": {
+  "title": "Zener diode voltage regulator",
+  "question": "How does a Zener diode hold a steady voltage?",
+  "objectives": [
+   "Use a Zener in reverse with a series resistor",
+   "Explain what happens to extra voltage"
+  ],
+  "quiz": [
+   {
+    "q": "A 5.1 V Zener with a resistor is fed 9 V. The Zener holds…",
+    "options": [
+     "About 5.1 V",
+     "9 V",
+     "3.9 V"
+    ],
+    "answer": 0,
+    "explain": "The resistor drops the extra 3.9 V."
+   }
+  ]
+ },
+ "rectifier": {
+  "title": "Bridge rectifier: AC to DC",
+  "question": "How do four diodes turn AC into DC?",
+  "objectives": [
+   "Trace both halves of the AC wave",
+   "Explain why the output still ripples"
+  ],
+  "quiz": [
+   {
+    "q": "How many diodes conduct at any moment in a bridge rectifier?",
+    "options": [
+     "Two",
+     "One",
+     "Four"
+    ],
+    "answer": 0,
+    "explain": "One pair conducts on each half of the wave."
+   }
+  ]
+ },
+ "led-series": {
+  "title": "LEDs in series",
+  "question": "How do you power several LEDs in a chain?",
+  "objectives": [
+   "Add forward voltages",
+   "Check the supply is high enough"
+  ],
+  "quiz": [
+   {
+    "q": "Three red LEDs (2 V each) in series need at least…",
+    "options": [
+     "More than 6 V",
+     "2 V",
+     "3 V"
+    ],
+    "answer": 0,
+    "explain": "Forward voltages add, and the resistor needs some voltage too."
+   }
+  ]
+ },
+ "rgb": {
+  "title": "RGB LEDs: mixing colours",
+  "question": "How does an RGB LED make different colours?",
+  "objectives": [
+   "Mix red, green and blue",
+   "Wire a common-cathode RGB LED"
+  ],
+  "quiz": [
+   {
+    "q": "Red and green at full brightness look…",
+    "options": [
+     "Yellow",
+     "Purple",
+     "White"
+    ],
+    "answer": 0,
+    "explain": "Additive mixing: red + green = yellow."
+   }
+  ]
+ },
+ "led-resistor-picker": {
+  "title": "LED resistor calculator",
+  "question": "Which resistor does an LED need?",
+  "objectives": [
+   "Use R = (Vs − Vf) ÷ I",
+   "Round to a standard value"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "A 5 V supply, a 2 V red LED, 15 mA wanted. What resistor in ohms?",
+    "options": [],
+    "answer": 0,
+    "value": 200,
+    "tolerance": 5,
+    "unit": "Ω",
+    "explain": "(5 − 2) ÷ 0.015 = 200 Ω; use the next standard value up, 220 Ω."
+   }
+  ]
+ },
+ "cap-tank": {
+  "title": "What a capacitor does",
+  "question": "What is a capacitor and how does it store charge?",
+  "objectives": [
+   "Compare a capacitor to a water tank",
+   "Say what farads measure"
+  ],
+  "quiz": [
+   {
+    "q": "A capacitor stores…",
+    "options": [
+     "Charge, as an electric field between two plates",
+     "Current, like a battery",
+     "Heat"
+    ],
+    "answer": 0,
+    "explain": "The two plates hold opposite charges separated by an insulator."
+   }
+  ]
+ },
+ "cap-charge": {
+  "title": "Capacitor charging and the RC time constant",
+  "question": "How long does a capacitor take to charge?",
+  "objectives": [
+   "Calculate τ = R × C",
+   "Know that about 5τ is fully charged"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "What is the time constant of 10 kΩ and 100 µF, in seconds?",
+    "options": [],
+    "answer": 0,
+    "value": 1,
+    "tolerance": 0.01,
+    "unit": "s",
+    "explain": "τ = R × C = 10,000 × 0.0001 = 1 s."
+   }
+  ]
+ },
+ "cap-fade": {
+  "title": "Capacitor powering an LED",
+  "question": "Can a capacitor keep an LED on after the battery is removed?",
+  "objectives": [
+   "Explain how stored charge discharges",
+   "Relate fade time to capacitance"
+  ],
+  "quiz": [
+   {
+    "q": "A bigger capacitor makes the fade…",
+    "options": [
+     "Last longer",
+     "Shorter",
+     "Brighter but the same length"
+    ],
+    "answer": 0,
+    "explain": "More capacitance stores more charge."
+   }
+  ]
+ },
+ "cap-flash": {
+  "title": "Current flows only while a capacitor charges",
+  "question": "Why does current through a capacitor stop?",
+  "objectives": [
+   "Explain charging current",
+   "Predict a brief flash"
+  ],
+  "quiz": [
+   {
+    "q": "Once a capacitor in a DC circuit is fully charged, the current is…",
+    "options": [
+     "Zero",
+     "At its maximum",
+     "Constant"
+    ],
+    "answer": 0,
+    "explain": "A charged capacitor blocks steady DC."
+   }
+  ]
+ },
+ "cap-pair": {
+  "title": "Capacitors in series and parallel",
+  "question": "How do capacitors combine?",
+  "objectives": [
+   "Add capacitors in parallel",
+   "Use the product-over-sum rule in series"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "Two 10 µF capacitors in parallel give how many µF?",
+    "options": [],
+    "answer": 0,
+    "value": 20,
+    "tolerance": 0,
+    "unit": "µF",
+    "explain": "Parallel capacitors add, the opposite of resistors."
+   }
+  ]
+ },
+ "cap-smooth": {
+  "title": "Smoothing capacitor",
+  "question": "How does a capacitor smooth a rectified supply?",
+  "objectives": [
+   "Explain filling the gaps between peaks",
+   "Relate ripple to capacitance and load"
+  ],
+  "quiz": [
+   {
+    "q": "A bigger smoothing capacitor gives…",
+    "options": [
+     "Less ripple",
+     "More ripple",
+     "A higher peak voltage"
+    ],
+    "answer": 0,
+    "explain": "It stores more charge to cover the gaps."
+   }
+  ]
+ },
+ "cap-delay": {
+  "title": "Capacitor timed delay",
+  "question": "How can a capacitor delay switching something on?",
+  "objectives": [
+   "Use an RC charge to reach a transistor's turn-on voltage",
+   "Change the delay with R or C"
+  ],
+  "quiz": [
+   {
+    "q": "To make the delay longer, you can…",
+    "options": [
+     "Use a larger resistor or capacitor",
+     "Use a smaller capacitor",
+     "Use a higher supply voltage only"
+    ],
+    "answer": 0,
+    "explain": "A larger R × C charges more slowly."
+   }
+  ]
+ },
+ "cap-code": {
+  "title": "Reading capacitor codes",
+  "question": "How do you read the three-digit code on a capacitor?",
+  "objectives": [
+   "Read two digits and a multiplier in picofarads",
+   "Convert to nF and µF"
+  ],
+  "quiz": [
+   {
+    "q": "What is a capacitor marked 104?",
+    "options": [
+     "100 nF",
+     "104 pF",
+     "10 µF"
+    ],
+    "answer": 0,
+    "explain": "10 followed by 4 zeros = 100,000 pF = 100 nF."
+   }
+  ]
+ },
+ "flasher": {
+  "title": "Two-transistor LED flasher (astable multivibrator)",
+  "question": "How do two transistors and two capacitors make LEDs flash in turn?",
+  "objectives": [
+   "Trace how each capacitor switches the other transistor",
+   "Change the flash speed"
+  ],
+  "quiz": [
+   {
+    "q": "To make the flasher slower, you…",
+    "options": [
+     "Use bigger capacitors",
+     "Use smaller resistors",
+     "Swap the LEDs"
+    ],
+    "answer": 0,
+    "explain": "Bigger capacitors take longer to charge."
+   }
+  ]
+ },
+ "push-button": {
+  "title": "Push button switch",
+  "question": "How does a push button control an LED?",
+  "objectives": [
+   "Wire a button in series",
+   "Explain momentary switches"
+  ],
+  "quiz": [
+   {
+    "q": "A push button is called momentary because…",
+    "options": [
+     "It only closes while pressed",
+     "It stays on until pressed again",
+     "It switches very fast"
+    ],
+    "answer": 0,
+    "explain": "A spring returns it as soon as you let go."
+   }
+  ]
+ },
+ "slide-switch": {
+  "title": "Slide switch",
+  "question": "How is a slide switch different from a push button?",
+  "objectives": [
+   "Explain latching switches",
+   "Wire a slide switch to an LED"
+  ],
+  "quiz": [
+   {
+    "q": "A latching switch…",
+    "options": [
+     "Stays where you leave it",
+     "Springs back when released",
+     "Needs power to hold its position"
+    ],
+    "answer": 0,
+    "explain": "You have to move it again to change it."
+   }
+  ]
+ },
+ "and-or": {
+  "title": "AND and OR with switches",
+  "question": "How do switches in series and parallel make AND and OR logic?",
+  "objectives": [
+   "Build AND with series switches",
+   "Build OR with parallel switches"
+  ],
+  "quiz": [
+   {
+    "q": "Two switches in series light the lamp when…",
+    "options": [
+     "Both are closed",
+     "Either is closed",
+     "Neither is closed"
+    ],
+    "answer": 0,
+    "explain": "Series needs both: that is AND."
+   }
+  ]
+ },
+ "two-way": {
+  "title": "Two-way light switch",
+  "question": "How do two switches control one light from two places?",
+  "objectives": [
+   "Wire two changeover switches",
+   "Trace each combination"
+  ],
+  "quiz": [
+   {
+    "q": "Flipping either switch in a two-way circuit…",
+    "options": [
+     "Toggles the lamp",
+     "Always turns it off",
+     "Does nothing unless both move"
+    ],
+    "answer": 0,
+    "explain": "Each switch changes which wire completes the loop."
+   }
+  ]
+ },
+ "transistor-control": {
+  "title": "How a transistor controls current",
+  "question": "How does a small current control a big one in a transistor?",
+  "objectives": [
+   "Name base, collector and emitter",
+   "Explain amplification"
+  ],
+  "quiz": [
+   {
+    "q": "In an NPN transistor, which current controls the collector current?",
+    "options": [
+     "The base current",
+     "The emitter current",
+     "The supply voltage"
+    ],
+    "answer": 0,
+    "explain": "A small base current lets a larger collector current flow."
+   }
+  ]
+ },
+ "transistor-switch": {
+  "title": "Transistor as a switch",
+  "question": "How do you use a transistor to switch a motor or lamp?",
+  "objectives": [
+   "Drive the base through a resistor",
+   "Put the load on the collector side"
+  ],
+  "quiz": [
+   {
+    "q": "Why does the base need a resistor?",
+    "options": [
+     "To limit base current",
+     "To raise the voltage",
+     "To make it slower"
+    ],
+    "answer": 0,
+    "explain": "The base–emitter junction behaves like a diode and would draw too much current."
+   }
+  ]
+ },
+ "transistor-gain": {
+  "title": "Transistor current gain (β)",
+  "question": "How much does a transistor amplify current?",
+  "objectives": [
+   "Use Ic = β × Ib",
+   "Know when gain stops applying"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "Base current 0.2 mA, β = 100. What is the collector current in mA?",
+    "options": [],
+    "answer": 0,
+    "value": 20,
+    "tolerance": 0.5,
+    "unit": "mA",
+    "explain": "Ic = β × Ib = 100 × 0.2 = 20 mA, as long as the transistor is not saturated."
+   }
+  ]
+ },
+ "npn-pnp": {
+  "title": "NPN vs PNP transistors",
+  "question": "What is the difference between NPN and PNP transistors?",
+  "objectives": [
+   "Switch NPN with a high base and PNP with a low base",
+   "Place each on the right side of the load"
+  ],
+  "quiz": [
+   {
+    "q": "An NPN low-side switch turns on when the base is…",
+    "options": [
+     "Pulled high",
+     "Pulled low",
+     "Left floating"
+    ],
+    "answer": 0,
+    "explain": "Base current flows into an NPN when the base is about 0.7 V above the emitter."
+   }
+  ]
+ },
+ "darlington": {
+  "title": "Darlington pair touch switch",
+  "question": "How can a fingertip switch on an LED?",
+  "objectives": [
+   "Chain two transistors for very high gain",
+   "Explain why skin current is enough"
+  ],
+  "quiz": [
+   {
+    "q": "The gain of a Darlington pair is about…",
+    "options": [
+     "β₁ × β₂",
+     "β₁ + β₂",
+     "The same as one transistor"
+    ],
+    "answer": 0,
+    "explain": "The first transistor's output current feeds the second's base."
+   }
+  ]
+ },
+ "transistor-not": {
+  "title": "Transistor NOT gate (inverter)",
+  "question": "How does a transistor invert a signal?",
+  "objectives": [
+   "Wire an inverter",
+   "Read high and low at the collector"
+  ],
+  "quiz": [
+   {
+    "q": "In a transistor inverter, a high input gives…",
+    "options": [
+     "A low output",
+     "A high output",
+     "No change"
+    ],
+    "answer": 0,
+    "explain": "The transistor turns on and pulls the collector low."
+   }
+  ]
+ },
+ "ldr-meter": {
+  "title": "Light sensor with an LDR",
+  "question": "How does a light-dependent resistor sense light?",
+  "objectives": [
+   "Explain how an LDR's resistance changes",
+   "Turn it into a voltage with a divider"
+  ],
+  "quiz": [
+   {
+    "q": "When light gets brighter, an LDR's resistance…",
+    "options": [
+     "Falls",
+     "Rises",
+     "Stays the same"
+    ],
+    "answer": 0,
+    "explain": "More light frees more charge carriers."
+   }
+  ]
+ },
+ "night-light": {
+  "title": "Automatic night light",
+  "question": "How do you build a light that turns on in the dark?",
+  "objectives": [
+   "Use an LDR divider to drive a transistor",
+   "Trace what changes at dusk"
+  ],
+  "quiz": [
+   {
+    "q": "In the night light, darkness makes the LDR's resistance…",
+    "options": [
+     "Rise, raising the base voltage",
+     "Fall, raising the base voltage",
+     "Fall, lowering the base voltage"
+    ],
+    "answer": 0,
+    "explain": "The LDR is the bottom of the divider, so its higher resistance in the dark raises the midpoint past 0.7 V."
+   }
+  ]
+ },
+ "thermistor": {
+  "title": "Temperature sensor with a thermistor",
+  "question": "How does a thermistor measure temperature?",
+  "objectives": [
+   "Explain NTC behaviour",
+   "Read temperature through a divider"
+  ],
+  "quiz": [
+   {
+    "q": "An NTC thermistor's resistance as it warms up…",
+    "options": [
+     "Falls",
+     "Rises",
+     "Stays fixed"
+    ],
+    "answer": 0,
+    "explain": "NTC means negative temperature coefficient."
+   }
+  ]
+ },
+ "reed": {
+  "title": "Reed switch",
+  "question": "How does a magnet close a reed switch?",
+  "objectives": [
+   "Explain the reeds inside the glass",
+   "Name uses such as door alarms"
+  ],
+  "quiz": [
+   {
+    "q": "A reed switch closes when…",
+    "options": [
+     "A magnet comes near",
+     "It is pressed",
+     "Light hits it"
+    ],
+    "answer": 0,
+    "explain": "The magnetic field pulls the two reeds together."
+   }
+  ]
+ },
+ "heat-alarm": {
+  "title": "Heat alarm with a thermistor",
+  "question": "How do you make a buzzer sound when it gets hot?",
+  "objectives": [
+   "Place the thermistor in a divider driving a transistor",
+   "Trace what happens as it warms"
+  ],
+  "quiz": [
+   {
+    "q": "In this alarm, warming lowers the thermistor's resistance, so the base voltage…",
+    "options": [
+     "Rises and the buzzer sounds",
+     "Falls and the buzzer sounds",
+     "Does not change"
+    ],
+    "answer": 0,
+    "explain": "With the thermistor at the top of the divider, falling resistance raises the midpoint."
+   }
+  ]
+ },
+ "night-set": {
+  "title": "Adjustable night light",
+  "question": "How do you set how dark it must get before a light comes on?",
+  "objectives": [
+   "Use a potentiometer in the divider",
+   "Tune the switching point"
+  ],
+  "quiz": [
+   {
+    "q": "The potentiometer in the adjustable night light changes…",
+    "options": [
+     "The light level at which it switches",
+     "The LED's colour",
+     "The battery voltage"
+    ],
+    "answer": 0,
+    "explain": "It moves the divider's balance point."
+   }
+  ]
+ },
+ "hall": {
+  "title": "Hall-effect sensor",
+  "question": "How does a Hall-effect sensor detect a magnet?",
+  "objectives": [
+   "Explain sensing a field with no moving parts",
+   "Name uses such as wheel speed"
+  ],
+  "quiz": [
+   {
+    "q": "A Hall sensor reacts to…",
+    "options": [
+     "Magnetic fields",
+     "Light",
+     "Sound"
+    ],
+    "answer": 0,
+    "explain": "The field pushes moving charges sideways and creates a small voltage."
+   }
+  ]
+ },
+ "opamp-compare": {
+  "title": "Op-amp as a comparator",
+  "question": "What does an op-amp do with no feedback?",
+  "objectives": [
+   "Compare two inputs",
+   "Predict the output"
+  ],
+  "quiz": [
+   {
+    "q": "With no feedback, + input at 3 V and − input at 2 V, the output goes…",
+    "options": [
+     "High",
+     "Low",
+     "To 1 V"
+    ],
+    "answer": 0,
+    "explain": "The huge gain amplifies the 1 V difference until the output hits its upper limit."
+   }
+  ]
+ },
+ "follower": {
+  "title": "Voltage follower (buffer)",
+  "question": "What is a voltage follower for?",
+  "objectives": [
+   "Wire output to the − input",
+   "Explain buffering a weak signal"
+  ],
+  "quiz": [
+   {
+    "q": "A voltage follower's gain is…",
+    "options": [
+     "1",
+     "0",
+     "Very large"
+    ],
+    "answer": 0,
+    "explain": "The output copies the input but can supply much more current."
+   }
+  ]
+ },
+ "amplifier": {
+  "title": "Non-inverting amplifier",
+  "question": "How do two resistors set an op-amp's gain?",
+  "objectives": [
+   "Use gain = 1 + Rf ÷ Rg",
+   "Pick resistors for a gain"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "A non-inverting amplifier has Rf = 9 kΩ and Rg = 1 kΩ. What is the gain?",
+    "options": [],
+    "answer": 0,
+    "value": 10,
+    "tolerance": 0,
+    "unit": "×",
+    "explain": "Gain = 1 + 9 ÷ 1 = 10."
+   }
+  ]
+ },
+ "comparator": {
+  "title": "Comparator night light",
+  "question": "How does an op-amp switch a light at a set brightness?",
+  "objectives": [
+   "Feed an LDR divider and a set point into the inputs",
+   "Adjust the set point with a pot"
+  ],
+  "quiz": [
+   {
+    "q": "Turning the set-point pot changes…",
+    "options": [
+     "The light level that flips the output",
+     "The op-amp's supply",
+     "The LED's current"
+    ],
+    "answer": 0,
+    "explain": "The output flips when the sensor voltage crosses the set point."
+   }
+  ]
+ },
+ "schmitt": {
+  "title": "Schmitt trigger (hysteresis)",
+  "question": "How does a Schmitt trigger stop flickering?",
+  "objectives": [
+   "Explain two thresholds",
+   "Relate the gap to noise"
+  ],
+  "quiz": [
+   {
+    "q": "A Schmitt trigger uses…",
+    "options": [
+     "Two thresholds, one for rising and one for falling",
+     "One threshold",
+     "No threshold"
+    ],
+    "answer": 0,
+    "explain": "The gap between them ignores small wobbles."
+   }
+  ]
+ },
+ "monostable": {
+  "title": "555 timer one-shot (monostable)",
+  "question": "How does a 555 make a single timed pulse?",
+  "objectives": [
+   "Trigger a pulse",
+   "Calculate t = 1.1 × R × C"
+  ],
+  "quiz": [
+   {
+    "kind": "number",
+    "q": "A 555 monostable has R = 100 kΩ and C = 10 µF. How long is the pulse, in seconds?",
+    "options": [],
+    "answer": 0,
+    "value": 1.1,
+    "tolerance": 0.02,
+    "unit": "s",
+    "explain": "t = 1.1 × 100,000 × 0.00001 = 1.1 s."
+   }
+  ]
+ },
+ "astable": {
+  "title": "555 timer flasher (astable)",
+  "question": "How does a 555 keep flashing on its own?",
+  "objectives": [
+   "Explain how it retriggers itself",
+   "Relate duty cycle to the two resistors"
+  ],
+  "quiz": [
+   {
+    "q": "In a basic 555 astable, the output is high…",
+    "options": [
+     "Longer than it is low",
+     "Exactly half the time",
+     "Shorter than it is off"
+    ],
+    "answer": 0,
+    "explain": "Charging runs through R1 + R2 but discharging only through R2."
+   }
+  ]
+ },
+ "tone": {
+  "title": "555 tone generator",
+  "question": "How does a 555 make a sound?",
+  "objectives": [
+   "Oscillate in the audible range",
+   "Change pitch with R and C"
+  ],
+  "quiz": [
+   {
+    "q": "Smaller capacitors make the tone…",
+    "options": [
+     "Higher pitched",
+     "Lower pitched",
+     "Louder"
+    ],
+    "answer": 0,
+    "explain": "Smaller C charges faster, so it oscillates more often."
+   }
+  ]
+ },
+ "pwm": {
+  "title": "PWM LED dimmer with a 555",
+  "question": "How does pulse-width modulation dim an LED?",
+  "objectives": [
+   "Explain duty cycle",
+   "Adjust it with a pot"
+  ],
+  "quiz": [
+   {
+    "q": "A 25% duty cycle means the LED is on…",
+    "options": [
+     "A quarter of each cycle",
+     "At a quarter of the voltage",
+     "For 25 seconds"
+    ],
+    "answer": 0,
+    "explain": "The switching is too fast to see, so it looks a quarter as bright."
+   }
+  ]
+ },
+ "gates": {
+  "title": "Logic gates: AND, OR, NOT",
+  "question": "What do the basic logic gates do?",
+  "objectives": [
+   "Read AND, OR and NOT truth tables",
+   "Combine gates"
+  ],
+  "quiz": [
+   {
+    "q": "An OR gate's output is 0 only when…",
+    "options": [
+     "Both inputs are 0",
+     "Both inputs are 1",
+     "One input is 1"
+    ],
+    "answer": 0,
+    "explain": "Any 1 input makes OR output 1."
+   }
+  ]
+ },
+ "nand": {
+  "title": "NAND is a universal gate",
+  "question": "Why can NAND gates build every other gate?",
+  "objectives": [
+   "Make NOT from NAND",
+   "Make AND and OR from NAND"
+  ],
+  "quiz": [
+   {
+    "q": "How do you make NOT from a NAND gate?",
+    "options": [
+     "Join both inputs together",
+     "Leave one input unconnected",
+     "Use two NAND gates in series"
+    ],
+    "answer": 0,
+    "explain": "NAND of A and A is NOT A."
+   }
+  ]
+ },
+ "logic-levels": {
+  "title": "Logic levels: what counts as 1 and 0",
+  "question": "What voltage counts as a 1 or a 0?",
+  "objectives": [
+   "Know high and low thresholds",
+   "Explain the undefined zone"
+  ],
+  "quiz": [
+   {
+    "q": "A 3.3 V logic input at 1.6 V reads as…",
+    "options": [
+     "Undefined: it could be either",
+     "Definitely 1",
+     "Definitely 0"
+    ],
+    "answer": 0,
+    "explain": "It sits between the low and high thresholds."
+   }
+  ]
+ },
+ "latch": {
+  "title": "SR latch: memory from gates",
+  "question": "How do two gates remember one bit?",
+  "objectives": [
+   "Cross-couple two gates",
+   "Set and reset the latch"
+  ],
+  "quiz": [
+   {
+    "q": "After you release the Set button, an SR latch…",
+    "options": [
+     "Keeps its output high",
+     "Goes low again",
+     "Oscillates"
+    ],
+    "answer": 0,
+    "explain": "Each gate's output holds the other in place."
+   }
+  ]
+ },
+ "counter": {
+  "title": "Binary counter",
+  "question": "How does a binary counter count clock pulses?",
+  "objectives": [
+   "Read binary on the LEDs",
+   "Explain how each bit toggles"
+  ],
+  "quiz": [
+   {
+    "q": "A 4-bit counter shows 1011. What decimal number is that?",
+    "options": [
+     "11",
+     "13",
+     "1,011"
+    ],
+    "answer": 0,
+    "explain": "8 + 0 + 2 + 1 = 11."
+   }
+  ]
+ },
+ "display": {
+  "title": "7-segment display",
+  "question": "How does a 7-segment display show numbers?",
+  "objectives": [
+   "Name the segments a to g",
+   "Light the right segments for a digit"
+  ],
+  "quiz": [
+   {
+    "q": "How many segments light to show 8?",
+    "options": [
+     "7",
+     "6",
+     "8"
+    ],
+    "answer": 0,
+    "explain": "An 8 uses every segment."
+   }
+  ]
+ }
+}

@@ -29,7 +29,7 @@ const tc = (t?: Tone) => (t && t !== 'idle' ? tones[t] : null);
 function Body({ p, L, u }: { p: TwoPart; L: number; u: number }) {
   const t = tc(p.tone);
   const stroke = t ? t.edge : ink.text;
-  const fill = t ? t.bg : '#ffffff';
+  const fill = t ? t.bg : ink.card;
   const sw = 1.8;
   const lead = (x1: number, x2: number) => <Line x1={x1} y1={0} x2={x2} y2={0} stroke={stroke} strokeWidth={sw} />;
   const m = L / 2;
@@ -203,7 +203,7 @@ function Transistor({ p, u, X, Y }: { p: Extract<Part, { kind: 'npn' | 'pnp' }>;
   const tip = [hx + dx * 4 * dir, hy + dy * 4 * dir];
   return (
     <G>
-      <Circle cx={cx} cy={cy} r={r} fill={t ? t.bg : '#fff'} stroke={stroke} strokeWidth={1.6} />
+      <Circle cx={cx} cy={cy} r={r} fill={t ? t.bg : ink.card} stroke={stroke} strokeWidth={1.6} />
       <Line x1={cx - u} y1={cy} x2={bx} y2={cy} stroke={stroke} strokeWidth={1.8} />
       <Line x1={bx} y1={cy - u * 0.3} x2={bx} y2={cy + u * 0.3} stroke={stroke} strokeWidth={2.6} />
       <Path d={`M${bx} ${cy - u * 0.12} L${ex} ${cy - u * 0.45} L${ex} ${cy - u}`} stroke={stroke} strokeWidth={1.8} fill="none" />
@@ -343,7 +343,7 @@ export function CircuitView({ p, width, tappable, onTap }: { p: CircuitPanel; wi
               const outOn = isGate && q.out === 1;
               return (
                 <G key={q.id}>
-                  <Rect x={x} y={y} width={S(w)} height={Y(h)} rx={isGate ? u * 0.3 : 6} fill={t ? t.bg : '#fff'} stroke={t ? t.edge : ink.text} strokeWidth={1.8} />
+                  <Rect x={x} y={y} width={S(w)} height={Y(h)} rx={isGate ? u * 0.3 : 6} fill={t ? t.bg : ink.card} stroke={t ? t.edge : ink.text} strokeWidth={1.8} />
                   <SvgText x={x + S(w) * (!isGate && q.pins?.length && q.pins.every((pp) => pp.side === 'r') ? 0.3 : !isGate && q.pins?.length && q.pins.every((pp) => pp.side === 'l') ? 0.7 : 0.5)} y={y + Y(h) / 2 + u * 0.1} fontSize={u * 0.3} fontFamily={font.monoMedium} fill={t ? t.text : ink.text} textAnchor="middle">
                     {label}
                   </SvgText>
@@ -356,7 +356,7 @@ export function CircuitView({ p, width, tappable, onTap }: { p: CircuitPanel; wi
                       const tx = pin.side === 'l' ? px + 5 : pin.side === 'r' ? px - 5 : px;
                       const ty = pin.side === 't' ? py + 13 : pin.side === 'b' ? py - 5 : py + 4;
                       return (
-                        <SvgText key={i} x={tx} y={ty} fontSize={9} fontFamily={font.mono} fill={ink.muted} textAnchor={anchor}>
+                        <SvgText key={i} x={tx} y={ty} fontSize={11} fontFamily={font.mono} fill={ink.muted} textAnchor={anchor}>
                           {pin.name}
                         </SvgText>
                       );

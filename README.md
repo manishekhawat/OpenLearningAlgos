@@ -1,41 +1,59 @@
-# Open Learning Courses
+# Stepwise Lab
 
-Five modules in one Expo (React Native) app. Every lesson is an animated diagram you step through, with a plain-language explanation and the code or maths behind it. Many electronics and maker lessons also have a circuit you can switch on and change.
+**Learn how things work, one step at a time.** Free, visual lessons in electronics, Arduino and Raspberry Pi, robotics, algorithms, networking and system design. Every lesson is a diagram you step through, with a plain explanation, a quiz, and often a live circuit simulator or a 3D model you can build on a breadboard.
+
+No account, no ads, no tracking. Android app and website from one Expo (React Native) codebase.
 
 | Course | Chapters | Lessons |
 | --- | --- | --- |
-| Algorithms | 14 | 86 |
-| System design | 9 | 40 |
 | Electronics (with a components library) | 10 | 69 |
 | Arduino and Raspberry Pi | 8 | 36 |
-| Robotics (written as a content pack) | 1 | 3 |
+| Robotics | 1 | 3 |
+| Algorithms | 14 | 86 |
+| Networking | 5 | 24 |
+| System design | 9 | 40 |
 
-Arduino and Raspberry Pi covers: getting started (microcontroller or computer, board tours, power safety), Arduino basics, analog input and PWM, motors and sound, I²C/SPI/UART modules, Raspberry Pi basics with Python and gpiozero, Pi projects (PWM, I²C, a Flask dashboard, Pi 4 vs Pi 5), and using a Pi and an Arduino together on a Wi-Fi rover.
+Each lesson has a question it answers, what you will be able to do after it, a quiz (some ask for a number you work out), links to lessons worth reading first, and related lessons in other courses. 53 electronics and maker circuits are laid out on a 3D breadboard automatically, with build-it-yourself steps.
 
-### 3D workbench
+## Get it
 
-32 models you can turn, zoom and explore with numbered labels: Arduino Uno, Raspberry Pi 4 and 5, a 400-point breadboard, batteries, a multimeter, 22 components, and two wired circuits (Blink on an Uno, a button and LED on a Pi 5) you can switch on. Lessons that use these parts get a 3D tab. The models are drawn by a small engine in `src/three/` (convex solids, back-face culling and a painter's sort, rendered with react-native-svg), so there are no native 3D dependencies.
+- **Android:** [Releases › latest](https://github.com/manishekhawat/OpenLearningAlgos/releases/latest) › `StepwiseLab-N.apk`. Open it on your phone to install. The `.aab` file is for the Play Store.
+- **Web:** <https://manishekhawat.github.io/OpenLearningAlgos/> (needs GitHub Pages turned on, see below).
 
-## Download the APK
-
-Every push to `main` builds an Android APK with GitHub Actions and attaches it to a release:
-**Releases › latest › OpenLearningCourses-N.apk**. Open it on your Android phone to install.
-
-## Run it locally
+## Develop
 
 ```bash
 npm install
-npx expo start
+npx expo start          # app
+npm run typecheck
+npm test                # solver, content signatures, lessons, 3D render budget
+npm run content         # rebuild and validate content/ after editing lessons
 ```
 
-## Content packs
+## How lessons are published
 
-Lessons are data. `content/index.json` and `content/modules/*.json` are fetched by the app at launch, so pushing new or changed packs updates every phone without a new APK. The app also bundles a copy for offline use.
+Lessons are data. `npm run content` exports the TypeScript courses in `src/courses`, merges `content-src/` (quizzes, per-lesson questions and titles in `content-src/lessons/`, links and learning paths in `content-src/links.json`), validates everything, and writes:
 
-- `content-src/additions/` adds lessons to a module, `content-src/modules/` adds whole modules, `content-src/quizzes/` holds quizzes and exercises.
-- `npx tsx scripts/build-content.ts` exports the TypeScript courses, merges the JSON, validates everything and writes `content/`.
-- `npx tsx scripts/spice-check.ts content-src` checks every live circuit simulation against ngspice.
+- `content/` – the lesson packs. The index is signed with an Ed25519 key and names the SHA-512 hash of each pack, so phones only accept lessons from the publisher. The private key lives outside the repo (`~/.stepwise/content-signing.pem` or the `CONTENT_SIGNING_KEY` secret).
+- `public/` – `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt` for search engines and AI assistants, and social card images.
 
-Each lesson can show a 2D diagram and a 3D model (switch at the top), a camera view that places the model on your desk, a lab, and a quiz. See [docs/architecture.md](docs/architecture.md) for the design and its decisions.
+On every push to `main`, CI checks the content, builds the app, pushes `content/` to the `content-live` branch (phones download new lessons from there without an app update), and publishes the website. Tagging `v*` makes a named release.
 
-Design pass follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0). Architecture notes follow the architecture-designer skill (Jeffallan/claude-skills, MIT); the diagram was built with code-to-diagram (AIPris, MIT); simulations are cross-checked following circuit-sim (punkfab/circuit-skills).
+## Release setup (one time)
+
+Repository secrets used by `.github/workflows/ci.yml`:
+
+| Secret | What |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore, base64-encoded |
+| `ANDROID_KEYSTORE_PASSWORD` | Its password (also the key password) |
+| `ANDROID_KEY_ALIAS` | `stepwise-upload` |
+| `CONTENT_SIGNING_KEY` | Optional: the lesson signing key (PEM), so CI can sign lesson changes |
+
+Without the keystore secrets, builds are signed with a debug key: fine to sideload, not accepted by the Play Store. For the website, set **Settings › Pages › Source** to **GitHub Actions**. Store listing copy and assets are in [docs/play-store.md](docs/play-store.md) and `store/`.
+
+See [docs/architecture.md](docs/architecture.md) for the design and its decisions.
+
+## Licences
+
+Code: [MIT](LICENSE). Lesson text and diagrams: [CC BY 4.0](content/LICENSE.md), credit "Stepwise Lab" with a link. Credits and trademark notes: [CREDITS.md](CREDITS.md).

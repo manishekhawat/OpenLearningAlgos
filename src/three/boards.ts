@@ -47,8 +47,8 @@ export function uno(b: Builder, o: { on?: boolean; l13?: boolean; callouts?: boo
   ringHole(b, 15.3, 50.7, z);
   ringHole(b, 66, 7.6, z);
   ringHole(b, 66, 35.5, z);
-  b.print('UNO', 47, 27.5, z, 8, '#f6f6f2', { bold: true });
-  b.print('ARDUINO', 47, 37.8, z, 3.4, '#f6f6f2', { bold: true });
+  // Generic markings only: the real board's logo and name are trademarks.
+  b.print('R3', 47, 30, z, 7, '#f6f6f2', { bold: true });
   b.print('DIGITAL (PWM ~)', 46, 44.4, z, 1.9, '#f6f6f2');
   b.print('ANALOG IN', 57.6, 6.6, z, 1.9, '#f6f6f2');
   b.print('POWER', 37, 6.6, z, 1.9, '#f6f6f2');
@@ -157,11 +157,9 @@ export function pi(b: Builder, ver: 4 | 5, o: { callouts?: boolean } = {}): PiPi
   b.group(1, undefined, `pi${ver}-print`);
   for (const [x, y] of [[3.5, 3.5], [61.5, 3.5], [3.5, 52.5], [61.5, 52.5]]) ringHole(b, x, y, z);
   if (ver === 5) {
-    b.print('Raspberry Pi 5', 30, 41.5, z, 3.6, '#f4f4ef', { bold: true });
-    b.print('© Raspberry Pi Ltd 2023', 30, 37.8, z, 1.4, '#f4f4ef');
+    b.print('Pi 5', 30, 41, z, 3.6, '#f4f4ef', { bold: true });
   } else {
-    b.print('Raspberry Pi 4 Model B', 30, 41.5, z, 2.8, '#f4f4ef', { bold: true });
-    b.print('© Raspberry Pi 2018', 30, 38, z, 1.4, '#f4f4ef');
+    b.print('Pi 4', 30, 41, z, 3.6, '#f4f4ef', { bold: true });
   }
   b.print('1', 6.2, 51.3, z, 1.1, '#f4f4ef');
   b.print('GPIO', 32, 47.4, z, 1.5, '#f4f4ef');

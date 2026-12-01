@@ -1,0 +1,433 @@
+# Stepwise Lab
+
+> Free, interactive lessons that show how things work one step at a time: electronics, Arduino and Raspberry Pi, robotics, algorithms, networking and system design. Every lesson has a step-through diagram, and many have a live circuit simulator, a 3D model or a quiz.
+
+Lesson text is licensed CC BY 4.0 (credit "Stepwise Lab" with a link). Code is MIT. No account, ads or tracking.
+
+## Algorithms
+
+Arrays, sorting, trees, graphs and dynamic programming, each as a diagram you step through.
+
+### Foundations
+
+- [What an algorithm is](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/what-is-an-algorithm): What exactly is an algorithm? A precise list of steps that turns an input into an answer.
+- [Big O notation: counting steps](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/big-o): What does Big O notation measure? Describe how work grows as the input grows, not how long it takes on one machine.
+- [Constant time vs linear time](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/constant-vs-linear): What is the difference between O(1) and O(n)? Jumping straight to a position costs one step; searching for a value can cost n.
+- [Quadratic time: O(n²)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/quadratic-time): Why do nested loops often take O(n²) time? Comparing every item with every other item grows with the square of n.
+- [Logarithmic time: O(log n)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/logarithmic-time): Why is halving the problem each step so fast? Throwing away half the work each step needs only log n steps.
+- [Space complexity](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/space-complexity): How much extra memory does an algorithm need? Extra memory counts too, and in-place algorithms need almost none.
+
+### Two pointers
+
+- [Two pointers: find a pair with a target sum](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/pair-sum): How do you find two numbers in a sorted list that add up to a target? In a sorted list, squeeze in from both ends to find two numbers that add up.
+- [Reverse an array in place](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/reverse-in-place): How do you reverse an array without a second array? Swap the ends and walk inwards until the pointers meet.
+- [Check if a word is a palindrome](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/palindrome): How do you check whether a word reads the same backwards? Compare characters from both ends; one mismatch settles it.
+- [Merge two sorted lists](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/merge-sorted): How do you merge two sorted lists into one sorted list? Take the smaller front item each time and the result comes out sorted.
+- [Move zeros to the end of an array](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/move-zeros): How do you push all zeros to the end while keeping the order of the rest? A slow writer and a fast reader keep order while pushing zeros back.
+- [Container with most water](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/container-water): Which two walls hold the most water? Move the shorter wall inward, because it is the one limiting the area.
+- [Three sum: three numbers that add to zero](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/three-sum): How do you find all triples that sum to zero? Fix one number, then run the pair-sum squeeze on the rest.
+
+### Sliding window
+
+- [Sliding window of fixed size](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/fixed-window): How do you find the sum of every k-item window quickly? Slide a frame of k items and update its sum with one add and one subtract.
+- [Longest substring without repeating characters](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/longest-unique): How long is the longest run with no repeated letters? Grow on the right, shrink from the left whenever a letter repeats.
+- [Shortest subarray reaching a target sum](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/min-subarray): What is the shortest run of numbers whose sum reaches a target? Expand until the sum is big enough, then shrink while it still is.
+- [Longest run of ones with k flips](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/max-ones): How long a run of ones can you make by flipping at most k zeros? Let the window hold at most k zeros and slide past the rest.
+- [Sliding window maximum](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/window-maximum): How do you get the maximum of every window in O(n)? A deque of candidates keeps the current maximum at its front.
+
+### Binary search
+
+- [Binary search](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/classic-binary-search): How does binary search find a value in a sorted list? Check the middle, keep the half that can still hold the target.
+- [Binary search for the first occurrence](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/first-occurrence): How do you find the first copy of a repeated value? When you find a match, keep searching to the left.
+- [Search insert position](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/insert-position): Where would a missing value go in a sorted list? Binary search can return the slot a missing value belongs in.
+- [Search in a rotated sorted array](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/rotated-array): How do you binary search a sorted list that has been rotated? One half is always properly sorted; use it to decide where to go.
+- [Binary search on the answer: integer square root](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/search-the-answer): How can binary search find an answer that isn't in a list? Find an integer square root by guessing and halving the range.
+- [Find a peak element](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/peak-element): How can you find a peak without checking every number? Walk uphill: a rising slope always leads to a peak.
+
+### Sorting
+
+- [Bubble sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/bubble-sort): How does bubble sort work? Swap neighbours that are out of order until a full pass changes nothing.
+- [Selection sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/selection-sort): How does selection sort work? Find the smallest remaining value and put it next in line.
+- [Insertion sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/insertion-sort): How does insertion sort work? Slide each new value left until it sits in the right place, like sorting cards in your hand.
+- [Merge sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/merge-sort): How does merge sort work, and why is it O(n log n)? Split in half, sort each half, then merge the two sorted halves.
+- [Quick sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/quick-sort): How does quick sort work? Pick a pivot, put smaller values left of it and larger ones right, then repeat on each side.
+- [Heap sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/heap-sort): How does heap sort work? Build a max-heap, then keep moving its top to the end.
+- [Counting sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/counting-sort): How can you sort without comparing values? When values are small whole numbers, count them instead of comparing them.
+- [Radix sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/radix-sort): How does radix sort sort numbers digit by digit? Sort by the last digit, then the next, keeping order stable each time.
+
+### Hashing
+
+- [Hash functions and hash tables](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/hash-functions): How does a hash table find a key so quickly? A formula that turns any key into a bucket number.
+- [Hash collisions and chaining](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/collisions): What happens when two keys land in the same bucket? When two keys land in the same bucket, keep a short list there.
+- [Two sum with a hash map](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/two-sum-map): How do you find two numbers that add to a target in one pass? Remember what you have seen, and ask the map for each number’s partner.
+- [Counting with a hash map](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/frequency-count): How do you count how often each item appears? Tally every item in one pass, then answer questions from the tally.
+- [Group anagrams](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/group-anagrams): How do you group words that are anagrams of each other? Use a key that every anagram shares, and let the map do the grouping.
+
+### Linked lists
+
+- [Linked lists: nodes and links](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/nodes-and-links): What is a linked list and how is it different from an array? Each node holds a value and the address of the next node.
+- [Insert into a linked list](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/insert-node): How do you insert a node into a linked list? Point the new node at its successor first, then relink its predecessor.
+- [Delete from a linked list](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/delete-node): How do you remove a node from a linked list? Make the previous node skip over the one you remove.
+- [Reverse a linked list](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/reverse-list): How do you reverse a linked list in one pass? Walk once, turning each arrow around as you pass it.
+- [Find the middle of a linked list](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/middle-node): How do you find the middle of a list in one pass? A fast pointer moves two steps for every one step of a slow pointer.
+- [Detect a cycle in a linked list](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/detect-cycle): How can you tell whether a linked list loops? If the list loops, the fast pointer will eventually lap the slow one.
+
+### Stacks and queues
+
+- [Stacks: last in, first out](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/stack-basics): What is a stack? Last in, first out: you can only touch the top.
+- [Queues: first in, first out](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/queue-basics): What is a queue? First in, first out: join at the back, leave from the front.
+- [Balanced brackets](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/balanced-brackets): How do you check that brackets are balanced? Push every opener; every closer must match the most recent one.
+- [Next greater element with a monotonic stack](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/next-greater): How do you find, for each number, the next bigger number to its right? A stack of values still waiting for something bigger.
+- [Evaluate a postfix expression](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/postfix): How does a stack evaluate a postfix expression? Numbers go on the stack; an operator pops two and pushes the result.
+- [Build a queue from two stacks](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/queue-two-stacks): How can two stacks act as a queue? Pour one stack into another and the order flips to first in, first out.
+
+### Recursion and backtracking
+
+- [Recursion and the call stack](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/call-stack): How does recursion use the call stack? Each call waits on the stack until the smaller call it made returns.
+- [The recursion tree](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/recursion-tree): How do you see where a recursive function spends its time? Drawing every call shows where the work goes, and where it repeats.
+- [Generate all subsets](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/subsets): How do you list every subset of a set? For every item, branch twice: leave it out, or put it in.
+- [Generate all permutations](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/permutations): How do you list every ordering of a set? Pick any unused item for the next slot, recurse, then put it back.
+- [N-Queens with backtracking](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/n-queens): How does backtracking solve the N-Queens puzzle? Place queens row by row, and back up as soon as one is attacked.
+- [Flood fill](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/flood-fill): How does flood fill paint a region? Paint a cell, then recursively paint each same-coloured neighbour.
+
+### Trees
+
+- [Tree basics: roots, leaves and height](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/tree-vocabulary): What do root, leaf, depth and height mean in a tree? The words you need to talk about any tree.
+- [Tree traversals: preorder, inorder, postorder](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/dfs-traversals): What are the depth-first ways to walk a binary tree? Visit left subtree, node, right subtree, and a binary search tree comes out sorted.
+- [Level-order traversal (BFS on a tree)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/level-order): How do you visit a tree one level at a time? Use a queue to visit the tree one level at a time.
+- [Search a binary search tree](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/bst-search): How do you find a value in a binary search tree? Smaller goes left, bigger goes right, one comparison per level.
+- [Insert into a binary search tree](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/bst-insert): Where does a new value go in a binary search tree? Search for the value, and hang it where the search falls off.
+- [Delete from a binary search tree](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/bst-delete): How do you delete a node from a binary search tree? Leaves just go; a node with two children borrows its in-order successor.
+- [Tree height and balance](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/height-balance): How do you tell whether a binary tree is balanced? Compute heights bottom up, and spot where the tree leans.
+- [Lowest common ancestor in a BST](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/lowest-common-ancestor): How do you find the lowest common ancestor of two nodes in a binary search tree? In a search tree, walk down until the two values split to different sides.
+
+### Heaps and priority queues
+
+- [Binary heaps: a tree inside an array](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/heap-shape): How is a heap stored in an array? Parents are never bigger than their children, and the layout needs no pointers.
+- [Heap insert and sift up](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/heap-insert): How do you add a value to a min-heap? Add at the end, then swap upward while the parent is bigger.
+- [Remove the minimum from a heap](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/heap-extract): How do you remove the smallest value from a min-heap? Take the top, move the last item up, then sift it down.
+- [Build a heap in O(n)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/heapify): Why does building a heap take only linear time? Sift down every parent, from the last one back to the root.
+- [Top k elements with a heap](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/top-k): How do you keep the k largest values from a stream? Keep a min-heap of the k best so far; its top is the one to beat.
+
+### Graphs
+
+- [Storing a graph: adjacency lists and matrices](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/graph-representation): How do you store a graph in memory? An adjacency list records, for every node, which nodes it connects to.
+- [Breadth-first search (BFS)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/bfs): How does breadth-first search explore a graph? Explore in rings: all nodes one edge away, then two, then three.
+- [Depth-first search (DFS)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/dfs): How does depth-first search explore a graph? Follow one path as far as it goes, then back up and try the next.
+- [Shortest path in a grid with BFS](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/grid-shortest-path): How do you find the shortest route through a maze grid? Grid cells are nodes and their four neighbours are the edges; BFS does the rest.
+- [Topological sort](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/topological-sort): How do you order tasks that depend on each other? Order tasks so everything comes after the things it depends on.
+- [Union-find (disjoint set)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/union-find): How do you quickly tell whether two items are in the same group? Track which items belong together, merging groups almost instantly.
+- [Dijkstra's shortest path algorithm](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/dijkstra): How does Dijkstra's algorithm find shortest paths? Always settle the closest unsettled node next.
+- [Minimum spanning tree (Kruskal)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/minimum-spanning-tree): How do you connect every node at the lowest total cost? Take the cheapest edges first, skipping any that would close a loop.
+
+### Dynamic programming
+
+- [Memoization in dynamic programming](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/memoization): How does caching turn slow recursion into fast code? Cache each answer the first time, and the exponential tree collapses to a line.
+- [Climbing stairs (dynamic programming)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/climbing-stairs): In how many ways can you climb n stairs taking 1 or 2 steps at a time? Ways to reach a step = ways to reach the step below + ways to reach two below.
+- [House robber (dynamic programming)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/house-robber): How much can you take from houses in a row without taking two neighbours? At each house, choose the better of skipping it or taking it plus the best from two back.
+- [Coin change: fewest coins](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/coin-change): What is the fewest number of coins that make an amount? The fewest coins for an amount, built from the fewest coins for smaller amounts.
+- [Longest common subsequence (LCS)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/lcs): How long is the longest sequence two words share in order? A grid comparing two words, where each cell builds on its neighbours.
+- [0/1 knapsack problem](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/knapsack): Which items should you pack to get the most value within a weight limit? For each item and each capacity, decide whether including it pays off.
+- [Longest increasing subsequence (LIS)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/lis): How long is the longest strictly increasing run you can pick from a list? For each value, extend the best run ending at any smaller value before it.
+
+### Greedy and strings
+
+- [Interval scheduling (greedy)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/interval-scheduling): How do you fit the most non-overlapping meetings into a day? Always pick the meeting that finishes earliest.
+- [Maximum subarray (Kadane's algorithm)](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/kadane): What is the largest sum of any run of consecutive numbers? Carry a running sum, and drop it the moment it turns negative.
+- [Naive string search](https://manishekhawat.github.io/OpenLearningAlgos/algorithms/pattern-search): How do you find a word inside a longer text? Line the pattern up at each position and compare letter by letter.
+
+## System design
+
+Watch requests move through load balancers, caches, queues and databases, and see why each piece is there.
+
+### Foundations
+
+- [What happens when you load a web page](https://manishekhawat.github.io/OpenLearningAlgos/system-design/request-travels): What happens between typing a URL and seeing the page? Follow one page load hop by hop, and see where the time goes.
+- [Latency vs throughput](https://manishekhawat.github.io/OpenLearningAlgos/system-design/latency-throughput): What is the difference between latency and throughput? How long one request takes, versus how many you can finish per second.
+- [Back-of-the-envelope estimates](https://manishekhawat.github.io/OpenLearningAlgos/system-design/napkin-math): How do you quickly check whether a design can work? Rough numbers that tell you in a minute whether a design can work.
+
+### Scaling
+
+- [Vertical vs horizontal scaling](https://manishekhawat.github.io/OpenLearningAlgos/system-design/vertical-horizontal): Should you buy a bigger server or add more servers? Scale up until it hurts, then scale out.
+- [Load balancers](https://manishekhawat.github.io/OpenLearningAlgos/system-design/load-balancers): What does a load balancer do? One address in front, many servers behind, and health checks to route around failures.
+- [Load balancing algorithms](https://manishekhawat.github.io/OpenLearningAlgos/system-design/balancing-strategies): How does a load balancer choose a server? Round robin, least connections, or hashing: three ways to choose.
+- [Stateless services](https://manishekhawat.github.io/OpenLearningAlgos/system-design/stateless-services): Why should web servers be stateless? Keep user state out of the server, so any server can answer any request.
+- [Autoscaling](https://manishekhawat.github.io/OpenLearningAlgos/system-design/autoscaling): How does autoscaling add and remove servers? Add servers when load rises, remove them when it falls.
+
+### Data and storage
+
+- [SQL vs NoSQL: choosing a database](https://manishekhawat.github.io/OpenLearningAlgos/system-design/choosing-a-database): Which kind of database should you use? Tables with relations, documents, or simple key–value lookups.
+- [Database indexes](https://manishekhawat.github.io/OpenLearningAlgos/system-design/indexes): How does an index make queries fast? A sorted lookup on the side turns a full scan into a quick search.
+- [Database replication](https://manishekhawat.github.io/OpenLearningAlgos/system-design/replication): Why keep copies of a database? Keep copies of the data on several machines for safety and for reads.
+- [Replication lag](https://manishekhawat.github.io/OpenLearningAlgos/system-design/replication-lag): Why might you not see your own update right away? Followers can be a moment behind, so a read may miss your own write.
+- [Database sharding](https://manishekhawat.github.io/OpenLearningAlgos/system-design/sharding): How do you split a huge database across machines? Split one huge dataset across machines by a key.
+- [Consistent hashing](https://manishekhawat.github.io/OpenLearningAlgos/system-design/consistent-hashing): How does consistent hashing reduce data movement? Place servers and keys on a ring, so adding a server moves only a few keys.
+- [Caching](https://manishekhawat.github.io/OpenLearningAlgos/system-design/caching): How does a cache speed up reads? Keep hot data in memory and skip the database for repeat reads.
+- [Cache eviction policies (LRU)](https://manishekhawat.github.io/OpenLearningAlgos/system-design/cache-eviction): What should a full cache throw away? When memory is full, throw out what was used least recently.
+- [Cache write strategies](https://manishekhawat.github.io/OpenLearningAlgos/system-design/write-strategies): How should writes reach a cache and a database? Write-through, write-back and write-around trade safety for speed.
+- [CAP theorem explained](https://manishekhawat.github.io/OpenLearningAlgos/system-design/cap-theorem): What does the CAP theorem say? When the network splits, choose between answering and staying correct.
+- [Object storage and CDNs](https://manishekhawat.github.io/OpenLearningAlgos/system-design/blob-storage-cdn): Where should you keep images and videos? Keep big files out of the database, and copy them close to users.
+
+### Communication
+
+- [REST APIs and HTTP](https://manishekhawat.github.io/OpenLearningAlgos/system-design/apis): How do services talk over HTTP APIs? A request names a resource and a verb; a response returns a status and data.
+- [Message queues](https://manishekhawat.github.io/OpenLearningAlgos/system-design/message-queues): Why put a queue between services? Hand off slow work to a queue and let workers process it at their own pace.
+- [Publish–subscribe messaging](https://manishekhawat.github.io/OpenLearningAlgos/system-design/pub-sub): How does one event reach many services? Announce an event once; every interested service gets its own copy.
+- [Polling vs long polling vs WebSockets](https://manishekhawat.github.io/OpenLearningAlgos/system-design/realtime): How does a browser hear about changes immediately? Polling, long polling and WebSockets: three ways to hear about changes.
+
+### Reliability
+
+- [Timeouts, retries and exponential backoff](https://manishekhawat.github.io/OpenLearningAlgos/system-design/timeouts-retries): How should a service handle slow or failed calls? Give up on slow calls, and retry with growing, randomised pauses.
+- [Circuit breaker pattern](https://manishekhawat.github.io/OpenLearningAlgos/system-design/circuit-breakers): How do you stop calling a failing service? Stop calling a service that keeps failing, then test it again gently.
+- [Rate limiting with a token bucket](https://manishekhawat.github.io/OpenLearningAlgos/system-design/rate-limiting): How do you cap how many requests a user can make? A token bucket allows short bursts but caps the average rate.
+- [Redundancy and failover](https://manishekhawat.github.io/OpenLearningAlgos/system-design/redundancy-failover): How do systems stay up when a machine or data centre fails? Run spares in separate places, and switch over automatically.
+
+### Architecture
+
+- [Monolith vs microservices](https://manishekhawat.github.io/OpenLearningAlgos/system-design/monolith-microservices): Should you build a monolith or microservices? One deployable app, or many small services that talk over the network.
+- [API gateway](https://manishekhawat.github.io/OpenLearningAlgos/system-design/api-gateway): What does an API gateway do? One front door that checks, limits and routes every request.
+- [Saga pattern for distributed transactions](https://manishekhawat.github.io/OpenLearningAlgos/system-design/sagas): How do you run a transaction across several services? Run each step locally, and undo the earlier steps if a later one fails.
+- [Idempotency keys](https://manishekhawat.github.io/OpenLearningAlgos/system-design/idempotency): How do you make retries safe? Make repeated requests safe, so a retry never charges twice.
+
+### Security
+
+- [Sessions vs tokens (authentication)](https://manishekhawat.github.io/OpenLearningAlgos/system-design/authentication): How does a server know who sent each request? After login, every request must prove who sent it.
+- [Authorisation: roles and permissions](https://manishekhawat.github.io/OpenLearningAlgos/system-design/authorization): How do you decide what a user may do? Knowing who someone is does not decide what they may do.
+- [Securing service traffic with HTTPS](https://manishekhawat.github.io/OpenLearningAlgos/system-design/https-tls): How does HTTPS protect traffic between users and services? Prove the server’s identity, agree on a secret key, then encrypt everything.
+
+### Shipping
+
+- [Logs, metrics and traces](https://manishekhawat.github.io/OpenLearningAlgos/system-design/observability): How do you see what a running system is doing? Three ways to see inside a running system, each answering a different question.
+- [Canary releases](https://manishekhawat.github.io/OpenLearningAlgos/system-design/safe-deploys): How do you release a new version safely? Send a small slice of traffic to the new version, and watch before going wider.
+- [Feature flags](https://manishekhawat.github.io/OpenLearningAlgos/system-design/feature-flags): How do feature flags separate deploying from releasing? Ship code switched off, then turn it on for chosen users without a deploy.
+
+### Case studies
+
+- [System design: URL shortener](https://manishekhawat.github.io/OpenLearningAlgos/system-design/url-shortener): How would you design a URL shortener? Tiny writes, huge reads: an ID generator, a key–value store and a cache.
+- [System design: news feed](https://manishekhawat.github.io/OpenLearningAlgos/system-design/news-feed): How would you design a social news feed? Build feeds when posts are written, except for accounts with millions of followers.
+- [System design: chat app](https://manishekhawat.github.io/OpenLearningAlgos/system-design/chat-app): How would you design a chat app? Open connections for live delivery, a message store for history, push for offline users.
+
+## Networking
+
+Addresses, routers, TCP and UDP, DNS, HTTP and TLS: follow real packets and see what each layer adds.
+
+### Layers and addresses
+
+- [Network layers and packets](https://manishekhawat.github.io/OpenLearningAlgos/networking/packets-layers): How does data travel through network layers? Each layer wraps the data in its own envelope.
+- [IPv4 addresses](https://manishekhawat.github.io/OpenLearningAlgos/networking/ipv4): What is an IP address? Four numbers that say which network and which device.
+- [Subnets and CIDR notation](https://manishekhawat.github.io/OpenLearningAlgos/networking/subnets): What does the /24 in an IP address mean? The number after the slash says how many bits name the network.
+- [MAC addresses and ARP](https://manishekhawat.github.io/OpenLearningAlgos/networking/mac-arp): How does a device find the hardware address for an IP? Finding the hardware address that goes with an IP address.
+- [IPv6](https://manishekhawat.github.io/OpenLearningAlgos/networking/ipv6): Why does IPv6 exist? Addresses long enough for every device on Earth.
+
+### Across the internet
+
+- [Routers and hops](https://manishekhawat.github.io/OpenLearningAlgos/networking/routers): How do routers move packets across the internet? Each router only decides the next step.
+- [NAT: sharing one public IP address](https://manishekhawat.github.io/OpenLearningAlgos/networking/nat): How do many home devices share one public IP address? Your router rewrites addresses so many devices share one.
+- [DHCP: how devices get an IP address](https://manishekhawat.github.io/OpenLearningAlgos/networking/dhcp): How does a device get an IP address automatically? Discover, offer, request, acknowledge.
+- [Traceroute: tracing the route](https://manishekhawat.github.io/OpenLearningAlgos/networking/traceroute): How does traceroute show every hop? Using TTL to reveal every hop.
+
+### TCP and UDP
+
+- [Network ports](https://manishekhawat.github.io/OpenLearningAlgos/networking/ports): What is a port number for? One address, many conversations.
+- [The TCP three-way handshake](https://manishekhawat.github.io/OpenLearningAlgos/networking/handshake): How does a TCP connection start? SYN, SYN-ACK, ACK before any data.
+- [TCP reliable delivery](https://manishekhawat.github.io/OpenLearningAlgos/networking/reliable): How does TCP make sure data arrives? Numbering, acknowledging and resending.
+- [TCP flow control and congestion control](https://manishekhawat.github.io/OpenLearningAlgos/networking/congestion): How does TCP avoid overloading the network? Sending as fast as the path allows, and backing off.
+- [UDP: fast and simple](https://manishekhawat.github.io/OpenLearningAlgos/networking/udp): When is UDP better than TCP? Fast, simple, no guarantees.
+
+### Names and the web
+
+- [How DNS works](https://manishekhawat.github.io/OpenLearningAlgos/networking/dns): How does DNS turn a name into an IP address? From example.com to an IP address in a few questions.
+- [DNS record types: A, AAAA, CNAME, MX, TXT](https://manishekhawat.github.io/OpenLearningAlgos/networking/records): What do the main DNS record types do? A, AAAA, CNAME, MX and TXT.
+- [HTTP requests and responses](https://manishekhawat.github.io/OpenLearningAlgos/networking/http): What is in an HTTP request and response? A method, a path, headers, and a status code back.
+- [How HTTPS and TLS keep web traffic private](https://manishekhawat.github.io/OpenLearningAlgos/networking/tls): How does HTTPS keep a connection private? Proving who the server is, then encrypting everything.
+- [HTTP/1.1 vs HTTP/2 vs HTTP/3](https://manishekhawat.github.io/OpenLearningAlgos/networking/http-versions): What changed between HTTP/1.1, HTTP/2 and HTTP/3? Fewer connections and less waiting.
+- [WebSockets](https://manishekhawat.github.io/OpenLearningAlgos/networking/websockets): What is a WebSocket for? One connection that stays open both ways.
+
+### Links, speed and safety
+
+- [How network switches learn addresses](https://manishekhawat.github.io/OpenLearningAlgos/networking/switches): How does a network switch know where to send a frame? Sending each frame only where it needs to go.
+- [How Wi-Fi works](https://manishekhawat.github.io/OpenLearningAlgos/networking/wifi): How do many devices share one Wi-Fi channel? Sharing the air, one speaker at a time.
+- [Bandwidth vs latency](https://manishekhawat.github.io/OpenLearningAlgos/networking/speed): What is the difference between bandwidth and latency? How much fits through, and how long it takes.
+- [Firewalls](https://manishekhawat.github.io/OpenLearningAlgos/networking/firewalls): What does a firewall do? Rules about which traffic may pass.
+
+## Electronics
+
+Build circuits you can switch on and change, and watch the current flow.
+
+### Basics
+
+- [Open and closed circuits](https://manishekhawat.github.io/OpenLearningAlgos/electronics/closed-loop): Why does a circuit need a complete loop? Current only flows when there is an unbroken loop back to the battery.
+- [Conductors and insulators](https://manishekhawat.github.io/OpenLearningAlgos/electronics/conductors): Which materials let electricity flow? Metals let charge move easily; plastic, rubber and air barely let it move at all.
+- [Ohm's law: volts, amps and ohms](https://manishekhawat.github.io/OpenLearningAlgos/electronics/ohms-law): How are voltage, current and resistance related? Voltage pushes, resistance holds back, and current is the result: I = V ÷ R.
+- [Series and parallel circuits](https://manishekhawat.github.io/OpenLearningAlgos/electronics/circuit-types): What is the difference between series and parallel circuits? One path for everything, or separate paths that each get the full voltage.
+- [Batteries in series and parallel](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cells): What happens when you join batteries in series or in parallel? Stack cells for more voltage; put them side by side for more capacity.
+- [AC and DC electricity](https://manishekhawat.github.io/OpenLearningAlgos/electronics/ac-dc): What is the difference between AC and DC? Batteries push one way; mains power swings back and forth many times a second.
+- [How to use a breadboard](https://manishekhawat.github.io/OpenLearningAlgos/electronics/breadboard): How do the holes in a breadboard connect? Push parts into hidden metal strips to build circuits without soldering.
+- [How to use a multimeter](https://manishekhawat.github.io/OpenLearningAlgos/electronics/multimeter): How do you measure voltage, current and resistance with a multimeter? Voltage across a part, current through the loop, resistance with the power off.
+- [Kirchhoff's current and voltage laws](https://manishekhawat.github.io/OpenLearningAlgos/electronics/kirchhoff): What are Kirchhoff's two laws? Current in equals current out; voltages round a loop add up to zero.
+
+### Resistors
+
+- [How a resistor works](https://manishekhawat.github.io/OpenLearningAlgos/electronics/resistor): What does a resistor do in a circuit? It slows the flow of current by a fixed amount, turning the extra energy into heat.
+- [Resistor colour code](https://manishekhawat.github.io/OpenLearningAlgos/electronics/colour-code): How do you read a resistor's colour bands? Two digits, a multiplier and a tolerance band give the value.
+- [Resistors in series](https://manishekhawat.github.io/OpenLearningAlgos/electronics/series): How do resistors in series add up? One after another, their resistances simply add up.
+- [Resistors in parallel](https://manishekhawat.github.io/OpenLearningAlgos/electronics/parallel): How do resistors in parallel combine? Side by side, they open more paths, so the total resistance drops.
+- [Standard resistor values (E12 series)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/e12): Why do resistors only come in certain values? Resistors come in a fixed series of values; pick the nearest.
+- [Voltage divider](https://manishekhawat.github.io/OpenLearningAlgos/electronics/divider): How do two resistors split a voltage? Two resistors in series split a voltage in proportion to their sizes.
+- [Potentiometers (variable resistors)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/pot): How does a potentiometer work? A knob that changes resistance smoothly: dimmers, volume, sensitivity.
+- [Pull-up and pull-down resistors](https://manishekhawat.github.io/OpenLearningAlgos/electronics/pullup): Why does an input pin need a pull-up or pull-down resistor? A resistor gives an input a definite value when nothing else is driving it.
+- [Power and heat in resistors](https://manishekhawat.github.io/OpenLearningAlgos/electronics/power): How much power does a resistor burn, and when does it overheat? Watts = volts × amps, and too many watts burn a resistor.
+- [Wheatstone bridge](https://manishekhawat.github.io/OpenLearningAlgos/electronics/bridge): How does a Wheatstone bridge measure an unknown resistance? Two dividers side by side; a zero reading means the ratios match.
+
+### LEDs and diodes
+
+- [LED polarity: which way round](https://manishekhawat.github.io/OpenLearningAlgos/electronics/led-polarity): Which way round does an LED go? An LED lights one way round and blocks current the other way.
+- [LED colours and forward voltage](https://manishekhawat.github.io/OpenLearningAlgos/electronics/led-colours): Why do different LED colours need different voltages? Each colour needs a different voltage before it turns on.
+- [Why LEDs need a resistor](https://manishekhawat.github.io/OpenLearningAlgos/electronics/led-burn): What happens if you connect an LED without a resistor? Without a resistor, an LED takes far too much current and burns out.
+- [How a diode works](https://manishekhawat.github.io/OpenLearningAlgos/electronics/diode): What does a diode do? A one-way valve that always takes about 0.7 V.
+- [Zener diode voltage regulator](https://manishekhawat.github.io/OpenLearningAlgos/electronics/zener): How does a Zener diode hold a steady voltage? Reversed, it holds a steady voltage.
+- [Bridge rectifier: AC to DC](https://manishekhawat.github.io/OpenLearningAlgos/electronics/rectifier): How do four diodes turn AC into DC? Four diodes steer AC so current always flows one way through the load.
+- [LEDs in series](https://manishekhawat.github.io/OpenLearningAlgos/electronics/led-series): How do you power several LEDs in a chain? Chained LEDs add up their forward voltages.
+- [RGB LEDs: mixing colours](https://manishekhawat.github.io/OpenLearningAlgos/electronics/rgb): How does an RGB LED make different colours? Red, green and blue LEDs in one package mix into any colour.
+- [LED resistor calculator](https://manishekhawat.github.io/OpenLearningAlgos/electronics/led-resistor-picker): Which resistor does an LED need? Choose a supply, an LED colour and a resistor, and see the current the solver works out.
+
+### Capacitors
+
+- [What a capacitor does](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-tank): What is a capacitor and how does it store charge? A capacitor stores charge, filling up through a resistor.
+- [Capacitor charging and the RC time constant](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-charge): How long does a capacitor take to charge? The time constant R × C sets how fast it charges.
+- [Capacitor powering an LED](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-fade): Can a capacitor keep an LED on after the battery is removed? A charged capacitor can power an LED for a moment after the battery is gone.
+- [Current flows only while a capacitor charges](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-flash): Why does current through a capacitor stop? Current flows into a capacitor only while it is charging.
+- [Capacitors in series and parallel](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-pair): How do capacitors combine? Capacitors combine the opposite way to resistors.
+- [Smoothing capacitor](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-smooth): How does a capacitor smooth a rectified supply? A capacitor fills the gaps in rectified AC.
+- [Capacitor timed delay](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-delay): How can a capacitor delay switching something on? Wait for a capacitor to charge before switching something on.
+- [Reading capacitor codes](https://manishekhawat.github.io/OpenLearningAlgos/electronics/cap-code): How do you read the three-digit code on a capacitor? Three digits: two figures and a number of zeros, in picofarads.
+- [Two-transistor LED flasher (astable multivibrator)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/flasher): How do two transistors and two capacitors make LEDs flash in turn? Two transistors and two capacitors take turns, forever.
+
+### Switches and buttons
+
+- [Push button switch](https://manishekhawat.github.io/OpenLearningAlgos/electronics/push-button): How does a push button control an LED? A push button closes the circuit only while it is pressed.
+- [Slide switch](https://manishekhawat.github.io/OpenLearningAlgos/electronics/slide-switch): How is a slide switch different from a push button? A latching switch stays put until you move it again.
+- [AND and OR with switches](https://manishekhawat.github.io/OpenLearningAlgos/electronics/and-or): How do switches in series and parallel make AND and OR logic? Switches in series need both; switches in parallel need either.
+- [Two-way light switch](https://manishekhawat.github.io/OpenLearningAlgos/electronics/two-way): How do two switches control one light from two places? Control one light from two places.
+
+### Transistors
+
+- [How a transistor controls current](https://manishekhawat.github.io/OpenLearningAlgos/electronics/transistor-control): How does a small current control a big one in a transistor? A small base current lets a much larger current flow.
+- [Transistor as a switch](https://manishekhawat.github.io/OpenLearningAlgos/electronics/transistor-switch): How do you use a transistor to switch a motor or lamp? Use a tiny switch, or a chip pin, to control a big load.
+- [Transistor current gain (β)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/transistor-gain): How much does a transistor amplify current? The collector current is about β times the base current.
+- [NPN vs PNP transistors](https://manishekhawat.github.io/OpenLearningAlgos/electronics/npn-pnp): What is the difference between NPN and PNP transistors? Two mirror-image types: one switches on with a high base, the other with a low one.
+- [Darlington pair touch switch](https://manishekhawat.github.io/OpenLearningAlgos/electronics/darlington): How can a fingertip switch on an LED? Two transistors chained together multiply their gains.
+- [Transistor NOT gate (inverter)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/transistor-not): How does a transistor invert a signal? A transistor and a resistor invert a signal.
+
+### Sensors
+
+- [Light sensor with an LDR](https://manishekhawat.github.io/OpenLearningAlgos/electronics/ldr-meter): How does a light-dependent resistor sense light? An LDR’s resistance falls as light rises; a divider turns that into a voltage.
+- [Automatic night light](https://manishekhawat.github.io/OpenLearningAlgos/electronics/night-light): How do you build a light that turns on in the dark? An LDR and a transistor switch a light on when it gets dark.
+- [Temperature sensor with a thermistor](https://manishekhawat.github.io/OpenLearningAlgos/electronics/thermistor): How does a thermistor measure temperature? A thermistor’s resistance changes with temperature.
+- [Reed switch](https://manishekhawat.github.io/OpenLearningAlgos/electronics/reed): How does a magnet close a reed switch? A magnet closes the switch without touching it.
+- [Heat alarm with a thermistor](https://manishekhawat.github.io/OpenLearningAlgos/electronics/heat-alarm): How do you make a buzzer sound when it gets hot? A thermistor at the top of the divider turns a buzzer on when hot.
+- [Adjustable night light](https://manishekhawat.github.io/OpenLearningAlgos/electronics/night-set): How do you set how dark it must get before a light comes on? A potentiometer sets how dark it must be.
+- [Hall-effect sensor](https://manishekhawat.github.io/OpenLearningAlgos/electronics/hall): How does a Hall-effect sensor detect a magnet? A chip that detects magnetic fields with no moving parts.
+
+### Op-amps and comparators
+
+- [Op-amp as a comparator](https://manishekhawat.github.io/OpenLearningAlgos/electronics/opamp-compare): What does an op-amp do with no feedback? With no feedback, the output slams to whichever input is higher.
+- [Voltage follower (buffer)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/follower): What is a voltage follower for? Feed the output back to − and it copies the input exactly.
+- [Non-inverting amplifier](https://manishekhawat.github.io/OpenLearningAlgos/electronics/amplifier): How do two resistors set an op-amp's gain? Two resistors in the feedback set an exact gain.
+- [Comparator night light](https://manishekhawat.github.io/OpenLearningAlgos/electronics/comparator): How does an op-amp switch a light at a set brightness? An LDR on one input, a set point on the other.
+- [Schmitt trigger (hysteresis)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/schmitt): How does a Schmitt trigger stop flickering? Two thresholds stop the output flickering near the switching point.
+
+### The 555 timer
+
+- [555 timer one-shot (monostable)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/monostable): How does a 555 make a single timed pulse? A trigger starts a single pulse whose length you set with R and C.
+- [555 timer flasher (astable)](https://manishekhawat.github.io/OpenLearningAlgos/electronics/astable): How does a 555 keep flashing on its own? Wired to retrigger itself, the 555 oscillates forever.
+- [555 tone generator](https://manishekhawat.github.io/OpenLearningAlgos/electronics/tone): How does a 555 make a sound? Oscillate fast enough and you hear it.
+- [PWM LED dimmer with a 555](https://manishekhawat.github.io/OpenLearningAlgos/electronics/pwm): How does pulse-width modulation dim an LED? Switch fully on and off very fast; the share of on-time sets the brightness.
+
+### Logic and digital
+
+- [Logic gates: AND, OR, NOT](https://manishekhawat.github.io/OpenLearningAlgos/electronics/gates): What do the basic logic gates do? AND, OR, NOT and friends: simple rules for on/off signals.
+- [NAND is a universal gate](https://manishekhawat.github.io/OpenLearningAlgos/electronics/nand): Why can NAND gates build every other gate? Every other gate can be made from NAND gates alone.
+- [Logic levels: what counts as 1 and 0](https://manishekhawat.github.io/OpenLearningAlgos/electronics/logic-levels): What voltage counts as a 1 or a 0? Inputs read low below one threshold and high above another; in between is undefined.
+- [SR latch: memory from gates](https://manishekhawat.github.io/OpenLearningAlgos/electronics/latch): How do two gates remember one bit? Two gates feeding each other hold one bit of memory.
+- [Binary counter](https://manishekhawat.github.io/OpenLearningAlgos/electronics/counter): How does a binary counter count clock pulses? Each clock pulse adds one, shown in binary on the LEDs.
+- [7-segment display](https://manishekhawat.github.io/OpenLearningAlgos/electronics/display): How does a 7-segment display show numbers? Seven LED bars draw any digit.
+
+## Arduino and Raspberry Pi
+
+Program an Arduino Uno in C++ and a Raspberry Pi 4 or 5 in Python, wire up sensors and motors, and make the two boards work together.
+
+### Getting started
+
+- [Microcontroller vs single-board computer](https://manishekhawat.github.io/OpenLearningAlgos/makers/mcu-vs-sbc): Should I use an Arduino or a Raspberry Pi? An Arduino runs one program instantly; a Raspberry Pi is a full Linux computer.
+- [Arduino Uno pinout tour](https://manishekhawat.github.io/OpenLearningAlgos/makers/uno-tour): What are the pins on an Arduino Uno for? Digital pins, analog pins, PWM pins and power: what each header is for.
+- [Raspberry Pi 4 and 5 tour](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi-tour): What is on a Raspberry Pi board? A whole computer on a card, with 40 pins for hardware.
+- [Power and pin safety for Arduino and Raspberry Pi](https://manishekhawat.github.io/OpenLearningAlgos/makers/power-safety): How much current can a board pin safely supply? Know the voltage and current limits before connecting anything.
+
+### Arduino basics
+
+- [Arduino Blink: your first sketch](https://manishekhawat.github.io/OpenLearningAlgos/makers/blink): How do you make an Arduino blink an LED? setup() runs once, loop() runs forever: switch pin 13 on and off.
+- [Arduino digital outputs](https://manishekhawat.github.io/OpenLearningAlgos/makers/digital-output): How do you switch LEDs on and off from Arduino pins? A pin is either 0 V or 5 V, and each LED needs its own resistor.
+- [Read a button with Arduino](https://manishekhawat.github.io/OpenLearningAlgos/makers/button-input): How does an Arduino read a button press? INPUT_PULLUP keeps a pin HIGH until a button pulls it LOW.
+- [Arduino serial monitor](https://manishekhawat.github.io/OpenLearningAlgos/makers/serial-monitor): How do you see what an Arduino is doing? Print values back to your computer to see what the board is doing.
+- [Arduino millis(): timing without delay()](https://manishekhawat.github.io/OpenLearningAlgos/makers/millis): How do you do two things at once on an Arduino? Check the clock instead of stopping it, so the board can do two things at once.
+- [Button debouncing](https://manishekhawat.github.io/OpenLearningAlgos/makers/debounce): Why does one button press register several times? A button’s contacts bounce; ignore changes shorter than a few milliseconds.
+
+### Analog and PWM
+
+- [Arduino analogRead()](https://manishekhawat.github.io/OpenLearningAlgos/makers/analog-read): How does an Arduino read a voltage? analogRead() turns 0–5 V into a number from 0 to 1023.
+- [Converting sensor readings to units](https://manishekhawat.github.io/OpenLearningAlgos/makers/adc-math): How do you turn raw readings into volts or degrees? Scale raw readings into volts, degrees or percentages.
+- [Fade an LED with PWM](https://manishekhawat.github.io/OpenLearningAlgos/makers/pwm-fade): How do you fade an LED with analogWrite()? analogWrite() switches a pin very fast; the on-time sets the brightness.
+- [Arduino map() and constrain()](https://manishekhawat.github.io/OpenLearningAlgos/makers/map-constrain): How do you scale one range of numbers to another? Translate one range of numbers into another.
+- [Logging light levels](https://manishekhawat.github.io/OpenLearningAlgos/makers/light-logger): How do you measure light with an Arduino? An LDR divider on an analog pin measures light.
+
+### Motion and sound
+
+- [Control a servo motor](https://manishekhawat.github.io/OpenLearningAlgos/makers/servo): How do you set a servo's angle? A pulse width between 1 and 2 ms sets the angle.
+- [Drive a DC motor with a transistor](https://manishekhawat.github.io/OpenLearningAlgos/makers/dc-motor): How do you run a motor from an Arduino? A pin cannot power a motor, but it can switch one.
+- [Make sounds with tone()](https://manishekhawat.github.io/OpenLearningAlgos/makers/buzzer-tone): How do you play notes on an Arduino? Toggle a pin at an audible frequency.
+- [Ultrasonic distance sensor (HC-SR04)](https://manishekhawat.github.io/OpenLearningAlgos/makers/ultrasonic): How does an ultrasonic sensor measure distance? Time an echo to measure distance.
+
+### Talking to modules
+
+- [I²C: many devices, two wires](https://manishekhawat.github.io/OpenLearningAlgos/makers/i2c): How does I²C connect many devices on two wires? Every device has an address; the board calls each by name.
+- [SPI: fast serial for displays and sensors](https://manishekhawat.github.io/OpenLearningAlgos/makers/spi): How is SPI different from I²C? Separate data lines each way and a chip-select per device.
+- [UART serial between devices](https://manishekhawat.github.io/OpenLearningAlgos/makers/uart): How do two devices talk over UART? TX to RX, RX to TX, and agree on a speed.
+- [Using Arduino libraries](https://manishekhawat.github.io/OpenLearningAlgos/makers/libraries): How do you add a library to an Arduino sketch? Someone has already written the hard part.
+
+### Raspberry Pi basics
+
+- [Raspberry Pi OS and the terminal](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi-os): How do you set up a Raspberry Pi? Flash the card, boot, and give commands by typing.
+- [Raspberry Pi GPIO pin numbering](https://manishekhawat.github.io/OpenLearningAlgos/makers/gpio-numbering): Why are there two numbers for each Raspberry Pi pin? Physical pin numbers and GPIO numbers are different.
+- [Blink an LED with Python on a Raspberry Pi](https://manishekhawat.github.io/OpenLearningAlgos/makers/gpiozero-blink): How do you blink an LED with Python on a Pi? gpiozero turns hardware into simple Python objects.
+- [Raspberry Pi button events](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi-button): How do you react to a button on a Raspberry Pi? Let the library call your code when something happens.
+- [3.3 V logic and level shifting](https://manishekhawat.github.io/OpenLearningAlgos/makers/level-shift): Can you connect 5 V signals to a Raspberry Pi? Pi pins must never see 5 V.
+
+### Pi projects
+
+- [Dim an LED with PWMLED on a Raspberry Pi](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi-pwm): How do you dim an LED on a Raspberry Pi? A value from 0 to 1 sets brightness.
+- [I²C sensors on the Raspberry Pi](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi-i2c): How do you read an I²C sensor on a Pi? Enable I²C, find the address, read the data.
+- [Raspberry Pi web dashboard](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi-web): How can you control Pi pins from your phone? Control pins from your phone through a small Python web server.
+- [Raspberry Pi 4 vs Raspberry Pi 5](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi4-vs-pi5): Should I use a Pi 4 or a Pi 5? Same header and code, more speed and power needs.
+
+### Pi and Arduino together
+
+- [Arduino or Raspberry Pi for each job](https://manishekhawat.github.io/OpenLearningAlgos/makers/which-board): Which board suits which part of a project? Precise timing on the Arduino, networking and thinking on the Pi.
+- [Connect a Raspberry Pi to an Arduino over USB serial](https://manishekhawat.github.io/OpenLearningAlgos/makers/pi-arduino-serial): How do a Pi and an Arduino talk to each other? A USB cable gives a serial line between them.
+- [Build a rover: Pi brain, Arduino muscle](https://manishekhawat.github.io/OpenLearningAlgos/makers/brain-and-muscle): How do you split a robot's work between a Pi and an Arduino? The Pi decides, the Arduino drives and senses.
+- [Remote control a robot over Wi-Fi](https://manishekhawat.github.io/OpenLearningAlgos/makers/remote-wifi): How do you drive a robot from your phone? Phone to Pi over the network, Pi to Arduino over serial.
+
+## Robotics
+
+Build a small rover in your head first: the loop every robot runs, bumper switches, and measuring distance with sound.
+
+### Rover basics
+
+- [Sense, think, act: how robots work](https://manishekhawat.github.io/OpenLearningAlgos/robotics/sense-think-act): How does a robot decide what to do? Every robot repeats the same three steps, many times a second.
+- [Bumper switches for a robot](https://manishekhawat.github.io/OpenLearningAlgos/robotics/bumper): How does a robot know it has hit something? A pull-up resistor turns a bump into a clean HIGH or LOW.
+- [Measure distance with an ultrasonic echo](https://manishekhawat.github.io/OpenLearningAlgos/robotics/echo): How does a robot measure distance with sound? Time an echo and halve it.
+
+## Optional
+
+- [Full lesson text](https://manishekhawat.github.io/OpenLearningAlgos/llms-full.txt): every lesson's explanation and steps as plain text.
+- [Components](https://manishekhawat.github.io/OpenLearningAlgos/components): electronic parts and their circuit symbols.

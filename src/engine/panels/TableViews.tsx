@@ -191,7 +191,7 @@ export function SpansView({ p, width }: { p: SpansPanel; width: number }) {
         {ticks
           .filter((_, i) => i % every === 0)
           .map((t) => (
-            <Text key={t} style={{ position: 'absolute', left: X(t) - 10, width: 20, textAlign: 'center', fontFamily: font.mono, fontSize: 10, color: ink.muted }}>
+            <Text key={t} style={{ position: 'absolute', left: X(t) - 10, width: 20, textAlign: 'center', fontFamily: font.mono, fontSize: 11, color: ink.muted }}>
               {t}
             </Text>
           ))}
@@ -208,7 +208,7 @@ export function CodeView({ p, width }: { p: CodePanel; width: number }) {
   const ay = useTo((p.at ?? -1) * LINE);
   const show = p.at !== undefined && p.at >= 0;
   return (
-    <View style={{ width, paddingVertical: 8, borderRadius: 10, backgroundColor: '#ffffff', borderWidth: 1, borderColor: ink.hairline }}>
+    <View style={{ width, paddingVertical: 8, borderRadius: 10, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline }}>
       {show && (
         <Animated.View
           style={{

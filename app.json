@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Open Learning Courses",
-    "slug": "open-learning-courses",
-    "version": "4.1.0",
+    "name": "Stepwise Lab",
+    "slug": "stepwise-lab",
+    "version": "5.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.manishekhawat.openlearningcourses"
+      "bundleIdentifier": "com.manishekhawat.stepwiselab"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,10 +18,23 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.manishekhawat.openlearningcourses"
+      "package": "com.manishekhawat.stepwiselab",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "static",
+      "name": "Stepwise Lab",
+      "shortName": "Stepwise",
+      "description": "Step-by-step visual lessons in electronics, Arduino and Raspberry Pi, robotics, algorithms, networking and system design.",
+      "themeColor": "#f8f8f7",
+      "backgroundColor": "#f8f8f7",
+      "lang": "en"
     },
     "plugins": [
       "expo-router",
@@ -33,12 +46,18 @@
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
-      ]
+      ],
+      "./plugins/withReleaseSigning"
     ],
-    "scheme": "openlearning",
+    "scheme": "stepwise",
     "backgroundColor": "#f8f8f7",
     "experiments": {
       "typedRoutes": false
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f8f8f7"
     }
   }
 }

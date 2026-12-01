@@ -55,13 +55,20 @@ export default function ARScreen() {
     let sub: { remove: () => void } | undefined;
     DeviceMotion.isAvailableAsync().then((ok) => {
       if (!ok) return;
-      DeviceMotion.setUpdateInterval(33);
+      // 20 updates a second is smooth enough, and redrawing only when the phone has turned by
+      // half a degree or more stops the model shimmering and saves battery.
+      DeviceMotion.setUpdateInterval(50);
+      let last = { yaw: 0, el: 0 };
+      const STEP = (0.5 * Math.PI) / 180;
       sub = DeviceMotion.addListener((m) => {
         const r = m.rotation;
         if (!r) return;
         if (yaw0.current === null) yaw0.current = r.alpha;
         // Turning the phone round the desk turns the model the other way; tilting changes the view angle.
-        setMotion({ yaw: -(r.alpha - yaw0.current), el: clamp(Math.PI / 2 - r.beta, 0.15, 1.5) });
+        const next = { yaw: -(r.alpha - yaw0.current), el: clamp(Math.PI / 2 - r.beta, 0.15, 1.5) };
+        if (Math.abs(next.yaw - last.yaw) < STEP && Math.abs(next.el - last.el) < STEP) return;
+        last = next;
+        setMotion(next);
       });
     });
     return () => sub?.remove();

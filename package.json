@@ -1,6 +1,6 @@
 {
-  "name": "open-learning-courses",
-  "version": "1.0.0",
+  "name": "stepwise-lab",
+  "version": "5.0.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/geist": "^0.4.2",
@@ -23,17 +23,25 @@
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
     "react-native-svg": "15.16.0",
-    "react-native-web": "~0.21.4"
+    "react-native-web": "~0.21.4",
+    "tweetnacl": "^1.0.3"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.7"
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "content": "tsx scripts/build-content.ts",
+    "web:build": "expo export --platform web",
+    "images": "python3 scripts/make-brand-images.py && python3 scripts/make-og-images.py"
   },
   "private": true
 }

@@ -91,7 +91,7 @@ export function ArrayView({ p, width }: { p: ArrayPanel; width: number }) {
               width: size,
               textAlign: 'center',
               fontFamily: font.mono,
-              fontSize: 10,
+              fontSize: 11,
               color: ink.muted,
             }}
           >

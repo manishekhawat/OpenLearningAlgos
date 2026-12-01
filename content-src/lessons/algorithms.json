@@ -1,0 +1,1705 @@
+{
+ "what-is-an-algorithm": {
+  "question": "What exactly is an algorithm?",
+  "objectives": [
+   "Say what makes a list of steps an algorithm",
+   "Trace a simple algorithm by hand on a small input"
+  ],
+  "quiz": [
+   {
+    "q": "Which of these is an algorithm?",
+    "options": [
+     "Steps that find the largest number in any list, then stop",
+     "A list of numbers sorted from small to large",
+     "A program that keeps running with no defined end or answer"
+    ],
+    "answer": 0,
+    "explain": "An algorithm is a finite, precise procedure that turns an input into an answer. A sorted list is data, not a procedure."
+   }
+  ]
+ },
+ "big-o": {
+  "title": "Big O notation: counting steps",
+  "question": "What does Big O notation measure?",
+  "objectives": [
+   "Describe how an algorithm's work grows with input size",
+   "Drop constants and smaller terms to get the Big O"
+  ],
+  "quiz": [
+   {
+    "q": "An algorithm does 3n² + 5n + 20 steps. What is its Big O?",
+    "options": [
+     "O(n²)",
+     "O(3n² + 5n)",
+     "O(n)"
+    ],
+    "answer": 0,
+    "explain": "Big O keeps only the fastest-growing term and drops constant factors, so 3n² + 5n + 20 is O(n²)."
+   }
+  ]
+ },
+ "constant-vs-linear": {
+  "title": "Constant time vs linear time",
+  "question": "What is the difference between O(1) and O(n)?",
+  "objectives": [
+   "Recognise constant-time and linear-time operations",
+   "Explain why reading by index is O(1) but searching is O(n)"
+  ],
+  "quiz": [
+   {
+    "q": "Reading the item at position 500 of an array takes…",
+    "options": [
+     "The same time as reading position 0: O(1)",
+     "500 steps: O(n)",
+     "About log 500 steps"
+    ],
+    "answer": 0,
+    "explain": "An array stores items side by side, so the address of any position is computed directly."
+   }
+  ]
+ },
+ "quadratic-time": {
+  "title": "Quadratic time: O(n²)",
+  "question": "Why do nested loops often take O(n²) time?",
+  "objectives": [
+   "Spot the nested-loop pattern that leads to O(n²)",
+   "Estimate how the work grows when n doubles"
+  ],
+  "quiz": [
+   {
+    "q": "An O(n²) algorithm takes 1 second for 1,000 items. Roughly how long for 2,000?",
+    "options": [
+     "4 seconds",
+     "2 seconds",
+     "1 second"
+    ],
+    "answer": 0,
+    "explain": "Doubling n multiplies n² by four."
+   }
+  ]
+ },
+ "logarithmic-time": {
+  "title": "Logarithmic time: O(log n)",
+  "question": "Why is halving the problem each step so fast?",
+  "objectives": [
+   "Explain why halving gives log n steps",
+   "Estimate log₂ n for common sizes"
+  ],
+  "quiz": [
+   {
+    "q": "About how many halvings does it take to get from 1,000,000 items down to 1?",
+    "options": [
+     "About 20",
+     "About 1,000",
+     "About 500,000"
+    ],
+    "answer": 0,
+    "explain": "2²⁰ is about a million, so log₂ 1,000,000 ≈ 20."
+   }
+  ]
+ },
+ "space-complexity": {
+  "question": "How much extra memory does an algorithm need?",
+  "objectives": [
+   "Tell extra space apart from the input itself",
+   "Recognise in-place algorithms"
+  ],
+  "quiz": [
+   {
+    "q": "Reversing an array by swapping its ends inward uses how much extra space?",
+    "options": [
+     "O(1)",
+     "O(n)",
+     "O(log n)"
+    ],
+    "answer": 0,
+    "explain": "Only two index variables and one temporary value are needed, whatever the size of the array."
+   }
+  ]
+ },
+ "pair-sum": {
+  "title": "Two pointers: find a pair with a target sum",
+  "question": "How do you find two numbers in a sorted list that add up to a target?",
+  "objectives": [
+   "Move two pointers inward based on the current sum",
+   "Explain why no valid pair is skipped"
+  ],
+  "quiz": [
+   {
+    "q": "In a sorted list, the sum at the two pointers is too small. What do you do?",
+    "options": [
+     "Move the left pointer right",
+     "Move the right pointer left",
+     "Move both pointers inward"
+    ],
+    "answer": 0,
+    "explain": "Moving left to a larger value is the only move that can increase the sum."
+   }
+  ]
+ },
+ "reverse-in-place": {
+  "title": "Reverse an array in place",
+  "question": "How do you reverse an array without a second array?",
+  "objectives": [
+   "Swap mirrored positions with two pointers",
+   "State the time and space cost"
+  ],
+  "quiz": [
+   {
+    "q": "Reversing 10 items in place needs how many swaps?",
+    "options": [
+     "5",
+     "10",
+     "9"
+    ],
+    "answer": 0,
+    "explain": "Each swap fixes two items, and the pointers meet in the middle after n ÷ 2 swaps."
+   }
+  ]
+ },
+ "palindrome": {
+  "title": "Check if a word is a palindrome",
+  "question": "How do you check whether a word reads the same backwards?",
+  "objectives": [
+   "Compare characters from both ends with two pointers",
+   "Stop early on the first mismatch"
+  ],
+  "quiz": [
+   {
+    "q": "Checking \"racecar\" with two pointers needs how many comparisons before the pointers meet?",
+    "options": [
+     "3",
+     "7",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "Pairs r–r, a–a and c–c are compared; the middle e needs no partner."
+   }
+  ]
+ },
+ "merge-sorted": {
+  "question": "How do you merge two sorted lists into one sorted list?",
+  "objectives": [
+   "Take the smaller front item each step",
+   "Explain why merging takes O(n + m)"
+  ],
+  "quiz": [
+   {
+    "q": "Merging lists of 4 and 6 items takes at most how many comparisons?",
+    "options": [
+     "9",
+     "24",
+     "10"
+    ],
+    "answer": 0,
+    "explain": "Each comparison places one item, and the last item needs no comparison: 4 + 6 − 1 = 9."
+   }
+  ]
+ },
+ "move-zeros": {
+  "title": "Move zeros to the end of an array",
+  "question": "How do you push all zeros to the end while keeping the order of the rest?",
+  "objectives": [
+   "Use a slow write pointer and a fast read pointer",
+   "Keep the order of non-zero items"
+  ],
+  "quiz": [
+   {
+    "q": "After moving zeros in [0, 3, 0, 5, 7], what is the result?",
+    "options": [
+     "[3, 5, 7, 0, 0]",
+     "[7, 5, 3, 0, 0]",
+     "[3, 0, 5, 7, 0]"
+    ],
+    "answer": 0,
+    "explain": "Non-zero values keep their relative order; zeros fill the tail."
+   }
+  ]
+ },
+ "container-water": {
+  "title": "Container with most water",
+  "question": "Which two walls hold the most water?",
+  "objectives": [
+   "Compute the area between two walls",
+   "Explain why the shorter wall should move"
+  ],
+  "quiz": [
+   {
+    "q": "Walls of height 3 and 8 are 5 apart. How much water do they hold?",
+    "options": [
+     "15",
+     "40",
+     "55"
+    ],
+    "answer": 0,
+    "explain": "The water level is limited by the shorter wall: 3 × 5 = 15."
+   }
+  ]
+ },
+ "three-sum": {
+  "title": "Three sum: three numbers that add to zero",
+  "question": "How do you find all triples that sum to zero?",
+  "objectives": [
+   "Sort, fix one number, then run two pointers on the rest",
+   "Skip duplicates to avoid repeated triples"
+  ],
+  "quiz": [
+   {
+    "q": "What is the time complexity of the sort-and-two-pointers 3Sum?",
+    "options": [
+     "O(n²)",
+     "O(n³)",
+     "O(n log n)"
+    ],
+    "answer": 0,
+    "explain": "Each of the n fixed numbers runs an O(n) two-pointer pass; the O(n log n) sort is smaller."
+   }
+  ]
+ },
+ "fixed-window": {
+  "title": "Sliding window of fixed size",
+  "question": "How do you find the sum of every k-item window quickly?",
+  "objectives": [
+   "Update a window sum with one add and one subtract",
+   "Explain why this is O(n) not O(n·k)"
+  ],
+  "quiz": [
+   {
+    "q": "The window [2, 5, 1] slides one step and 4 enters. What is the new sum?",
+    "options": [
+     "10",
+     "12",
+     "8"
+    ],
+    "answer": 0,
+    "explain": "Subtract the leaving 2 and add the entering 4: 8 − 2 + 4 = 10."
+   }
+  ]
+ },
+ "longest-unique": {
+  "title": "Longest substring without repeating characters",
+  "question": "How long is the longest run with no repeated letters?",
+  "objectives": [
+   "Grow the window right and shrink it left on a repeat",
+   "Track last-seen positions in a map"
+  ],
+  "quiz": [
+   {
+    "q": "What is the longest run without repeats in \"abcabcbb\"?",
+    "options": [
+     "3",
+     "2",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "\"abc\" is the longest; any 4-letter run repeats a letter."
+   }
+  ]
+ },
+ "min-subarray": {
+  "title": "Shortest subarray reaching a target sum",
+  "question": "What is the shortest run of numbers whose sum reaches a target?",
+  "objectives": [
+   "Expand until the sum is large enough, then shrink",
+   "Explain why each item enters and leaves once"
+  ],
+  "quiz": [
+   {
+    "q": "In [2, 3, 1, 2, 4, 3] with target 7, what is the shortest length?",
+    "options": [
+     "2",
+     "3",
+     "1"
+    ],
+    "answer": 0,
+    "explain": "[4, 3] sums to 7 with just two numbers."
+   }
+  ]
+ },
+ "max-ones": {
+  "title": "Longest run of ones with k flips",
+  "question": "How long a run of ones can you make by flipping at most k zeros?",
+  "objectives": [
+   "Keep a window holding at most k zeros",
+   "Slide the left edge when the limit is passed"
+  ],
+  "quiz": [
+   {
+    "q": "In 1 1 0 0 1 1 1 0 1 with k = 1, what is the longest run of ones?",
+    "options": [
+     "5",
+     "4",
+     "6"
+    ],
+    "answer": 0,
+    "explain": "Flip the zero at index 7: 1 1 1 0 1 becomes five ones in a row."
+   }
+  ]
+ },
+ "window-maximum": {
+  "title": "Sliding window maximum",
+  "question": "How do you get the maximum of every window in O(n)?",
+  "objectives": [
+   "Keep a deque of decreasing candidates",
+   "Drop candidates that leave the window"
+  ],
+  "quiz": [
+   {
+    "q": "Why can a value be dropped from the back of the deque when a bigger value arrives?",
+    "options": [
+     "It can never be a window's maximum again while the bigger, newer value is inside",
+     "The deque has a fixed size",
+     "Smaller values are never maxima"
+    ],
+    "answer": 0,
+    "explain": "The newer value is larger and will stay in the window at least as long, so the older smaller one is useless."
+   }
+  ]
+ },
+ "classic-binary-search": {
+  "title": "Binary search",
+  "question": "How does binary search find a value in a sorted list?",
+  "objectives": [
+   "Compare with the middle and discard half",
+   "Count the steps for a list of size n"
+  ],
+  "quiz": [
+   {
+    "q": "At most how many checks does binary search need for 1,024 sorted items?",
+    "options": [
+     "11",
+     "1,024",
+     "512"
+    ],
+    "answer": 0,
+    "explain": "Halving 1,024 reaches 1 after 10 halvings, plus the final check: ⌊log₂ n⌋ + 1 = 11."
+   }
+  ]
+ },
+ "first-occurrence": {
+  "title": "Binary search for the first occurrence",
+  "question": "How do you find the first copy of a repeated value?",
+  "objectives": [
+   "Keep searching left after a match",
+   "Record the best answer so far"
+  ],
+  "quiz": [
+   {
+    "q": "After finding the target at the middle, a first-occurrence search…",
+    "options": [
+     "Records it and keeps searching the left half",
+     "Returns it at once",
+     "Searches the right half"
+    ],
+    "answer": 0,
+    "explain": "An earlier copy may still lie to the left."
+   }
+  ]
+ },
+ "insert-position": {
+  "title": "Search insert position",
+  "question": "Where would a missing value go in a sorted list?",
+  "objectives": [
+   "Return the low pointer when the search ends",
+   "Use it to insert while keeping order"
+  ],
+  "quiz": [
+   {
+    "q": "Where does 5 go in [1, 3, 6, 9]?",
+    "options": [
+     "Index 2",
+     "Index 1",
+     "Index 3"
+    ],
+    "answer": 0,
+    "explain": "5 belongs between 3 (index 1) and 6 (index 2), so it is inserted at index 2."
+   }
+  ]
+ },
+ "rotated-array": {
+  "title": "Search in a rotated sorted array",
+  "question": "How do you binary search a sorted list that has been rotated?",
+  "objectives": [
+   "Find which half is still sorted",
+   "Decide which half can hold the target"
+  ],
+  "quiz": [
+   {
+    "q": "In [6, 7, 9, 1, 3, 4], middle is 9. Which half is properly sorted?",
+    "options": [
+     "The left half, 6 to 9",
+     "The right half, 1 to 4",
+     "Neither half"
+    ],
+    "answer": 0,
+    "explain": "6 ≤ 9, so the left side runs in order; the rotation break is on the right."
+   }
+  ]
+ },
+ "search-the-answer": {
+  "title": "Binary search on the answer: integer square root",
+  "question": "How can binary search find an answer that isn't in a list?",
+  "objectives": [
+   "Search a range of possible answers",
+   "Use a yes/no test to halve the range"
+  ],
+  "quiz": [
+   {
+    "q": "Binary search for the integer square root of 50 finishes on…",
+    "options": [
+     "7",
+     "8",
+     "25"
+    ],
+    "answer": 0,
+    "explain": "7² = 49 ≤ 50 but 8² = 64 > 50."
+   }
+  ]
+ },
+ "peak-element": {
+  "title": "Find a peak element",
+  "question": "How can you find a peak without checking every number?",
+  "objectives": [
+   "Move towards the rising neighbour",
+   "Explain why a peak must exist that way"
+  ],
+  "quiz": [
+   {
+    "q": "The middle value is less than its right neighbour. Where is a peak guaranteed?",
+    "options": [
+     "To the right",
+     "To the left",
+     "At the middle"
+    ],
+    "answer": 0,
+    "explain": "The values rise to the right; they must either keep rising to the end (a peak) or fall at some point (a peak)."
+   }
+  ]
+ },
+ "bubble-sort": {
+  "question": "How does bubble sort work?",
+  "objectives": [
+   "Swap adjacent out-of-order items",
+   "Stop early when a pass makes no swaps"
+  ],
+  "quiz": [
+   {
+    "q": "What is bubble sort's best case on an already sorted list with the early-stop check?",
+    "options": [
+     "O(n)",
+     "O(n²)",
+     "O(log n)"
+    ],
+    "answer": 0,
+    "explain": "One pass with no swaps proves the list is sorted."
+   }
+  ]
+ },
+ "selection-sort": {
+  "question": "How does selection sort work?",
+  "objectives": [
+   "Select the smallest remaining item and place it next",
+   "Count its comparisons"
+  ],
+  "quiz": [
+   {
+    "q": "How many swaps does selection sort make on n items, at most?",
+    "options": [
+     "n − 1",
+     "n²",
+     "n log n"
+    ],
+    "answer": 0,
+    "explain": "It makes one swap per position, and the last item falls into place."
+   }
+  ]
+ },
+ "insertion-sort": {
+  "question": "How does insertion sort work?",
+  "objectives": [
+   "Slide each new item left into place",
+   "Explain why it is fast on nearly sorted data"
+  ],
+  "quiz": [
+   {
+    "q": "When is insertion sort a good choice?",
+    "options": [
+     "Small or nearly sorted lists",
+     "Huge random lists",
+     "Lists with only distinct values"
+    ],
+    "answer": 0,
+    "explain": "Each item moves only as far as it is out of place, so nearly sorted data needs little work."
+   }
+  ]
+ },
+ "merge-sort": {
+  "question": "How does merge sort work, and why is it O(n log n)?",
+  "objectives": [
+   "Split, sort halves recursively, then merge",
+   "Explain the log n levels of O(n) work"
+  ],
+  "quiz": [
+   {
+    "q": "How much extra memory does a typical array merge sort need?",
+    "options": [
+     "O(n)",
+     "O(1)",
+     "O(n²)"
+    ],
+    "answer": 0,
+    "explain": "Merging needs a buffer as large as the lists being merged."
+   }
+  ]
+ },
+ "quick-sort": {
+  "question": "How does quick sort work?",
+  "objectives": [
+   "Partition around a pivot",
+   "Explain the best and worst cases"
+  ],
+  "quiz": [
+   {
+    "q": "When does quick sort hit its O(n²) worst case?",
+    "options": [
+     "When the pivot is always the smallest or largest item",
+     "When the list has an even length",
+     "When the pivot is the median"
+    ],
+    "answer": 0,
+    "explain": "Lopsided splits leave n − 1 items on one side each time."
+   }
+  ]
+ },
+ "heap-sort": {
+  "question": "How does heap sort work?",
+  "objectives": [
+   "Build a max-heap",
+   "Move the top to the end and sift down"
+  ],
+  "quiz": [
+   {
+    "q": "What is heap sort's extra space?",
+    "options": [
+     "O(1)",
+     "O(n)",
+     "O(log n) for the recursion"
+    ],
+    "answer": 0,
+    "explain": "The heap lives inside the array being sorted."
+   }
+  ]
+ },
+ "counting-sort": {
+  "question": "How can you sort without comparing values?",
+  "objectives": [
+   "Count each value, then write them back in order",
+   "Know when counting sort applies"
+  ],
+  "quiz": [
+   {
+    "q": "Counting sort is a poor choice when…",
+    "options": [
+     "Values span a huge range, like any 64-bit number",
+     "The list has repeated values",
+     "Values are small whole numbers"
+    ],
+    "answer": 0,
+    "explain": "The count array needs one slot per possible value."
+   }
+  ]
+ },
+ "radix-sort": {
+  "question": "How does radix sort sort numbers digit by digit?",
+  "objectives": [
+   "Sort by each digit from least significant",
+   "Explain why each pass must be stable"
+  ],
+  "quiz": [
+   {
+    "q": "Why must each digit pass be stable?",
+    "options": [
+     "To keep the order set by earlier digits",
+     "To save memory",
+     "To handle negative numbers"
+    ],
+    "answer": 0,
+    "explain": "Ties on the current digit must keep the order from lower digits."
+   }
+  ]
+ },
+ "hash-functions": {
+  "title": "Hash functions and hash tables",
+  "question": "How does a hash table find a key so quickly?",
+  "objectives": [
+   "Turn a key into a bucket index",
+   "Explain what makes a good hash function"
+  ],
+  "quiz": [
+   {
+    "q": "A hash table has 8 buckets and a key hashes to 29. Which bucket?",
+    "options": [
+     "5",
+     "29",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "29 mod 8 = 5."
+   }
+  ]
+ },
+ "collisions": {
+  "title": "Hash collisions and chaining",
+  "question": "What happens when two keys land in the same bucket?",
+  "objectives": [
+   "Resolve collisions by chaining",
+   "Explain why load factor matters"
+  ],
+  "quiz": [
+   {
+    "q": "What usually happens when a hash table's load factor gets too high?",
+    "options": [
+     "It grows and rehashes every key into more buckets",
+     "It deletes old keys",
+     "It switches to a sorted list"
+    ],
+    "answer": 0,
+    "explain": "Resizing keeps chains short, so lookups stay close to O(1)."
+   }
+  ]
+ },
+ "two-sum-map": {
+  "title": "Two sum with a hash map",
+  "question": "How do you find two numbers that add to a target in one pass?",
+  "objectives": [
+   "Store each value's index in a map",
+   "Look up the partner target − x"
+  ],
+  "quiz": [
+   {
+    "q": "Target 9, current number 4. What do you ask the map for?",
+    "options": [
+     "5",
+     "4",
+     "13"
+    ],
+    "answer": 0,
+    "explain": "The partner is 9 − 4 = 5."
+   }
+  ]
+ },
+ "frequency-count": {
+  "title": "Counting with a hash map",
+  "question": "How do you count how often each item appears?",
+  "objectives": [
+   "Tally items in a single pass",
+   "Answer questions from the tally"
+  ],
+  "quiz": [
+   {
+    "q": "Counting letters in a word of length n with a map takes…",
+    "options": [
+     "O(n)",
+     "O(n²)",
+     "O(log n)"
+    ],
+    "answer": 0,
+    "explain": "Each letter is one O(1) map update."
+   }
+  ]
+ },
+ "group-anagrams": {
+  "question": "How do you group words that are anagrams of each other?",
+  "objectives": [
+   "Build a key that all anagrams share",
+   "Group with a map from key to list"
+  ],
+  "quiz": [
+   {
+    "q": "Which key groups \"listen\" and \"silent\" together?",
+    "options": [
+     "The sorted letters, \"eilnst\"",
+     "The first letter",
+     "The word length"
+    ],
+    "answer": 0,
+    "explain": "Anagrams contain exactly the same letters, so their sorted letters match."
+   }
+  ]
+ },
+ "nodes-and-links": {
+  "title": "Linked lists: nodes and links",
+  "question": "What is a linked list and how is it different from an array?",
+  "objectives": [
+   "Describe a node's value and next pointer",
+   "Compare access costs with an array"
+  ],
+  "quiz": [
+   {
+    "q": "Reading the 50th item of a singly linked list takes…",
+    "options": [
+     "O(n): walk 49 links from the head",
+     "O(1)",
+     "O(log n)"
+    ],
+    "answer": 0,
+    "explain": "Nodes are not side by side in memory, so you must follow the links."
+   }
+  ]
+ },
+ "insert-node": {
+  "title": "Insert into a linked list",
+  "question": "How do you insert a node into a linked list?",
+  "objectives": [
+   "Link the new node before relinking the old one",
+   "Explain why the order matters"
+  ],
+  "quiz": [
+   {
+    "q": "What goes wrong if you relink the previous node first?",
+    "options": [
+     "You lose the rest of the list",
+     "The new node points to itself",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explain": "Without first saving the successor in the new node, the only reference to it is overwritten."
+   }
+  ]
+ },
+ "delete-node": {
+  "title": "Delete from a linked list",
+  "question": "How do you remove a node from a linked list?",
+  "objectives": [
+   "Point the previous node past the removed one",
+   "Handle deleting the head"
+  ],
+  "quiz": [
+   {
+    "q": "To delete node B in A → B → C, you set…",
+    "options": [
+     "A.next = C",
+     "B.next = A",
+     "C.next = A"
+    ],
+    "answer": 0,
+    "explain": "A skips over B, and B is no longer reachable."
+   }
+  ]
+ },
+ "reverse-list": {
+  "title": "Reverse a linked list",
+  "question": "How do you reverse a linked list in one pass?",
+  "objectives": [
+   "Turn each next pointer around with three variables",
+   "State the cost"
+  ],
+  "quiz": [
+   {
+    "q": "Which variables does iterative reversal keep?",
+    "options": [
+     "previous, current and next",
+     "head and tail only",
+     "a stack of every node"
+    ],
+    "answer": 0,
+    "explain": "Saving next before turning current's arrow keeps the rest of the list reachable."
+   }
+  ]
+ },
+ "middle-node": {
+  "title": "Find the middle of a linked list",
+  "question": "How do you find the middle of a list in one pass?",
+  "objectives": [
+   "Move a fast pointer two steps per slow step",
+   "Know where slow stops"
+  ],
+  "quiz": [
+   {
+    "q": "When the fast pointer reaches the end of a 9-node list, the slow pointer is at node…",
+    "options": [
+     "5",
+     "4",
+     "9"
+    ],
+    "answer": 0,
+    "explain": "Slow moves half as far, landing on the middle node."
+   }
+  ]
+ },
+ "detect-cycle": {
+  "title": "Detect a cycle in a linked list",
+  "question": "How can you tell whether a linked list loops?",
+  "objectives": [
+   "Use Floyd's fast and slow pointers",
+   "Explain why they must meet in a loop"
+  ],
+  "quiz": [
+   {
+    "q": "In a loop, the fast pointer gains on the slow pointer by how much per step?",
+    "options": [
+     "One node",
+     "Two nodes",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explain": "Fast moves two and slow moves one, so the gap closes by one each step and cannot be skipped."
+   }
+  ]
+ },
+ "stack-basics": {
+  "title": "Stacks: last in, first out",
+  "question": "What is a stack?",
+  "objectives": [
+   "Push, pop and peek on a stack",
+   "Name everyday uses such as undo"
+  ],
+  "quiz": [
+   {
+    "q": "Push 1, push 2, push 3, pop. What is on top?",
+    "options": [
+     "2",
+     "3",
+     "1"
+    ],
+    "answer": 0,
+    "explain": "Pop removes 3, the last item pushed, leaving 2 on top."
+   }
+  ]
+ },
+ "queue-basics": {
+  "title": "Queues: first in, first out",
+  "question": "What is a queue?",
+  "objectives": [
+   "Enqueue at the back and dequeue at the front",
+   "Name uses such as task scheduling"
+  ],
+  "quiz": [
+   {
+    "q": "Enqueue A, B, C, then dequeue. What comes out?",
+    "options": [
+     "A",
+     "C",
+     "B"
+    ],
+    "answer": 0,
+    "explain": "The first item in is the first out."
+   }
+  ]
+ },
+ "balanced-brackets": {
+  "question": "How do you check that brackets are balanced?",
+  "objectives": [
+   "Push openers and match closers with the top",
+   "Catch leftovers at the end"
+  ],
+  "quiz": [
+   {
+    "q": "Is \"( [ ) ]\" balanced?",
+    "options": [
+     "No",
+     "Yes",
+     "Only if read backwards"
+    ],
+    "answer": 0,
+    "explain": "The ) arrives while [ is on top, so it does not match."
+   }
+  ]
+ },
+ "next-greater": {
+  "title": "Next greater element with a monotonic stack",
+  "question": "How do you find, for each number, the next bigger number to its right?",
+  "objectives": [
+   "Keep a stack of values waiting for a bigger one",
+   "Pop and answer when one arrives"
+  ],
+  "quiz": [
+   {
+    "q": "For [2, 1, 5], what is the next greater element of 1?",
+    "options": [
+     "5",
+     "2",
+     "None"
+    ],
+    "answer": 0,
+    "explain": "5 is the first value to the right of 1 that is bigger."
+   }
+  ]
+ },
+ "postfix": {
+  "title": "Evaluate a postfix expression",
+  "question": "How does a stack evaluate a postfix expression?",
+  "objectives": [
+   "Push numbers and apply operators to the top two",
+   "Read the final answer from the stack"
+  ],
+  "quiz": [
+   {
+    "q": "What does \"3 4 + 2 ×\" evaluate to?",
+    "options": [
+     "14",
+     "11",
+     "10"
+    ],
+    "answer": 0,
+    "explain": "3 + 4 = 7, then 7 × 2 = 14."
+   }
+  ]
+ },
+ "queue-two-stacks": {
+  "title": "Build a queue from two stacks",
+  "question": "How can two stacks act as a queue?",
+  "objectives": [
+   "Pour the input stack into the output stack when it is empty",
+   "Explain the amortised O(1) cost"
+  ],
+  "quiz": [
+   {
+    "q": "Why is each operation O(1) on average?",
+    "options": [
+     "Each item is moved between stacks at most once",
+     "Stacks never need to be emptied",
+     "Pouring is always O(1)"
+    ],
+    "answer": 0,
+    "explain": "Over many operations every item is pushed and popped a fixed number of times."
+   }
+  ]
+ },
+ "call-stack": {
+  "question": "How does recursion use the call stack?",
+  "objectives": [
+   "Trace calls being pushed and returned",
+   "Explain stack overflow"
+  ],
+  "quiz": [
+   {
+    "q": "What causes a stack overflow in recursion?",
+    "options": [
+     "A missing or unreachable base case",
+     "Too many loops",
+     "Using a queue"
+    ],
+    "answer": 0,
+    "explain": "Without a base case the calls never return, and each one takes stack memory."
+   }
+  ]
+ },
+ "recursion-tree": {
+  "question": "How do you see where a recursive function spends its time?",
+  "objectives": [
+   "Draw a recursion tree",
+   "Spot repeated subproblems"
+  ],
+  "quiz": [
+   {
+    "q": "Naive recursive Fibonacci of n makes roughly how many calls?",
+    "options": [
+     "Exponential in n",
+     "n",
+     "n²"
+    ],
+    "answer": 0,
+    "explain": "Each call branches twice, and the same values are computed again and again."
+   }
+  ]
+ },
+ "subsets": {
+  "title": "Generate all subsets",
+  "question": "How do you list every subset of a set?",
+  "objectives": [
+   "Branch on including or excluding each item",
+   "Count the 2ⁿ results"
+  ],
+  "quiz": [
+   {
+    "q": "How many subsets does a set of 4 items have?",
+    "options": [
+     "16",
+     "8",
+     "24"
+    ],
+    "answer": 0,
+    "explain": "Each item is in or out: 2⁴ = 16, including the empty set."
+   }
+  ]
+ },
+ "permutations": {
+  "title": "Generate all permutations",
+  "question": "How do you list every ordering of a set?",
+  "objectives": [
+   "Choose an unused item, recurse, then undo",
+   "Count the n! results"
+  ],
+  "quiz": [
+   {
+    "q": "How many orderings of 4 different letters are there?",
+    "options": [
+     "24",
+     "16",
+     "12"
+    ],
+    "answer": 0,
+    "explain": "4 × 3 × 2 × 1 = 24."
+   }
+  ]
+ },
+ "n-queens": {
+  "title": "N-Queens with backtracking",
+  "question": "How does backtracking solve the N-Queens puzzle?",
+  "objectives": [
+   "Place one queen per row and check attacks",
+   "Back up when no square is safe"
+  ],
+  "quiz": [
+   {
+    "q": "Why place exactly one queen per row?",
+    "options": [
+     "Two queens in the same row would attack each other",
+     "It looks tidier",
+     "The board has only one column"
+    ],
+    "answer": 0,
+    "explain": "This cuts the search to one choice per row instead of any square."
+   }
+  ]
+ },
+ "flood-fill": {
+  "question": "How does flood fill paint a region?",
+  "objectives": [
+   "Recursively paint same-coloured neighbours",
+   "Avoid revisiting painted cells"
+  ],
+  "quiz": [
+   {
+    "q": "Which algorithm family does flood fill belong to?",
+    "options": [
+     "Graph search, such as DFS or BFS",
+     "Sorting",
+     "Dynamic programming"
+    ],
+    "answer": 0,
+    "explain": "Cells are nodes and touching same-coloured cells are edges."
+   }
+  ]
+ },
+ "tree-vocabulary": {
+  "title": "Tree basics: roots, leaves and height",
+  "question": "What do root, leaf, depth and height mean in a tree?",
+  "objectives": [
+   "Name the parts of a tree",
+   "Measure depth and height"
+  ],
+  "quiz": [
+   {
+    "q": "A tree has a single root node and nothing else. What is its height (in edges)?",
+    "options": [
+     "0",
+     "1",
+     "Undefined"
+    ],
+    "answer": 0,
+    "explain": "Height counts edges on the longest root-to-leaf path, and there are none."
+   }
+  ]
+ },
+ "dfs-traversals": {
+  "title": "Tree traversals: preorder, inorder, postorder",
+  "question": "What are the depth-first ways to walk a binary tree?",
+  "objectives": [
+   "Trace preorder, inorder and postorder",
+   "Explain why inorder sorts a BST"
+  ],
+  "quiz": [
+   {
+    "q": "Which traversal lists a binary search tree's values in sorted order?",
+    "options": [
+     "Inorder",
+     "Preorder",
+     "Postorder"
+    ],
+    "answer": 0,
+    "explain": "Left subtree, then node, then right subtree visits smaller values first."
+   }
+  ]
+ },
+ "level-order": {
+  "title": "Level-order traversal (BFS on a tree)",
+  "question": "How do you visit a tree one level at a time?",
+  "objectives": [
+   "Use a queue to visit nodes level by level",
+   "Group nodes by depth"
+  ],
+  "quiz": [
+   {
+    "q": "Which data structure drives level-order traversal?",
+    "options": [
+     "A queue",
+     "A stack",
+     "A heap"
+    ],
+    "answer": 0,
+    "explain": "First in, first out keeps shallower nodes ahead of deeper ones."
+   }
+  ]
+ },
+ "bst-search": {
+  "title": "Search a binary search tree",
+  "question": "How do you find a value in a binary search tree?",
+  "objectives": [
+   "Go left for smaller and right for bigger",
+   "Relate the cost to tree height"
+  ],
+  "quiz": [
+   {
+    "q": "Searching a balanced BST of about 1,000 nodes takes about how many comparisons?",
+    "options": [
+     "10",
+     "1,000",
+     "500"
+    ],
+    "answer": 0,
+    "explain": "Each comparison drops a level, and a balanced tree of 1,000 nodes has about log₂ 1,000 ≈ 10 levels."
+   }
+  ]
+ },
+ "bst-insert": {
+  "title": "Insert into a binary search tree",
+  "question": "Where does a new value go in a binary search tree?",
+  "objectives": [
+   "Search until you fall off the tree",
+   "Attach the new leaf there"
+  ],
+  "quiz": [
+   {
+    "q": "Inserting 1, 2, 3, 4, 5 in that order produces…",
+    "options": [
+     "A tree shaped like a linked list",
+     "A perfectly balanced tree",
+     "A tree of height 2"
+    ],
+    "answer": 0,
+    "explain": "Each value is bigger than all before, so it always goes right."
+   }
+  ]
+ },
+ "bst-delete": {
+  "title": "Delete from a binary search tree",
+  "question": "How do you delete a node from a binary search tree?",
+  "objectives": [
+   "Handle leaf, one-child and two-child cases",
+   "Use the in-order successor"
+  ],
+  "quiz": [
+   {
+    "q": "A node with two children is replaced by…",
+    "options": [
+     "The smallest value in its right subtree",
+     "Its left child",
+     "The root"
+    ],
+    "answer": 0,
+    "explain": "The in-order successor keeps everything on the left smaller and everything on the right larger."
+   }
+  ]
+ },
+ "height-balance": {
+  "title": "Tree height and balance",
+  "question": "How do you tell whether a binary tree is balanced?",
+  "objectives": [
+   "Compute heights bottom up",
+   "Compare left and right heights at each node"
+  ],
+  "quiz": [
+   {
+    "q": "A node's left subtree has height 3 and its right subtree height 1. Is it balanced (AVL rule)?",
+    "options": [
+     "No, the heights differ by 2",
+     "Yes",
+     "Only if it is the root"
+    ],
+    "answer": 0,
+    "explain": "AVL balance allows a difference of at most 1."
+   }
+  ]
+ },
+ "lowest-common-ancestor": {
+  "title": "Lowest common ancestor in a BST",
+  "question": "How do you find the lowest common ancestor of two nodes in a binary search tree?",
+  "objectives": [
+   "Walk down while both values are on the same side",
+   "Stop where they split"
+  ],
+  "quiz": [
+   {
+    "q": "Both values are smaller than the current node. Where do you go?",
+    "options": [
+     "Left",
+     "Right",
+     "Stop here"
+    ],
+    "answer": 0,
+    "explain": "Both nodes live in the left subtree, so their ancestor does too."
+   }
+  ]
+ },
+ "heap-shape": {
+  "title": "Binary heaps: a tree inside an array",
+  "question": "How is a heap stored in an array?",
+  "objectives": [
+   "Find children at 2i + 1 and 2i + 2",
+   "State the heap property"
+  ],
+  "quiz": [
+   {
+    "q": "In a zero-indexed array heap, the parent of index 9 is at index…",
+    "options": [
+     "4",
+     "3",
+     "5"
+    ],
+    "answer": 0,
+    "explain": "Parent = ⌊(i − 1) ÷ 2⌋ = ⌊8 ÷ 2⌋ = 4."
+   }
+  ]
+ },
+ "heap-insert": {
+  "title": "Heap insert and sift up",
+  "question": "How do you add a value to a min-heap?",
+  "objectives": [
+   "Add at the end and sift up",
+   "State the O(log n) cost"
+  ],
+  "quiz": [
+   {
+    "q": "Sift-up stops when…",
+    "options": [
+     "The parent is smaller than or equal to the new value",
+     "The value reaches a leaf",
+     "The array is full"
+    ],
+    "answer": 0,
+    "explain": "Then the heap property holds again."
+   }
+  ]
+ },
+ "heap-extract": {
+  "title": "Remove the minimum from a heap",
+  "question": "How do you remove the smallest value from a min-heap?",
+  "objectives": [
+   "Move the last item to the top and sift down",
+   "Swap with the smaller child"
+  ],
+  "quiz": [
+   {
+    "q": "When sifting down in a min-heap, swap with…",
+    "options": [
+     "The smaller child",
+     "The larger child",
+     "The left child always"
+    ],
+    "answer": 0,
+    "explain": "The smaller child can sit above its sibling without breaking the heap property."
+   }
+  ]
+ },
+ "heapify": {
+  "title": "Build a heap in O(n)",
+  "question": "Why does building a heap take only linear time?",
+  "objectives": [
+   "Sift down every parent from the last one up",
+   "Explain why most nodes move very little"
+  ],
+  "quiz": [
+   {
+    "q": "Which nodes does heapify skip?",
+    "options": [
+     "The leaves",
+     "The root",
+     "Even indices"
+    ],
+    "answer": 0,
+    "explain": "Leaves have no children, so they are already heaps."
+   }
+  ]
+ },
+ "top-k": {
+  "title": "Top k elements with a heap",
+  "question": "How do you keep the k largest values from a stream?",
+  "objectives": [
+   "Keep a min-heap of size k",
+   "Replace the top when a bigger value arrives"
+  ],
+  "quiz": [
+   {
+    "q": "Finding the top k of n values this way costs…",
+    "options": [
+     "O(n log k)",
+     "O(n log n)",
+     "O(n k)"
+    ],
+    "answer": 0,
+    "explain": "Each of the n values costs at most one O(log k) heap operation."
+   }
+  ]
+ },
+ "graph-representation": {
+  "title": "Storing a graph: adjacency lists and matrices",
+  "question": "How do you store a graph in memory?",
+  "objectives": [
+   "Build an adjacency list",
+   "Compare it with an adjacency matrix"
+  ],
+  "quiz": [
+   {
+    "q": "For a sparse graph with many nodes and few edges, which uses less memory?",
+    "options": [
+     "Adjacency list",
+     "Adjacency matrix",
+     "They are the same"
+    ],
+    "answer": 0,
+    "explain": "A list stores only the edges that exist; a matrix stores every possible pair."
+   }
+  ]
+ },
+ "bfs": {
+  "title": "Breadth-first search (BFS)",
+  "question": "How does breadth-first search explore a graph?",
+  "objectives": [
+   "Visit nodes in rings with a queue",
+   "Use BFS for fewest-edge paths"
+  ],
+  "quiz": [
+   {
+    "q": "BFS finds the shortest path when…",
+    "options": [
+     "Every edge counts the same",
+     "Edges have different weights",
+     "The graph has cycles"
+    ],
+    "answer": 0,
+    "explain": "Rings expand one edge at a time; weighted edges need Dijkstra."
+   }
+  ]
+ },
+ "dfs": {
+  "title": "Depth-first search (DFS)",
+  "question": "How does depth-first search explore a graph?",
+  "objectives": [
+   "Follow one path to its end, then back up",
+   "Mark visited nodes"
+  ],
+  "quiz": [
+   {
+    "q": "Why does DFS mark nodes as visited?",
+    "options": [
+     "So cycles do not make it loop forever",
+     "To sort the nodes",
+     "To find the shortest path"
+    ],
+    "answer": 0,
+    "explain": "Without marks, a cycle sends the search round and round."
+   }
+  ]
+ },
+ "grid-shortest-path": {
+  "title": "Shortest path in a grid with BFS",
+  "question": "How do you find the shortest route through a maze grid?",
+  "objectives": [
+   "Treat cells as nodes and moves as edges",
+   "Run BFS from the start"
+  ],
+  "quiz": [
+   {
+    "q": "What does the first time BFS reaches the goal tell you?",
+    "options": [
+     "It has found a shortest path",
+     "Nothing yet; keep searching",
+     "The path is the longest"
+    ],
+    "answer": 0,
+    "explain": "BFS reaches cells in order of distance."
+   }
+  ]
+ },
+ "topological-sort": {
+  "question": "How do you order tasks that depend on each other?",
+  "objectives": [
+   "Use in-degrees or DFS to order a DAG",
+   "Detect a cycle when no order exists"
+  ],
+  "quiz": [
+   {
+    "q": "A topological order is impossible when the graph…",
+    "options": [
+     "Has a cycle",
+     "Has more than 10 nodes",
+     "Has nodes with no edges"
+    ],
+    "answer": 0,
+    "explain": "In a cycle every task waits on another, so none can go first."
+   }
+  ]
+ },
+ "union-find": {
+  "title": "Union-find (disjoint set)",
+  "question": "How do you quickly tell whether two items are in the same group?",
+  "objectives": [
+   "Find a root and union two roots",
+   "Use path compression and union by rank"
+  ],
+  "quiz": [
+   {
+    "q": "What does path compression do?",
+    "options": [
+     "Points nodes straight at their root after a find",
+     "Deletes unused nodes",
+     "Sorts the groups"
+    ],
+    "answer": 0,
+    "explain": "Later finds then take almost one step."
+   }
+  ]
+ },
+ "dijkstra": {
+  "title": "Dijkstra's shortest path algorithm",
+  "question": "How does Dijkstra's algorithm find shortest paths?",
+  "objectives": [
+   "Settle the closest unsettled node each step",
+   "Relax its edges with a priority queue"
+  ],
+  "quiz": [
+   {
+    "q": "Dijkstra's algorithm gives wrong answers when…",
+    "options": [
+     "Some edges have negative weights",
+     "The graph has cycles",
+     "Two paths have the same length"
+    ],
+    "answer": 0,
+    "explain": "A settled node could later be reached more cheaply through a negative edge."
+   }
+  ]
+ },
+ "minimum-spanning-tree": {
+  "title": "Minimum spanning tree (Kruskal)",
+  "question": "How do you connect every node at the lowest total cost?",
+  "objectives": [
+   "Take the cheapest edges that do not close a loop",
+   "Use union-find to spot loops"
+  ],
+  "quiz": [
+   {
+    "q": "A minimum spanning tree of 6 nodes has how many edges?",
+    "options": [
+     "5",
+     "6",
+     "15"
+    ],
+    "answer": 0,
+    "explain": "Any tree on n nodes has n − 1 edges."
+   }
+  ]
+ },
+ "memoization": {
+  "title": "Memoization in dynamic programming",
+  "question": "How does caching turn slow recursion into fast code?",
+  "objectives": [
+   "Store each subproblem's answer the first time",
+   "Count how many distinct subproblems remain"
+  ],
+  "quiz": [
+   {
+    "q": "With memoization, Fibonacci of n makes about how many distinct computations?",
+    "options": [
+     "n",
+     "2ⁿ",
+     "n²"
+    ],
+    "answer": 0,
+    "explain": "Each value from 0 to n is computed once, then read from the cache."
+   }
+  ]
+ },
+ "climbing-stairs": {
+  "title": "Climbing stairs (dynamic programming)",
+  "question": "In how many ways can you climb n stairs taking 1 or 2 steps at a time?",
+  "objectives": [
+   "Write the recurrence ways(n) = ways(n−1) + ways(n−2)",
+   "Fill a table bottom up"
+  ],
+  "quiz": [
+   {
+    "q": "How many ways are there to climb 4 stairs?",
+    "options": [
+     "5",
+     "4",
+     "8"
+    ],
+    "answer": 0,
+    "explain": "ways: 1, 2, 3, 5 for 1 to 4 stairs."
+   }
+  ]
+ },
+ "house-robber": {
+  "title": "House robber (dynamic programming)",
+  "question": "How much can you take from houses in a row without taking two neighbours?",
+  "objectives": [
+   "Choose between skipping or taking each house",
+   "Keep the best two totals so far"
+  ],
+  "quiz": [
+   {
+    "q": "Houses hold 2, 7, 9, 3, 1. What is the best total?",
+    "options": [
+     "12",
+     "11",
+     "10"
+    ],
+    "answer": 0,
+    "explain": "Take 2 + 9 + 1 = 12; 7 + 3 = 10 is worse."
+   }
+  ]
+ },
+ "coin-change": {
+  "title": "Coin change: fewest coins",
+  "question": "What is the fewest number of coins that make an amount?",
+  "objectives": [
+   "Build the answer from smaller amounts",
+   "Explain why greedy can fail"
+  ],
+  "quiz": [
+   {
+    "q": "Coins 1, 3 and 4. Fewest coins for 6?",
+    "options": [
+     "2",
+     "3",
+     "1"
+    ],
+    "answer": 0,
+    "explain": "3 + 3 uses two coins; greedy 4 + 1 + 1 uses three."
+   }
+  ]
+ },
+ "lcs": {
+  "title": "Longest common subsequence (LCS)",
+  "question": "How long is the longest sequence two words share in order?",
+  "objectives": [
+   "Fill a grid comparing prefixes",
+   "Read the answer from the bottom-right cell"
+  ],
+  "quiz": [
+   {
+    "q": "What is the LCS length of \"ABCBDAB\" and \"BDCAB\"?",
+    "options": [
+     "4",
+     "3",
+     "5"
+    ],
+    "answer": 0,
+    "explain": "\"BCAB\" (or \"BDAB\") appears in both, in order."
+   }
+  ]
+ },
+ "knapsack": {
+  "title": "0/1 knapsack problem",
+  "question": "Which items should you pack to get the most value within a weight limit?",
+  "objectives": [
+   "Decide take or skip for each item and capacity",
+   "Read the best value from the table"
+  ],
+  "quiz": [
+   {
+    "q": "The 0/1 knapsack table has size…",
+    "options": [
+     "items × capacity",
+     "items²",
+     "capacity only"
+    ],
+    "answer": 0,
+    "explain": "Each cell answers one item count and one capacity."
+   }
+  ]
+ },
+ "lis": {
+  "title": "Longest increasing subsequence (LIS)",
+  "question": "How long is the longest strictly increasing run you can pick from a list?",
+  "objectives": [
+   "Extend the best run ending at each earlier smaller value",
+   "State the O(n²) cost"
+  ],
+  "quiz": [
+   {
+    "q": "What is the LIS length of [10, 9, 2, 5, 3, 7, 101, 18]?",
+    "options": [
+     "4",
+     "3",
+     "5"
+    ],
+    "answer": 0,
+    "explain": "For example 2, 3, 7, 18."
+   }
+  ]
+ },
+ "interval-scheduling": {
+  "title": "Interval scheduling (greedy)",
+  "question": "How do you fit the most non-overlapping meetings into a day?",
+  "objectives": [
+   "Always pick the meeting that ends earliest",
+   "Explain why that choice is safe"
+  ],
+  "quiz": [
+   {
+    "q": "Which rule gives the most meetings?",
+    "options": [
+     "Earliest finish time",
+     "Earliest start time",
+     "Shortest meeting"
+    ],
+    "answer": 0,
+    "explain": "Finishing first leaves the most time for everything else."
+   }
+  ]
+ },
+ "kadane": {
+  "title": "Maximum subarray (Kadane's algorithm)",
+  "question": "What is the largest sum of any run of consecutive numbers?",
+  "objectives": [
+   "Carry a running sum and reset it when negative",
+   "Track the best sum seen"
+  ],
+  "quiz": [
+   {
+    "q": "What is the maximum subarray sum of [−2, 1, −3, 4, −1, 2, 1, −5, 4]?",
+    "options": [
+     "6",
+     "7",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "[4, −1, 2, 1] sums to 6."
+   }
+  ]
+ },
+ "pattern-search": {
+  "title": "Naive string search",
+  "question": "How do you find a word inside a longer text?",
+  "objectives": [
+   "Compare the pattern at each position",
+   "State the worst-case O(n·m) cost"
+  ],
+  "quiz": [
+   {
+    "q": "Naive search of a pattern of length m in text of length n can take…",
+    "options": [
+     "O(n·m)",
+     "O(n + m) always",
+     "O(log n)"
+    ],
+    "answer": 0,
+    "explain": "At each of about n positions, up to m letters may be compared."
+   }
+  ]
+ }
+}

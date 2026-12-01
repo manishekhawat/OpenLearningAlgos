@@ -1,6 +1,6 @@
 /**
  * Direction (unslop):
- *  Product   Open Learning Courses: short visual courses you step through, one diagram at a time
+ *  Product   Stepwise Lab: short visual courses you step through, one diagram at a time
  *  Character patient, exact, hands-on
  *  World     a notebook on an engineer's desk; each course is a different page of it
  *  Moment    the diagram sheet in every lesson, coloured by its course
@@ -29,7 +29,98 @@ export const ink = {
   copper: '#c2691f',
   wire: '#57534e',
   positive: '#16a34a',
+  /** Text and icons on an ink.text background (dark buttons in light mode, light in dark mode). */
+  onText: '#ffffff',
 };
+
+/* ---------------- light and dark ---------------- */
+
+export type ThemePref = 'system' | 'light' | 'dark';
+
+// react-native is loaded lazily so build scripts can import the course themes in plain Node.
+type RNType = typeof import('react-native');
+let RN: RNType | null = null;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  RN = require('react-native') as RNType;
+} catch {
+  RN = null;
+}
+const Platform = { OS: RN?.Platform.OS ?? 'node' };
+const PREF_FILE = 'theme.txt';
+
+/** Read synchronously at startup, before any screen builds its styles. */
+function readPref(): ThemePref {
+  try {
+    if (!RN) return 'light';
+    if (Platform.OS === 'web') {
+      const v = typeof localStorage !== 'undefined' ? localStorage.getItem('stepwise.theme') : null;
+      return (v as ThemePref) ?? 'system';
+    }
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { File, Paths } = require('expo-file-system') as typeof import('expo-file-system');
+    const f = new File(Paths.document, PREF_FILE);
+    if (f.exists) return (f.textSync().trim() as ThemePref) || 'system';
+  } catch {
+    // default below
+  }
+  return 'system';
+}
+
+export const themePref: ThemePref = readPref();
+export const isDark = themePref === 'dark' || (themePref === 'system' && RN?.Appearance.getColorScheme() === 'dark');
+
+/** Saves the choice; it applies from the next launch (styles are built once at startup). */
+export function saveThemePref(p: ThemePref) {
+  try {
+    if (Platform.OS === 'web') localStorage.setItem('stepwise.theme', p);
+    else {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { File, Paths } = require('expo-file-system') as typeof import('expo-file-system');
+      const f = new File(Paths.document, PREF_FILE);
+      if (!f.exists) f.create();
+      f.write(p);
+    }
+  } catch {
+    // not saved; harmless
+  }
+}
+
+const DARK_BASE = '#1c1c1a';
+const hexRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a: string, b: string, t: number) => {
+  if (!a.startsWith('#') || a.length !== 7) return a;
+  const x = hexRgb(a), y = hexRgb(b);
+  return '#' + x.map((v, i) => Math.round(v * (1 - t) + y[i] * t).toString(16).padStart(2, '0')).join('');
+};
+
+if (isDark)
+  Object.assign(ink, {
+    bg: '#121211',
+    card: DARK_BASE,
+    raised: '#262624',
+    hairline: 'rgba(255,255,255,0.09)',
+    hairlineStrong: 'rgba(255,255,255,0.18)',
+    text: '#ecece8',
+    secondary: '#b9b9b3',
+    muted: '#96968f',
+    paper: '#1a1a18',
+    paperDot: '#3a3935',
+    wire: '#b6b0a9',
+    onText: '#121211',
+  });
+
+/** A dark version of a course theme, derived from its light colours. */
+function darkify(t: CourseTheme): CourseTheme {
+  const tones = {} as ToneSet;
+  for (const [k, v] of Object.entries(t.tones) as [Tone, ToneSet[Tone]][]) {
+    if (k === 'idle') tones[k] = { bg: DARK_BASE, edge: '#4a4a46', text: '#ecece8' };
+    else if (k === 'muted') tones[k] = { bg: '#232321', edge: '#2f2f2c', text: '#77776f' };
+    else if (k === 'found') tones[k] = v;
+    else tones[k] = { bg: mix(v.edge, DARK_BASE, 0.72), edge: mix(v.edge, '#ffffff', 0.18), text: mix(v.edge, '#ffffff', 0.62) };
+  }
+  return { ...t, accent: mix(t.accent, '#ffffff', 0.28), accentSoft: mix(t.accent, DARK_BASE, 0.78), paper: '#1a1a18', paperDot: '#3a3935', tones };
+}
 
 const shared = {
   compare: { bg: '#fcf0da', edge: '#c98512', text: '#7a4d05' },
@@ -142,7 +233,7 @@ export const courseThemes: Record<CourseId, CourseTheme> = {
 
 
 /** Live values read by diagrams at render time; swapped by applyCourse. */
-export const tones: ToneSet = { ...courseThemes.algorithms.tones };
+export const tones: ToneSet = { ...(isDark ? darkify(courseThemes.algorithms) : courseThemes.algorithms).tones };
 export const toneLegend: Partial<Record<Tone, string>> = { ...courseThemes.algorithms.legend };
 export const pointerColors: Record<PtrColor, string> = { ...courseThemes.algorithms.pointers };
 export const sheet = { pattern: 'dots' as 'dots' | 'grid' };
@@ -159,7 +250,10 @@ export function registerTheme(id: string, t: CourseTheme) {
     applyCourse(id);
   }
 }
-export const themeOf = (id: string): CourseTheme => themes[id] ?? courseThemes.algorithms;
+export const themeOf = (id: string): CourseTheme => {
+  const t = themes[id] ?? courseThemes.algorithms;
+  return isDark ? darkify(t) : t;
+};
 
 let current: string | null = null;
 /** Points the shared diagram palette at one course. Cheap and idempotent. */

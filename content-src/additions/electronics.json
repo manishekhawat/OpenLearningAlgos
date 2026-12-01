@@ -10,7 +10,7 @@
      "points": [
       "The resistor takes whatever voltage the LED does not: the supply minus the LED's forward voltage.",
       "Divide that by the resistance to get the current. Aim for 5 to 20 mA; most 5 mm LEDs are rated to about 20 mA.",
-      "This lab is solved live by the app's circuit simulator, so every combination of supply, colour and resistor gives a real answer."
+      "In the Lab tab a circuit simulator solves every combination of supply, colour and resistor, so each answer is a real calculation."
      ],
      "code": "I = (Vsupply − Vf) ÷ R\nR = (5 − 2.0) ÷ 0.015 = 200 Ω → use 220 Ω",
      "parts": [
@@ -371,7 +371,7 @@
         "toggle": "Power on",
         "yaw": -0.4,
         "el": 0.85,
-        "zoom": 2.3,
+        "zoom": 1.7,
         "parts": [
          {
           "type": "wire",

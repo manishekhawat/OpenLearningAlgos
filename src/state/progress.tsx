@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import { setReduced } from '../engine/motion';
 
-const KEY = 'openlearning.progress.v1';
+const KEY = 'stepwise.progress.v1';
 
 export type Settings = { showCurrent: boolean; reduceMotion: boolean; labels: boolean };
 const DEFAULTS: Settings = { showCurrent: true, reduceMotion: false, labels: true };

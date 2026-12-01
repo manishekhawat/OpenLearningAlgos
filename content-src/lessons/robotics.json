@@ -1,0 +1,62 @@
+{
+ "sense-think-act": {
+  "title": "Sense, think, act: how robots work",
+  "question": "How does a robot decide what to do?",
+  "objectives": [
+   "Name the sense-think-act loop",
+   "Map it to code"
+  ],
+  "quiz": [
+   {
+    "q": "In a robot, reading a distance sensor is part of…",
+    "options": [
+     "Sense",
+     "Think",
+     "Act"
+    ],
+    "answer": 0,
+    "explain": "Sensing gathers information; thinking decides; acting moves."
+   }
+  ]
+ },
+ "bumper": {
+  "title": "Bumper switches for a robot",
+  "question": "How does a robot know it has hit something?",
+  "objectives": [
+   "Wire a bumper switch with a pull-up",
+   "Read it as HIGH or LOW"
+  ],
+  "quiz": [
+   {
+    "q": "With a pull-up, a pressed bumper reads…",
+    "options": [
+     "LOW",
+     "HIGH",
+     "Floating"
+    ],
+    "answer": 0,
+    "explain": "The switch connects the pin to ground."
+   }
+  ]
+ },
+ "echo": {
+  "title": "Measure distance with an ultrasonic echo",
+  "question": "How does a robot measure distance with sound?",
+  "objectives": [
+   "Time an echo",
+   "Halve the round trip"
+  ],
+  "quiz": [
+   {
+    "q": "Why is the echo time halved?",
+    "options": [
+     "The sound travels to the object and back",
+     "Sound slows down",
+     "The sensor has two speakers"
+    ],
+    "answer": 0,
+    "explain": "Only half the trip is the distance to the object."
+   }
+  ]
+ }
+}

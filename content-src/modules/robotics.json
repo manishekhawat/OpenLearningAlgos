@@ -409,6 +409,252 @@
          "vars": {
           "pin": "HIGH"
          }
+        },
+        {
+         "note": "Bumped: the switch closes and joins the pin to 0 V, so it reads LOW. A small current, 0.5 mA, flows through the pull-up.",
+         "panels": [
+          {
+           "type": "circuit",
+           "parts": [
+            {
+             "kind": "battery",
+             "id": "bat",
+             "label": "5 V",
+             "side": 1,
+             "a": [
+              1,
+              3.7
+             ],
+             "b": [
+              1,
+              2.3
+             ]
+            },
+            {
+             "kind": "resistor",
+             "label": "10 kΩ",
+             "id": "r",
+             "a": [
+              4.25,
+              1
+             ],
+             "b": [
+              5.75,
+              1
+             ]
+            },
+            {
+             "side": -1,
+             "kind": "button",
+             "on": true,
+             "id": "sw",
+             "label": "bumper",
+             "a": [
+              9,
+              2.3
+             ],
+             "b": [
+              9,
+              3.7
+             ]
+            },
+            {
+             "kind": "text",
+             "id": "pin",
+             "at": [
+              7,
+              0.45
+             ],
+             "text": "LOW"
+            }
+           ],
+           "wires": [
+            {
+             "pts": [
+              [
+               1,
+               2.3
+              ],
+              [
+               1,
+               1
+              ],
+              [
+               4.25,
+               1
+              ]
+             ],
+             "flow": 1
+            },
+            {
+             "pts": [
+              [
+               5.75,
+               1
+              ],
+              [
+               9,
+               1
+              ],
+              [
+               9,
+               2.3
+              ]
+             ],
+             "flow": 1
+            },
+            {
+             "pts": [
+              [
+               9,
+               3.7
+              ],
+              [
+               9,
+               5
+              ],
+              [
+               1,
+               5
+              ],
+              [
+               1,
+               3.7
+              ]
+             ],
+             "flow": 1
+            }
+           ],
+           "cols": 10,
+           "rows": 6
+          }
+         ],
+         "vars": {
+          "pin": "LOW"
+         }
+        },
+        {
+         "note": "Released: the switch springs open and the pull-up brings the pin back to HIGH, ready for the next bump.",
+         "panels": [
+          {
+           "type": "circuit",
+           "parts": [
+            {
+             "kind": "battery",
+             "id": "bat",
+             "label": "5 V",
+             "side": 1,
+             "a": [
+              1,
+              3.7
+             ],
+             "b": [
+              1,
+              2.3
+             ]
+            },
+            {
+             "kind": "resistor",
+             "label": "10 kΩ",
+             "id": "r",
+             "a": [
+              4.25,
+              1
+             ],
+             "b": [
+              5.75,
+              1
+             ]
+            },
+            {
+             "side": -1,
+             "kind": "button",
+             "on": false,
+             "id": "sw",
+             "label": "bumper",
+             "a": [
+              9,
+              2.3
+             ],
+             "b": [
+              9,
+              3.7
+             ]
+            },
+            {
+             "kind": "text",
+             "id": "pin",
+             "at": [
+              7,
+              0.45
+             ],
+             "text": "HIGH"
+            }
+           ],
+           "wires": [
+            {
+             "pts": [
+              [
+               1,
+               2.3
+              ],
+              [
+               1,
+               1
+              ],
+              [
+               4.25,
+               1
+              ]
+             ],
+             "flow": 0
+            },
+            {
+             "pts": [
+              [
+               5.75,
+               1
+              ],
+              [
+               9,
+               1
+              ],
+              [
+               9,
+               2.3
+              ]
+             ],
+             "flow": 0
+            },
+            {
+             "pts": [
+              [
+               9,
+               3.7
+              ],
+              [
+               9,
+               5
+              ],
+              [
+               1,
+               5
+              ],
+              [
+               1,
+               3.7
+              ]
+             ],
+             "flow": 0
+            }
+           ],
+           "cols": 10,
+           "rows": 6
+          }
+         ],
+         "vars": {
+          "pin": "HIGH"
+         }
         }
        ]
       },

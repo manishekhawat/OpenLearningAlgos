@@ -1,22 +1,27 @@
 import { Camera, ChevronLeft, ChevronRight, Minus, Plus, RotateCcw, Tag } from 'lucide-react-native';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle, Defs, G, Path, RadialGradient, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Stop, Text as SvgText } from 'react-native-svg';
 
 import { useSettings } from '../state/progress';
 import { font, ink, radius } from '../theme';
 import { modelFor, type ModelDef } from './catalog';
-import { prepare, render, type Drawn, type Prepared } from './geo';
+import { fitZoom, prepare, render, type Drawn, type Prepared } from './geo';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 /** The drawn scene. Memoised so the callout list does not redraw it. */
-export const Scene = memo(function Scene({ p, yaw, el, zoom, w, h, sel, labels, accent }: { p: Prepared; yaw: number; el: number; zoom: number; w: number; h: number; sel?: string; labels: boolean; accent: string }) {
-  const f = render(p, { yaw, el, zoom, w, h }, sel, accent);
+export const Scene = memo(function Scene({ p, yaw, el, zoom, w, h, sel, labels, accent, focus, shadow = true }: { p: Prepared; yaw: number; el: number; zoom: number; w: number; h: number; sel?: string; labels: boolean; accent: string; focus?: string; shadow?: boolean }) {
+  const f = render(p, { yaw, el, zoom, w, h }, sel, accent, { dim: focus, dimTo: ink.card });
   const glowColors = [...new Set(f.items.filter((i): i is Extract<Drawn, { kind: 'glow' }> => i.kind === 'glow').map((i) => i.color))];
   return (
     <Svg width={w} height={h}>
       <Defs>
+        <RadialGradient id="contact" cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor="#000" stopOpacity={0.16} />
+          <Stop offset="0.7" stopColor="#000" stopOpacity={0.05} />
+          <Stop offset="1" stopColor="#000" stopOpacity={0} />
+        </RadialGradient>
         {glowColors.map((c, i) => (
           <RadialGradient key={c} id={`glow${i}`} cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor={c} stopOpacity={0.55} />
@@ -25,6 +30,7 @@ export const Scene = memo(function Scene({ p, yaw, el, zoom, w, h, sel, labels, 
           </RadialGradient>
         ))}
       </Defs>
+      {shadow && f.shadow && <Ellipse cx={f.shadow.x} cy={f.shadow.y} rx={f.shadow.rx * 1.15} ry={f.shadow.ry * 1.15} fill="url(#contact)" />}
       {f.items.map((it, i) =>
         it.kind === 'path' ? (
           <Path key={i} d={it.d} fill={it.fill} fillOpacity={it.opacity ?? 1} stroke={it.fill} strokeWidth={0.5} strokeOpacity={it.opacity ?? 1} strokeLinejoin="round" />
@@ -66,11 +72,12 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
   }, [def, on]);
   // Partial builds keep the finished model's framing, so the view does not jump between steps.
   const p = useMemo(() => (upto === undefined ? full : { ...prepare(def.build(on, upto)), centre: full.centre, radius: full.radius }), [full, def, on, upto]);
-  const home = { yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, zoom: def.zoom ?? 1 };
+  // Without a hand-tuned zoom, frame the whole model from the starting angle.
+  const home = useMemo(() => ({ yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, zoom: def.zoom ?? fitZoom(full, { yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, w: width, h }) }), [def, full, width, h]);
   const [cam, setCam] = useState(home);
   const [sel, setSel] = useState<string | undefined>();
-  const [labels, setLabels] = useState(true);
   const settings = useSettings();
+  const [labels, setLabels] = useState(settings.labels !== false);
   const touched = useRef(false);
   const start = useRef({ ...home, dist: 0 });
   const camRef = useRef(cam);
@@ -79,7 +86,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
   // A gentle sway on arrival shows that the model is 3D. Stops at the first touch.
   useEffect(() => {
     touched.current = false;
-    setCam({ yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, zoom: def.zoom ?? 1 });
+    setCam(home);
     setSel(undefined);
     setBuildAt(null);
     setOn(false);
@@ -90,7 +97,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
     const tick = () => {
       if (touched.current) return;
       const t = (Date.now() - t0) / 1000;
-      if (t > 7) return;
+      if (t > 2.6) return;
       setCam((c) => ({ ...c, yaw: base + 0.32 * Math.sin(t * 0.9) * Math.min(1, t) }));
       raf = requestAnimationFrame(tick);
     };
@@ -147,7 +154,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
     <View>
       <View style={[styles.stage, { width, height: h }]}>
         <View style={StyleSheet.absoluteFill} {...pan.panHandlers} accessibilityLabel={`3D model of ${def.name}. Drag to turn it.`}>
-          <Scene p={p} yaw={cam.yaw} el={cam.el} zoom={cam.zoom} w={width} h={h} sel={sel} labels={labels} accent={accent} />
+          <Scene p={p} yaw={cam.yaw} el={cam.el} zoom={cam.zoom} w={width} h={h} sel={sel} labels={labels} accent={accent} focus={buildAt !== null ? def.steps?.[buildAt].part : undefined} />
         </View>
         <View style={styles.tools} pointerEvents="box-none">
           <Tool label="Zoom out" onPress={() => { touched.current = true; setCam((c) => ({ ...c, zoom: clamp(c.zoom / 1.3, 0.6, 4) })); }}>
@@ -160,7 +167,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
             <RotateCcw size={15} strokeWidth={1.75} color={ink.secondary} />
           </Tool>
           <Tool label={labels ? 'Hide labels' : 'Show labels'} on={labels} onPress={() => setLabels((l) => !l)}>
-            <Tag size={15} strokeWidth={1.75} color={labels ? '#fff' : ink.secondary} />
+            <Tag size={15} strokeWidth={1.75} color={labels ? ink.onText : ink.secondary} />
           </Tool>
           {onAR && (
             <Tool label="View on your desk with the camera" onPress={onAR}>
@@ -168,9 +175,11 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
             </Tool>
           )}
         </View>
-        <Text style={styles.hint} pointerEvents="none">
-          Drag to turn, pinch to zoom
-        </Text>
+        {!touched.current && (
+          <Text style={styles.hint} pointerEvents="none">
+            Drag to turn, pinch to zoom
+          </Text>
+        )}
       </View>
 
       {def.steps && def.steps.length > 0 && (
@@ -197,7 +206,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
                 {buildAt + 1 < def.steps.length ? (
                   <Pressable accessibilityRole="button" onPress={() => { const k = buildAt + 1; setBuildAt(k); setSel(def.steps![k].part); if (k === def.steps!.length - 1) setOn(true); }} style={styles.buildPrimary}>
                     <Text style={styles.buildPrimaryText}>Next step</Text>
-                    <ChevronRight size={16} color="#fff" />
+                    <ChevronRight size={16} color={ink.onText} />
                   </Pressable>
                 ) : (
                   <Pressable accessibilityRole="button" onPress={() => { setBuildAt(null); setSel(undefined); setLabels(true); }} style={styles.buildPrimary}>
@@ -213,7 +222,7 @@ export function ModelViewer({ modelKey, def: given, width, height, accent = ink.
       {def.toggle && (
         <Pressable accessibilityRole="switch" accessibilityState={{ checked: on }} onPress={() => setOn((v) => !v)} style={[styles.toggle, on && { backgroundColor: ink.text, borderColor: ink.text }]}>
           <View style={[styles.dot, { backgroundColor: on ? accent : ink.hairline }]} />
-          <Text style={[styles.toggleText, on && { color: '#fff' }]}>{def.toggle}</Text>
+          <Text style={[styles.toggleText, on && { color: ink.onText }]}>{def.toggle}</Text>
         </Pressable>
       )}
 
@@ -253,7 +262,8 @@ export const Thumb = memo(function Thumb({ modelKey, size }: { modelKey: string;
   const def = modelFor(modelKey) as ModelDef;
   const f = useMemo(() => {
     const p = prepare(def.build(true));
-    return render(p, { yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, zoom: 1.05, w: size, h: size }, undefined, undefined, { minArea: 1.2, texts: false });
+    const cam = { yaw: def.yaw ?? -0.5, el: def.el ?? 0.8, w: size, h: size };
+    return render(p, { ...cam, zoom: fitZoom(p, cam) }, undefined, undefined, { minArea: 1.2, texts: false });
   }, [def, size]);
   return (
     <Svg width={size} height={size}>
@@ -263,10 +273,10 @@ export const Thumb = memo(function Thumb({ modelKey, size }: { modelKey: string;
 });
 
 const styles = StyleSheet.create({
-  stage: { borderRadius: radius.stage, backgroundColor: '#ffffff', borderWidth: 1, borderColor: ink.hairline, overflow: 'hidden' },
-  tools: { position: 'absolute', top: 10, right: 10, gap: 6 },
-  tool: { width: 44, height: 44, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1, borderColor: ink.hairline, alignItems: 'center', justifyContent: 'center' },
-  hint: { position: 'absolute', left: 12, bottom: 10, fontFamily: font.regular, fontSize: 12, color: ink.muted },
+  stage: { borderRadius: radius.stage, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, overflow: 'hidden' },
+  tools: { position: 'absolute', bottom: 8, right: 8, flexDirection: 'row', gap: 6 },
+  tool: { width: 44, height: 44, borderRadius: 12, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.hairline, alignItems: 'center', justifyContent: 'center' },
+  hint: { position: 'absolute', left: 12, top: 10, fontFamily: font.regular, fontSize: 12, color: ink.muted },
   toggle: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, marginTop: 12, paddingHorizontal: 14, height: 38, borderRadius: 19, borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card },
   dot: { width: 10, height: 10, borderRadius: 5 },
   toggleText: { fontFamily: font.medium, fontSize: 14, color: ink.text },
@@ -278,7 +288,7 @@ const styles = StyleSheet.create({
   buildRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
   buildBtn: { width: 44, height: 40, borderRadius: radius.control, borderWidth: 1, borderColor: ink.hairlineStrong, alignItems: 'center', justifyContent: 'center' },
   buildPrimary: { flex: 1, flexDirection: 'row', gap: 4, height: 40, borderRadius: radius.control, backgroundColor: ink.text, alignItems: 'center', justifyContent: 'center' },
-  buildPrimaryText: { fontFamily: font.medium, fontSize: 15, color: '#fff' },
+  buildPrimaryText: { fontFamily: font.medium, fontSize: 15, color: ink.onText },
   list: { marginTop: 12, borderRadius: radius.card, borderWidth: 1, borderColor: ink.hairline, backgroundColor: ink.card, overflow: 'hidden' },
   row: { flexDirection: 'row', gap: 12, paddingVertical: 11, paddingHorizontal: 14, alignItems: 'flex-start' },
   rowBorder: { borderTopWidth: 1, borderTopColor: ink.hairline },

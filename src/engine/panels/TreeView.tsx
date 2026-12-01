@@ -82,7 +82,7 @@ function Tag({ x, y, text, color }: { x: number; y: number; text: string; color?
           <Text style={{ color: '#fff', fontFamily: font.monoMedium, fontSize: 11 }}>{text}</Text>
         </View>
       ) : (
-        <Text style={{ fontFamily: font.mono, fontSize: 10, color: ink.muted }}>{text}</Text>
+        <Text style={{ fontFamily: font.mono, fontSize: 11, color: ink.muted }}>{text}</Text>
       )}
     </Animated.View>
   );

@@ -1,0 +1,87 @@
+{
+ "areas": [
+  { "id": "Electronics", "title": "Electronics", "blurb": "Circuits from a single battery and bulb up to timers and logic." },
+  { "id": "Embedded systems", "title": "Boards and making", "blurb": "Arduino and Raspberry Pi projects you can build on a desk." },
+  { "id": "Robotics", "title": "Robotics", "blurb": "Sensors, motors and the loop that makes a robot react." },
+  { "id": "Computer science", "title": "Computer science", "blurb": "Algorithms, data structures and how networks move data." },
+  { "id": "Software engineering", "title": "Software engineering", "blurb": "How large web systems are designed to stay fast and up." }
+ ],
+ "paths": [
+  { "id": "first-circuit", "title": "Build your first circuit", "blurb": "From a closed loop to a blinking LED on an Arduino.", "steps": [
+   { "label": "Open and closed circuits", "lesson": "electronics~closed-loop" },
+   { "label": "Ohm's law", "lesson": "electronics~ohms-law" },
+   { "label": "Using a breadboard", "lesson": "electronics~breadboard" },
+   { "label": "Why LEDs need a resistor", "lesson": "electronics~led-burn" },
+   { "label": "Arduino Blink", "lesson": "makers~blink" }
+  ] },
+  { "id": "interviews", "title": "Get ready for coding interviews", "blurb": "The patterns that come up again and again.", "steps": [
+   { "label": "Big O notation", "lesson": "algorithms~big-o" },
+   { "label": "Two pointers", "lesson": "algorithms~pair-sum" },
+   { "label": "Sliding window", "lesson": "algorithms~longest-unique" },
+   { "label": "Binary search", "lesson": "algorithms~classic-binary-search" },
+   { "label": "Breadth-first search", "lesson": "algorithms~bfs" },
+   { "label": "Dynamic programming", "lesson": "algorithms~memoization" }
+  ] },
+  { "id": "internet", "title": "How the internet works", "blurb": "Follow one page load from your phone to a server farm.", "steps": [
+   { "label": "Packets and layers", "lesson": "networking~packets-layers" },
+   { "label": "How DNS works", "lesson": "networking~dns" },
+   { "label": "The TCP handshake", "lesson": "networking~handshake" },
+   { "label": "HTTPS and TLS", "lesson": "networking~tls" },
+   { "label": "Loading a web page", "lesson": "system-design~request-travels" }
+  ] },
+  { "id": "robot", "title": "Make a robot that avoids walls", "blurb": "Sensors, motors and the loop that ties them together.", "steps": [
+   { "label": "Sense, think, act", "lesson": "robotics~sense-think-act" },
+   { "label": "Reading a button", "lesson": "makers~button-input" },
+   { "label": "Ultrasonic distance", "lesson": "makers~ultrasonic" },
+   { "label": "DC motors", "lesson": "makers~dc-motor" },
+   { "label": "Build a rover", "lesson": "makers~brain-and-muscle" }
+  ] }
+ ],
+ "redirects": {},
+ "requires": {
+  "electronics~led-resistor-picker": ["electronics~ohms-law", "electronics~led-colours"],
+  "electronics~divider": ["electronics~series"],
+  "electronics~night-light": ["electronics~ldr-meter", "electronics~transistor-switch"],
+  "electronics~heat-alarm": ["electronics~thermistor", "electronics~divider"],
+  "electronics~flasher": ["electronics~cap-charge", "electronics~transistor-switch"],
+  "makers~blink": ["electronics~led-burn"],
+  "makers~button-input": ["electronics~pullup"],
+  "makers~analog-read": ["electronics~divider"],
+  "makers~dc-motor": ["electronics~transistor-switch", "electronics~diode"],
+  "makers~level-shift": ["electronics~divider"],
+  "robotics~bumper": ["electronics~pullup"],
+  "system-design~consistent-hashing": ["algorithms~hash-functions"],
+  "system-design~cache-eviction": ["algorithms~queue-basics"],
+  "system-design~indexes": ["algorithms~classic-binary-search"],
+  "system-design~request-travels": ["networking~dns", "networking~handshake"],
+  "algorithms~dijkstra": ["algorithms~bfs", "algorithms~heap-extract"],
+  "algorithms~heap-sort": ["algorithms~heapify"],
+  "algorithms~three-sum": ["algorithms~pair-sum"]
+ },
+ "related": {
+  "networking~tls": ["system-design~https-tls"],
+  "system-design~https-tls": ["networking~tls"],
+  "networking~http": ["system-design~apis"],
+  "system-design~apis": ["networking~http"],
+  "networking~websockets": ["system-design~realtime"],
+  "system-design~realtime": ["networking~websockets"],
+  "networking~dns": ["system-design~request-travels"],
+  "networking~speed": ["system-design~latency-throughput"],
+  "system-design~latency-throughput": ["networking~speed"],
+  "makers~pwm-fade": ["electronics~pwm"],
+  "electronics~pwm": ["makers~pwm-fade", "makers~pi-pwm"],
+  "makers~ultrasonic": ["robotics~echo"],
+  "robotics~echo": ["makers~ultrasonic"],
+  "makers~button-input": ["robotics~bumper", "makers~debounce"],
+  "electronics~pullup": ["makers~button-input", "robotics~bumper"],
+  "algorithms~hash-functions": ["system-design~consistent-hashing"],
+  "algorithms~collisions": ["system-design~caching"],
+  "algorithms~queue-basics": ["system-design~message-queues"],
+  "system-design~message-queues": ["algorithms~queue-basics"],
+  "makers~i2c": ["makers~pi-i2c"],
+  "makers~pi-i2c": ["makers~i2c"],
+  "makers~uart": ["makers~pi-arduino-serial"],
+  "electronics~logic-levels": ["makers~level-shift"],
+  "makers~level-shift": ["electronics~logic-levels"]
+ }
+}

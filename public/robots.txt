@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /settings
+
+Sitemap: https://manishekhawat.github.io/OpenLearningAlgos/sitemap.xml

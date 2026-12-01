@@ -67,8 +67,8 @@ export function LabView({ lab, width }: { lab: Lab; width: number }) {
           }}
           style={({ pressed }) => [styles.power, power && styles.powerOn, pressed && { transform: [{ scale: 0.98 }] }]}
         >
-          <Power size={16} strokeWidth={1.75} color={power ? '#fff' : ink.text} />
-          <Text style={[styles.powerText, power && { color: '#fff' }]}>{power ? 'Power on' : 'Power off'}</Text>
+          <Power size={16} strokeWidth={1.75} color={power ? ink.onText : ink.text} />
+          <Text style={[styles.powerText, power && { color: ink.onText }]}>{power ? 'Power on' : 'Power off'}</Text>
         </Pressable>
         {lab.controls.map((c) => (
           <Pressable key={c.id} accessibilityRole="button" accessibilityHint="Changes this part" onPress={() => cycle(c.id)} style={({ pressed }) => [styles.chip, pressed && { backgroundColor: ink.raised }]}>

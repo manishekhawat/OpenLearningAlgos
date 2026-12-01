@@ -1,48 +1,192 @@
 {
  "schema": 1,
- "updated": "2026-11-28T14:33:00.214Z",
+ "updated": "2026-12-01T05:02:27.523Z",
  "modules": [
   {
    "id": "algorithms",
    "title": "Algorithms",
    "file": "modules/algorithms.json",
-   "version": "1ae34c642c2e",
+   "version": "511fb4314d757665",
    "schema": 1
   },
   {
    "id": "system-design",
    "title": "System design",
    "file": "modules/system-design.json",
-   "version": "26afc5a1d42c",
+   "version": "4d4def773cada45e",
    "schema": 1
   },
   {
    "id": "networking",
    "title": "Networking",
    "file": "modules/networking.json",
-   "version": "a54c19aa7931",
+   "version": "58eaf31f8588f5e6",
    "schema": 1
   },
   {
    "id": "electronics",
    "title": "Electronics",
    "file": "modules/electronics.json",
-   "version": "95268ab006cd",
+   "version": "bd08b8ab7d51d2d8",
    "schema": 1
   },
   {
    "id": "makers",
    "title": "Arduino and Raspberry Pi",
    "file": "modules/makers.json",
-   "version": "bd49799e8fcb",
+   "version": "9ece32dc8ed3cd86",
    "schema": 1
   },
   {
    "id": "robotics",
    "title": "Robotics",
    "file": "modules/robotics.json",
-   "version": "e3cf7d7b69a9",
+   "version": "20801b974ea32101",
    "schema": 1
   }
- ]
+ ],
+ "license": "CC-BY-4.0",
+ "attribution": "Stepwise Lab contributors, https://manishekhawat.github.io/OpenLearningAlgos",
+ "areas": [
+  {
+   "id": "Electronics",
+   "title": "Electronics",
+   "blurb": "Circuits from a single battery and bulb up to timers and logic."
+  },
+  {
+   "id": "Embedded systems",
+   "title": "Boards and making",
+   "blurb": "Arduino and Raspberry Pi projects you can build on a desk."
+  },
+  {
+   "id": "Robotics",
+   "title": "Robotics",
+   "blurb": "Sensors, motors and the loop that makes a robot react."
+  },
+  {
+   "id": "Computer science",
+   "title": "Computer science",
+   "blurb": "Algorithms, data structures and how networks move data."
+  },
+  {
+   "id": "Software engineering",
+   "title": "Software engineering",
+   "blurb": "How large web systems are designed to stay fast and up."
+  }
+ ],
+ "paths": [
+  {
+   "id": "first-circuit",
+   "title": "Build your first circuit",
+   "blurb": "From a closed loop to a blinking LED on an Arduino.",
+   "steps": [
+    {
+     "label": "Open and closed circuits",
+     "lesson": "electronics~closed-loop"
+    },
+    {
+     "label": "Ohm's law",
+     "lesson": "electronics~ohms-law"
+    },
+    {
+     "label": "Using a breadboard",
+     "lesson": "electronics~breadboard"
+    },
+    {
+     "label": "Why LEDs need a resistor",
+     "lesson": "electronics~led-burn"
+    },
+    {
+     "label": "Arduino Blink",
+     "lesson": "makers~blink"
+    }
+   ]
+  },
+  {
+   "id": "interviews",
+   "title": "Get ready for coding interviews",
+   "blurb": "The patterns that come up again and again.",
+   "steps": [
+    {
+     "label": "Big O notation",
+     "lesson": "algorithms~big-o"
+    },
+    {
+     "label": "Two pointers",
+     "lesson": "algorithms~pair-sum"
+    },
+    {
+     "label": "Sliding window",
+     "lesson": "algorithms~longest-unique"
+    },
+    {
+     "label": "Binary search",
+     "lesson": "algorithms~classic-binary-search"
+    },
+    {
+     "label": "Breadth-first search",
+     "lesson": "algorithms~bfs"
+    },
+    {
+     "label": "Dynamic programming",
+     "lesson": "algorithms~memoization"
+    }
+   ]
+  },
+  {
+   "id": "internet",
+   "title": "How the internet works",
+   "blurb": "Follow one page load from your phone to a server farm.",
+   "steps": [
+    {
+     "label": "Packets and layers",
+     "lesson": "networking~packets-layers"
+    },
+    {
+     "label": "How DNS works",
+     "lesson": "networking~dns"
+    },
+    {
+     "label": "The TCP handshake",
+     "lesson": "networking~handshake"
+    },
+    {
+     "label": "HTTPS and TLS",
+     "lesson": "networking~tls"
+    },
+    {
+     "label": "Loading a web page",
+     "lesson": "system-design~request-travels"
+    }
+   ]
+  },
+  {
+   "id": "robot",
+   "title": "Make a robot that avoids walls",
+   "blurb": "Sensors, motors and the loop that ties them together.",
+   "steps": [
+    {
+     "label": "Sense, think, act",
+     "lesson": "robotics~sense-think-act"
+    },
+    {
+     "label": "Reading a button",
+     "lesson": "makers~button-input"
+    },
+    {
+     "label": "Ultrasonic distance",
+     "lesson": "makers~ultrasonic"
+    },
+    {
+     "label": "DC motors",
+     "lesson": "makers~dc-motor"
+    },
+    {
+     "label": "Build a rover",
+     "lesson": "makers~brain-and-muscle"
+    }
+   ]
+  }
+ ],
+ "redirects": {}
 }

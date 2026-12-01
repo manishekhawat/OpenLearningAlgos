@@ -78,7 +78,16 @@ const duo = scene(
 );
 
 const together: Chapter['lessons'] = [
-  { id: 'which-board', models: ['uno', 'pi5'], title: 'Which board for which job', summary: 'Precise timing on the Arduino, networking and thinking on the Pi', points: ['Arduino strengths: instant start, exact microsecond timing, 5 V pins, very low power, nothing to corrupt if the power is cut.', 'Pi strengths: Wi-Fi, a filesystem, cameras, screens, Python libraries for everything, enough power for computer vision.', 'When a project needs both, split the work and connect them with a USB cable.'], steps: () => [step('Matching jobs to boards.', grid([['blink, read buttons', 'either'], ['drive servos and steppers smoothly', 'Arduino'], ['battery-powered for months', 'Arduino'], ['host a web page', 'Pi'], ['camera and vision', 'Pi'], ['log to files, databases', 'Pi']].map(([a, b]): Cell[] => [{ v: a }, { v: b, tone: b === 'Arduino' ? 'active' : b === 'Pi' ? 'visited' : 'done' }]), { colHead: ['job', 'board'] }))] },
+  { id: 'which-board', models: ['uno', 'pi5'], title: 'Which board for which job', summary: 'Precise timing on the Arduino, networking and thinking on the Pi', points: ['Arduino strengths: instant start, exact microsecond timing, 5 V pins, very low power, nothing to corrupt if the power is cut.', 'Pi strengths: Wi-Fi, a filesystem, cameras, screens, Python libraries for everything, enough power for computer vision.', 'When a project needs both, split the work and connect them with a USB cable.'], steps: () => {
+    const jobs = [['blink, read buttons', 'either'], ['drive servos and steppers smoothly', 'Arduino'], ['battery-powered for months', 'Arduino'], ['host a web page', 'Pi'], ['camera and vision', 'Pi'], ['log to files, databases', 'Pi']];
+    const table = (show: string[]) => grid(jobs.map(([a, b]): Cell[] => [{ v: a }, show.includes(b) ? { v: b, tone: b === 'Arduino' ? 'active' : b === 'Pi' ? 'visited' : 'done' } : { v: '?', tone: 'muted' }]), { colHead: ['job', 'board'] });
+    return [
+      step('Six jobs. Which board would you pick for each?', table([])),
+      step('Simple inputs and outputs: either board will do.', table(['either'])),
+      step('Exact timing and months on a battery: the Arduino, which has no operating system to interrupt it or keep awake.', table(['either', 'Arduino'])),
+      step('Networking, cameras and files: the Pi, which is a full Linux computer.', table(['either', 'Arduino', 'Pi'])),
+    ];
+  } },
   { id: 'pi-arduino-serial', models: ['pi5', 'uno'], title: 'Linking Pi and Arduino', summary: 'A USB cable gives a serial line between them', points: ['Plug the Arduino into the Pi’s USB. It appears as /dev/ttyACM0 (some clone boards show up as /dev/ttyUSB0). The pyserial library opens it like a file.', 'Agree on simple text commands, one per line, like "L1" to turn a light on, and replies like "OK" or sensor values.', 'USB also powers the Arduino and avoids any 5 V and 3.3 V mismatch on the pins.'], code: '# Pi, Python\nimport serial\nard = serial.Serial("/dev/ttyACM0", 115200)\nard.write(b"L1\\n")\nprint(ard.readline())\n\n// Arduino\nif (Serial.readStringUntil(\'\\n\') == "L1") digitalWrite(13, HIGH);', steps: () => {
     const cmd = [pk('pi', 'ard', 'L1')];
     const ok = [res('ard', 'pi', 'OK')];

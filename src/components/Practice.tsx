@@ -1,11 +1,10 @@
 import { Check, ChevronDown, ChevronUp, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import type { Exercise, Question } from '../content/schema';
 import { font, ink, radius, tones } from '../theme';
 
-/** Multiple choice, one question at a time, with the reason shown after each answer. */
 /** A stable shuffle per question, so the right answer is not always in the same place. */
 function shuffled(q: Question) {
   let h = 2166136261;
@@ -16,13 +15,24 @@ function shuffled(q: Question) {
     const j = h % (i + 1);
     [order[i], order[j]] = [order[j], order[i]];
   }
-  return { q: q.q, explain: q.explain, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
 }
 
+/** Reads "20", "20 mA", "0,5" or "1.1e3" as a number. */
+function parseNumber(t: string): number | undefined {
+  const m = t.replace(',', '.').match(/-?\d*\.?\d+(e-?\d+)?/i);
+  return m ? Number(m[0]) : undefined;
+}
+
+const fmt = (v: number) => String(Math.round(v * 1000) / 1000);
+
+/** One question at a time, multiple choice or a number to type, with the reason shown after each answer. */
 export function Quiz({ questions: raw, onDone }: { questions: Question[]; onDone?: (score: number, total: number) => void }) {
   const questions = useMemo(() => raw.map(shuffled), [raw]);
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const [typed, setTyped] = useState('');
+  const [verdict, setVerdict] = useState<boolean | null>(null);
   const [score, setScore] = useState(0);
   const finished = at >= questions.length;
 
@@ -33,24 +43,35 @@ export function Quiz({ questions: raw, onDone }: { questions: Question[]; onDone
           {score} of {questions.length} right
         </Text>
         <Text style={styles.explain}>{score === questions.length ? 'All correct.' : 'Read the explanations again, then have another go.'}</Text>
-        <Pressable accessibilityRole="button" onPress={() => { setAt(0); setScore(0); setPicked(null); }} style={styles.secondary}>
+        <Pressable accessibilityRole="button" onPress={() => { setAt(0); setScore(0); setPicked(null); setVerdict(null); setTyped(''); }} style={styles.secondary}>
           <Text style={styles.secondaryText}>Try again</Text>
         </Pressable>
       </View>
     );
 
   const q = questions[at];
-  const answered = picked !== null;
+  const isNumber = q.kind === 'number';
+  const answered = verdict !== null;
   const choose = (i: number) => {
     if (answered) return;
     setPicked(i);
+    setVerdict(i === q.answer);
     if (i === q.answer) setScore((s) => s + 1);
+  };
+  const check = () => {
+    const v = parseNumber(typed);
+    if (answered || v === undefined) return;
+    const ok = Math.abs(v - (q.value ?? 0)) <= Math.max(q.tolerance ?? 0, Math.abs(q.value ?? 0) * 1e-9);
+    setVerdict(ok);
+    if (ok) setScore((s) => s + 1);
   };
   const next = () => {
     const last = at + 1 >= questions.length;
     if (last) onDone?.(score, questions.length);
     setAt((a) => a + 1);
     setPicked(null);
+    setVerdict(null);
+    setTyped('');
   };
 
   return (
@@ -59,6 +80,28 @@ export function Quiz({ questions: raw, onDone }: { questions: Question[]; onDone
         Question {at + 1} of {questions.length}
       </Text>
       <Text style={styles.q}>{q.q}</Text>
+      {isNumber && (
+        <View style={styles.numRow}>
+          <TextInput
+            value={typed}
+            onChangeText={setTyped}
+            onSubmitEditing={check}
+            editable={!answered}
+            keyboardType="decimal-pad"
+            returnKeyType="done"
+            placeholder="Your answer"
+            placeholderTextColor={ink.muted}
+            accessibilityLabel={`Answer in ${q.unit ?? 'units'}`}
+            style={[styles.input, answered && { borderColor: verdict ? tones.done.edge : tones.swap.edge, backgroundColor: verdict ? tones.done.bg : tones.swap.bg }]}
+          />
+          {!!q.unit && <Text style={styles.unit}>{q.unit}</Text>}
+          {!answered && (
+            <Pressable accessibilityRole="button" onPress={check} disabled={parseNumber(typed) === undefined} style={[styles.check, parseNumber(typed) === undefined && { opacity: 0.4 }]}>
+              <Text style={styles.primaryText}>Check</Text>
+            </Pressable>
+          )}
+        </View>
+      )}
       {q.options.map((o, i) => {
         const right = answered && i === q.answer;
         const wrong = answered && i === picked && i !== q.answer;
@@ -79,7 +122,9 @@ export function Quiz({ questions: raw, onDone }: { questions: Question[]; onDone
       {answered && (
         <>
           <Text style={styles.explain}>
-            <Text style={{ fontFamily: font.medium, color: ink.text }}>{picked === q.answer ? 'Right. ' : 'Not quite. '}</Text>
+            <Text style={{ fontFamily: font.medium, color: ink.text }}>
+              {verdict ? 'Right. ' : isNumber ? `Not quite: the answer is ${fmt(q.value ?? 0)}${q.unit && q.unit !== '×' ? ` ${q.unit}` : ''}. ` : 'Not quite. '}
+            </Text>
             {q.explain}
           </Text>
           <Pressable accessibilityRole="button" onPress={next} style={styles.primary}>
@@ -138,9 +183,13 @@ const styles = StyleSheet.create({
   explain: { fontFamily: font.regular, fontSize: 15, lineHeight: 22, color: ink.secondary, marginTop: 10 },
   solution: { padding: 12, borderRadius: radius.control, backgroundColor: ink.paper, color: ink.text },
   primary: { marginTop: 14, height: 44, borderRadius: radius.control, backgroundColor: ink.text, alignItems: 'center', justifyContent: 'center' },
-  primaryText: { fontFamily: font.medium, fontSize: 15, color: '#fff' },
+  primaryText: { fontFamily: font.medium, fontSize: 15, color: ink.onText },
   secondary: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', height: 36, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: ink.hairlineStrong, marginTop: 12 },
   secondaryText: { fontFamily: font.medium, fontSize: 14, color: ink.text },
   result: { fontFamily: font.medium, fontSize: 22, color: ink.text },
   row: { flexDirection: 'row', gap: 8 },
+  numRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  input: { flex: 1, minWidth: 0, width: 10, height: 48, paddingHorizontal: 14, borderRadius: radius.control, borderWidth: 1, borderColor: ink.hairlineStrong, fontFamily: font.mono, fontSize: 17, color: ink.text, backgroundColor: ink.paper },
+  unit: { fontFamily: font.medium, fontSize: 15, color: ink.secondary },
+  check: { height: 48, paddingHorizontal: 18, borderRadius: radius.control, backgroundColor: ink.text, alignItems: 'center', justifyContent: 'center' },
 });

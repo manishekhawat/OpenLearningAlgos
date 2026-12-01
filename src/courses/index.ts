@@ -78,7 +78,17 @@ export type Located = Flat & { prev?: Lesson; next?: Lesson };
 export const getCourse = (id: string) => courses.find((c) => c.id === id);
 export const courseLessons = (c: Course) => c.chapters.flatMap((ch) => ch.lessons);
 
+/** Old lesson and chapter ids that were renamed, mapped to their new ids. */
+let redirects: Record<string, string> = {};
+export const setRedirects = (r: Record<string, string>) => (redirects = r);
+/** Follows renames (at most a few hops, so a loop cannot hang the app). */
+export function resolveId(id: string): string {
+  for (let i = 0; i < 5 && redirects[id]; i++) id = redirects[id];
+  return id;
+}
+
 export function locate(id: string): Located | undefined {
+  id = resolveId(id);
   const k = flat.findIndex((f) => f.lesson.id === id);
   if (k < 0) return undefined;
   const sameCourse = (j: number) => (flat[j] && flat[j].course.id === flat[k].course.id ? flat[j].lesson : undefined);
@@ -86,6 +96,7 @@ export function locate(id: string): Located | undefined {
 }
 
 export function findChapter(id: string) {
+  id = resolveId(id);
   for (const course of courses) {
     const i = course.chapters.findIndex((c) => c.id === id);
     if (i >= 0) return { course, chapter: course.chapters[i], index: i };
